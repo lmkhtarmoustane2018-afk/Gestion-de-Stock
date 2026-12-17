@@ -882,6 +882,79 @@
       margin-top: 8px;
     }
 
+    /* ===================== SECTION REPLIABLE (ÉVOLUTION VENTES) ===================== */
+    .collapsible-block {
+      border-top: 1px solid var(--gris-200);
+      margin-top: 8px;
+    }
+
+    .collapsible-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 22px;
+      cursor: pointer;
+      user-select: none;
+      background: var(--blanc);
+      transition: background .15s;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .collapsible-header:hover {
+      background: var(--vert-50);
+    }
+
+    .collapsible-header .ch-title {
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--gris-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .collapsible-header .ch-meta {
+      font-size: .75rem;
+      color: var(--gris-500);
+      font-weight: 600;
+      background: var(--gris-100);
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .collapsible-header .ch-chevron {
+      font-size: 14px;
+      color: var(--gris-500);
+      transition: transform .25s;
+      background: var(--gris-100);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .collapsible-block.open .ch-chevron {
+      transform: rotate(90deg);
+    }
+
+    .collapsible-content {
+      display: none;
+      animation: slideDown .25s ease;
+    }
+
+    .collapsible-block.open .collapsible-content {
+      display: block;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     /* ===================== GRAPHIQUE JOURNALIER ===================== */
     .chart-section {
       padding: 0 22px 22px;
@@ -983,14 +1056,6 @@
       min-height: 2px;
     }
 
-    .chart-bar-wrapper .jour-label {
-      position: absolute;
-      bottom: -20px;
-      font-size: .65rem;
-      color: var(--gris-500);
-      font-weight: 600;
-    }
-
     .chart-bar-wrapper .bar-tooltip {
       position: absolute;
       bottom: 100%;
@@ -1023,14 +1088,6 @@
       padding: 0 2px;
     }
 
-    .chart-empty {
-      text-align: center;
-      padding: 30px 16px;
-      color: var(--gris-400);
-      font-size: .85rem;
-      font-style: italic;
-    }
-
     /* ===================== RESPONSIVE ===================== */
     @media (max-width: 900px) {
       .sidebar { transform: translateX(-100%); }
@@ -1052,6 +1109,7 @@
       .month-stats { padding: 14px 16px; }
       .chart-section { padding: 0 16px 16px; }
       .chart-grid { grid-template-columns: 1fr; }
+      .collapsible-header { padding: 14px 16px; }
     }
 
     @media (max-width: 500px) {
@@ -1643,7 +1701,6 @@
         'Export Europe', 'Coopérative Locale', 'Épicerie du Coin'
       ];
 
-      // On génère 250 mouvements répartis sur 6 mois pour avoir des jours variés
       for (let i = 0; i < 250; i++) {
         const produit = produits[i % produits.length];
         if (!produit) continue;
@@ -2095,7 +2152,7 @@
     }
 
     /* ============================================================
-       HISTORIQUE PAR MOIS AVEC GRAPHIQUE JOURNALIER
+       HISTORIQUE PAR MOIS AVEC GRAPHIQUE JOURNALIER REPLIABLE
        ============================================================ */
     function afficherHistorique() {
       const recherche = document.getElementById('recherche-historique').value.trim().toLowerCase();
@@ -2144,8 +2201,6 @@
         let ventes = 0;
         let nbNonRegle = 0;
 
-        // Regroupement par produit ET par jour
-        // Structure : parProduit[nom] = { total: X, jours: { "2025-01-15": 120, ... } }
         const parProduit = {};
 
         ops.forEach(function (h) {
@@ -2168,7 +2223,7 @@
               parProduit[h.produitNom] = { total: 0, jours: {} };
             }
             parProduit[h.produitNom].total += q;
-            const jourCle = h.date; // "2025-01-15"
+            const jourCle = h.date;
             if (!parProduit[h.produitNom].jours[jourCle]) {
               parProduit[h.produitNom].jours[jourCle] = 0;
             }
@@ -2207,9 +2262,16 @@
         }
         html += '</div>';
 
-        // Graphique journalier par article
+        // ===== SECTION REPLIABLE : Évolution des ventes par article (par jour) =====
         if (produitsVendus.length > 0) {
-          html += '<div class="month-subtitle">📈 Évolution des ventes par article ce mois (par jour)</div>';
+          html += '<div class="collapsible-block" id="collapsible-' + cle + '">';
+          html += '<div class="collapsible-header" onclick="toggleCollapsible(\'' + cle + '\')">';
+          html += '<div class="ch-title">📈 Évolution des ventes par article ce mois (par jour)</div>';
+          html += '<span class="ch-meta">' + produitsVendus.length + ' article' + (produitsVendus.length > 1 ? 's' : '') + '</span>';
+          html += '<div class="ch-chevron">▶</div>';
+          html += '</div>';
+
+          html += '<div class="collapsible-content">';
           html += '<div class="chart-section">';
           html += '<div class="chart-grid">';
 
@@ -2218,13 +2280,11 @@
             const prod = produits.find(function (p) { return p.nom === nom; });
             const u = prod ? libelleUnite(prod.unite) : 'kg';
 
-            // Construire la liste des jours du mois (1 à 28/31)
             const [anneeStr, moisStr] = cle.split('-');
             const anneeNum = parseInt(anneeStr, 10);
             const moisIndex = parseInt(moisStr, 10) - 1;
             const nbJours = new Date(anneeNum, moisIndex + 1, 0).getDate();
 
-            // Quantités par jour
             const quantitesParJour = [];
             let maxJour = 0;
             for (let j = 1; j <= nbJours; j++) {
@@ -2240,17 +2300,15 @@
             html += '<div class="chart-card-total">Total : <strong>' + d.total.toFixed(1) + ' ' + echapperHtml(u) + '</strong></div>';
             html += '</div>';
 
-            // Barres
             html += '<div class="chart-bars">';
             quantitesParJour.forEach(function (item) {
               const pct = maxJour > 0 ? (item.quantite / maxJour) * 100 : 0;
               const hauteur = item.quantite > 0 ? Math.max(pct, 4) : 0;
-              const jourLabel = item.jour;
 
               html += '<div class="chart-bar-wrapper">';
               if (item.quantite > 0) {
-                html += '<div class="chart-bar" style="height:' + hauteur + '%;" onmouseenter="this.querySelector(\'.bar-tooltip\').style.opacity=1" onmouseleave="this.querySelector(\'.bar-tooltip\').style.opacity=0">';
-                html += '<div class="bar-tooltip">' + item.quantite.toFixed(1) + ' ' + echapperHtml(u) + ' — Jour ' + jourLabel + '</div>';
+                html += '<div class="chart-bar" style="height:' + hauteur + '%;">';
+                html += '<div class="bar-tooltip">' + item.quantite.toFixed(1) + ' ' + echapperHtml(u) + ' — Jour ' + item.jour + '</div>';
                 html += '</div>';
               } else {
                 html += '<div class="chart-bar vide"></div>';
@@ -2259,7 +2317,6 @@
             });
             html += '</div>';
 
-            // Axe des jours (afficher 1, 7, 14, 21, dernier jour)
             html += '<div class="chart-axis">';
             html += '<span>J1</span>';
             if (nbJours >= 7) html += '<span>J7</span>';
@@ -2271,8 +2328,10 @@
             html += '</div>';
           });
 
-          html += '</div>'; // chart-grid
-          html += '</div>'; // chart-section
+          html += '</div>';
+          html += '</div>';
+          html += '</div>';
+          html += '</div>';
         } else {
           html += '<div class="month-subtitle">📈 Aucune vente ce mois</div>';
         }
@@ -2316,10 +2375,19 @@
       zone.innerHTML = html;
     }
 
+    // Ouvre/ferme une carte de mois
     function toggleMois(cle) {
       const carte = document.getElementById('mois-' + cle);
       if (carte) {
         carte.classList.toggle('collapsed');
+      }
+    }
+
+    // Ouvre/ferme la section repliable (évolution des ventes)
+    function toggleCollapsible(cle) {
+      const bloc = document.getElementById('collapsible-' + cle);
+      if (bloc) {
+        bloc.classList.toggle('open');
       }
     }
 
