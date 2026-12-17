@@ -10,7 +10,6 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      /* Mode clair (par défaut) */
       --vert-900: #1b4332;
       --vert-800: #2d6a4f;
       --vert-700: #40916c;
@@ -43,7 +42,6 @@
       --transition: all .2s ease;
     }
 
-    /* Mode sombre */
     body.dark {
       --vert-900: #0d2818;
       --vert-800: #1b4332;
@@ -159,7 +157,6 @@
     }
     .navbar-nav button.actif .badge { background: rgba(255,255,255,.25); }
 
-    /* Bouton thème */
     .btn-theme {
       background: var(--gris-100);
       border: 1px solid var(--gris-200);
@@ -175,17 +172,9 @@
       transition: var(--transition);
       flex-shrink: 0;
     }
+    .btn-theme:hover { background: var(--gris-200); transform: scale(1.05); }
 
-    .btn-theme:hover {
-      background: var(--gris-200);
-      transform: scale(1.05);
-    }
-
-    .navbar-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .navbar-right { display: flex; align-items: center; gap: 8px; }
 
     /* ===================== CONTAINER ===================== */
     .container {
@@ -238,7 +227,6 @@
       white-space: nowrap;
     }
 
-    /* ===================== BOUTON RETOUR ===================== */
     .btn-retour {
       display: inline-flex;
       align-items: center;
@@ -255,11 +243,7 @@
       font-family: inherit;
       margin-bottom: 14px;
     }
-
-    .btn-retour:hover {
-      background: var(--vert-50);
-      border-color: var(--vert-500);
-    }
+    .btn-retour:hover { background: var(--vert-50); border-color: var(--vert-500); }
 
     /* ===================== STATS ===================== */
     .stats-grid {
@@ -278,7 +262,6 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      transition: var(--transition);
     }
 
     .stat-card .stat-label {
@@ -300,10 +283,7 @@
     .stat-card.info .stat-value { color: var(--bleu); }
     .stat-card.warning .stat-value { color: var(--orange); }
 
-    .stat-card .stat-sous {
-      font-size: 12px;
-      color: var(--gris-500);
-    }
+    .stat-card .stat-sous { font-size: 12px; color: var(--gris-500); }
 
     /* ===================== FAMILLES ===================== */
     .familles-grid {
@@ -339,9 +319,7 @@
     .famille-card::before {
       content: '';
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       height: 4px;
       background: var(--vert-600);
     }
@@ -424,9 +402,7 @@
       color: var(--vert-800);
     }
 
-    .famille-card .famille-stat-valeur.alerte {
-      color: var(--rouge);
-    }
+    .famille-card .famille-stat-valeur.alerte { color: var(--rouge); }
 
     .famille-card .famille-arrow {
       position: absolute;
@@ -641,6 +617,10 @@
       flex-wrap: wrap;
     }
 
+    /* Champ conditionnel (Responsable sortie) */
+    .champ-sortie-only { display: none; }
+    .champ-sortie-only.visible { display: flex; }
+
     /* ===================== RECHERCHE ===================== */
     .toolbar {
       display: flex;
@@ -743,7 +723,6 @@
 
     body.dark .badge-ok,
     body.dark .badge-regle { color: var(--vert-500); }
-    body.dark .badge-ok { color: var(--vert-500); }
 
     .badge-unite {
       background: var(--gris-100);
@@ -806,35 +785,13 @@
       to { opacity: 1; transform: translateX(0); }
     }
 
-    /* ===================== ÉTAT VIDE ===================== */
     .vide {
       text-align: center;
       padding: 40px 20px;
       color: var(--gris-400);
       font-size: 14px;
     }
-
     .vide .vide-icone { font-size: 36px; margin-bottom: 8px; }
-
-    /* ===================== RÉSUMÉ ===================== */
-    .table-summary {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding: 12px 18px;
-      background: var(--vert-50);
-      border-bottom: 1px solid var(--gris-200);
-      font-size: 13px;
-    }
-
-    .table-summary .item {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      color: var(--gris-700);
-    }
-
-    .table-summary .item strong { color: var(--vert-800); }
 
     /* ===================== HISTORIQUE MENSUEL ===================== */
     .month-card {
@@ -1241,7 +1198,6 @@
       flex: 1;
     }
 
-    /* Infos produit dans la modale */
     .modal-infos {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -1350,9 +1306,7 @@
 
     .modal-table-scroll { overflow-x: auto; }
 
-    .modal-table-wrapper table {
-      min-width: 640px;
-    }
+    .modal-table-wrapper table { min-width: 640px; }
 
     .modal-empty {
       text-align: center;
@@ -1448,7 +1402,6 @@
         <div class="date-badge" id="date-du-jour">📅 —</div>
       </div>
 
-      <!-- Vue 1 : Grille des familles -->
       <div id="vue-familles">
         <div class="stats-grid">
           <div class="stat-card">
@@ -1476,7 +1429,6 @@
         <div class="familles-grid" id="familles-grid"></div>
       </div>
 
-      <!-- Vue 2 : Articles d'une famille -->
       <div id="vue-articles" style="display: none;">
         <button class="btn-retour" onclick="retourFamilles()">← Retour aux familles</button>
 
@@ -1488,7 +1440,6 @@
                 <tr>
                   <th>Article</th>
                   <th>N° commercial</th>
-                  <th>Responsable</th>
                   <th>Unité</th>
                   <th>Quantité restante</th>
                   <th>Prix / unité</th>
@@ -1575,10 +1526,6 @@
               <label>N° commercial</label>
               <input type="text" id="prod-numcom" placeholder="Ex : COM-2025-001">
             </div>
-            <div class="champ">
-              <label>Responsable</label>
-              <input type="text" id="prod-responsable" placeholder="Ex : Ahmed Benali">
-            </div>
           </div>
           <div class="form-actions">
             <button class="btn btn-primaire" id="btn-sauvegarder-produit" onclick="sauvegarderProduit()">💾 Ajouter le produit</button>
@@ -1602,7 +1549,6 @@
                 <th>Produit</th>
                 <th>Famille</th>
                 <th>N° commercial</th>
-                <th>Responsable</th>
                 <th>Unité</th>
                 <th>Stock</th>
                 <th>Prix/unité</th>
@@ -1638,7 +1584,7 @@
             </div>
             <div class="champ">
               <label>Type <span class="requis">*</span></label>
-              <select id="mvt-type">
+              <select id="mvt-type" onchange="toggleChampResponsable()">
                 <option value="entree">⬇️ Entrée (ajout)</option>
                 <option value="sortie">⬆️ Sortie (retrait)</option>
               </select>
@@ -1666,6 +1612,10 @@
                 <option value="oui">✅ Réglé</option>
               </select>
             </div>
+            <div class="champ champ-sortie-only" id="champ-responsable">
+              <label>Responsable (sortie)</label>
+              <input type="text" id="mvt-responsable" placeholder="Ex : Ahmed Benali">
+            </div>
             <div class="champ">
               <label>Note</label>
               <input type="text" id="mvt-note" placeholder="Ex : Récolte matin">
@@ -1685,7 +1635,6 @@
                 <th>Produit</th>
                 <th>Famille</th>
                 <th>N° commercial</th>
-                <th>Responsable</th>
                 <th>Unité</th>
                 <th>Stock actuel</th>
                 <th>Statut</th>
@@ -1709,7 +1658,7 @@
       <div class="toolbar">
         <div class="search-box">
           <span class="icon">🔍</span>
-          <input type="text" id="recherche-historique" placeholder="Filtrer par produit, client ou BL..." oninput="afficherHistorique()">
+          <input type="text" id="recherche-historique" placeholder="Filtrer par produit, client, BL ou responsable..." oninput="afficherHistorique()">
         </div>
         <select id="filtre-type-historique" onchange="afficherHistorique()" style="max-width:160px;">
           <option value="tous">Tous les types</option>
@@ -1770,6 +1719,7 @@
                   <th>Quantité</th>
                   <th>N° BL</th>
                   <th>Client</th>
+                  <th>Responsable</th>
                   <th>Règlement</th>
                   <th>Note</th>
                 </tr>
@@ -1800,7 +1750,7 @@
     const CLE_HISTORIQUE = 'tama_historique';
     const CLE_VERSION = 'tama_version';
     const CLE_THEME = 'tama_theme';
-    const VERSION = '4';
+    const VERSION = '5';
 
     const NOMS_MOIS = [
       'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
@@ -1843,7 +1793,7 @@
     });
 
     /* ============================================================
-       THÈME (CLAIR / SOMBRE)
+       THÈME
        ============================================================ */
     function chargerTheme() {
       const theme = localStorage.getItem(CLE_THEME);
@@ -1913,8 +1863,20 @@
       return map[unite] || unite || 'kg';
     }
 
+    // Affiche ou masque le champ Responsable selon le type de mouvement
+    function toggleChampResponsable() {
+      const type = document.getElementById('mvt-type').value;
+      const champ = document.getElementById('champ-responsable');
+      if (type === 'sortie') {
+        champ.classList.add('visible');
+      } else {
+        champ.classList.remove('visible');
+        document.getElementById('mvt-responsable').value = '';
+      }
+    }
+
     /* ============================================================
-       60 PRODUITS AGRICOLES D'EXEMPLE (avec N° commercial + responsable)
+       60 PRODUITS AGRICOLES D'EXEMPLE (sans responsable)
        ============================================================ */
     function genererExemplesProduits() {
       const catalogue = [
@@ -1956,12 +1918,6 @@
         'Ferme Al Amal', 'Société AgroSud', 'Groupement Doukkala'
       ];
 
-      const responsables = [
-        'Ahmed Benali', 'Fatima Zahra', 'Mohamed Alami', 'Khadija Idrissi',
-        'Youssef Tazi', 'Amina Berrada', 'Hassan Chraibi', 'Leila Mansouri',
-        'Omar Bennani'
-      ];
-
       const produitsGeneres = [];
       const dateBase = new Date();
 
@@ -1979,7 +1935,6 @@
         dateSortie.setDate(dateBase.getDate() + (index % 90 + 15));
 
         const numcom = 'COM-' + dateBase.getFullYear() + '-' + String(index + 1).padStart(4, '0');
-        const responsable = responsables[index % responsables.length];
 
         produitsGeneres.push({
           id: genererId(),
@@ -1988,13 +1943,16 @@
           dateEntree: dateEntree.toISOString().split('T')[0],
           dateSortie: dateSortie.toISOString().split('T')[0],
           prix: prix, fournisseur: fournisseurs[index % fournisseurs.length],
-          numcom: numcom, responsable: responsable
+          numcom: numcom
         });
       });
 
       return produitsGeneres;
     }
 
+    /* ============================================================
+       HISTORIQUE D'EXEMPLE (responsable uniquement pour les sorties)
+       ============================================================ */
     function genererExemplesHistorique() {
       const exemples = [];
       const dateBase = new Date();
@@ -2002,6 +1960,12 @@
         'Marché Central', 'Grossiste Atlas', 'Supermarché Carrefour',
         'Restaurant Le Jardin', 'Hôtel Palmier', 'Client Particulier',
         'Export Europe', 'Coopérative Locale', 'Épicerie du Coin'
+      ];
+
+      const responsables = [
+        'Ahmed Benali', 'Fatima Zahra', 'Mohamed Alami', 'Khadija Idrissi',
+        'Youssef Tazi', 'Amina Berrada', 'Hassan Chraibi', 'Leila Mansouri',
+        'Omar Bennani'
       ];
 
       for (let i = 0; i < 250; i++) {
@@ -2021,7 +1985,7 @@
         const note = noteList[i % noteList.length];
         const numBL = 'BL-' + date.getFullYear() + '-' + String(i + 1).padStart(4, '0');
 
-        exemples.push({
+        const mouvement = {
           id: genererId(),
           produitNom: produit.nom,
           type: type, quantite: quantite, unite: produit.unite,
@@ -2029,7 +1993,14 @@
           numBL: numBL, client: clients[i % clients.length],
           regle: i % 4 === 0 ? 'non' : 'oui',
           note: note
-        });
+        };
+
+        // Responsable seulement pour les sorties
+        if (type === 'sortie') {
+          mouvement.responsable = responsables[i % responsables.length];
+        }
+
+        exemples.push(mouvement);
       }
 
       exemples.sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
@@ -2093,6 +2064,7 @@
       afficherStocksMouvements();
       afficherHistorique();
       mettreAJourBadges();
+      toggleChampResponsable();
     }
 
     function mettreAJourBadges() {
@@ -2222,7 +2194,7 @@
       const corps = document.getElementById('corps-articles-famille');
 
       if (articles.length === 0) {
-        corps.innerHTML = '<tr><td colspan="7"><div class="vide"><div class="vide-icone">📦</div><p>Aucun article dans cette famille.</p></div></td></tr>';
+        corps.innerHTML = '<tr><td colspan="6"><div class="vide"><div class="vide-icone">📦</div><p>Aucun article dans cette famille.</p></div></td></tr>';
         return;
       }
 
@@ -2239,7 +2211,6 @@
         html += '<tr class="cliquable" onclick="ouvrirModaleProduit(\'' + p.id + '\')">';
         html += '<td><strong>' + echapperHtml(p.nom) + '</strong></td>';
         html += '<td>' + (p.numcom ? '<span class="badge badge-unite">' + echapperHtml(p.numcom) + '</span>' : '-') + '</td>';
-        html += '<td>' + (p.responsable ? echapperHtml(p.responsable) : '-') + '</td>';
         html += '<td><span class="badge badge-unite">' + echapperHtml(u) + '</span></td>';
         html += '<td><span class="stock-valeur">' + Number(p.quantite).toFixed(1) + ' ' + echapperHtml(u) + '</span></td>';
         html += '<td><span class="prix-valeur">' + Number(p.prix).toFixed(2) + ' DH</span></td>';
@@ -2273,13 +2244,12 @@
       if (recherche !== '') {
         liste = produits.filter(function (p) {
           return p.nom.toLowerCase().includes(recherche) ||
-                 (p.numcom && p.numcom.toLowerCase().includes(recherche)) ||
-                 (p.responsable && p.responsable.toLowerCase().includes(recherche));
+                 (p.numcom && p.numcom.toLowerCase().includes(recherche));
         });
       }
 
       if (liste.length === 0) {
-        corps.innerHTML = '<tr><td colspan="10"><div class="vide"><div class="vide-icone">🔍</div><p>Aucun produit trouvé.</p></div></td></tr>';
+        corps.innerHTML = '<tr><td colspan="9"><div class="vide"><div class="vide-icone">🔍</div><p>Aucun produit trouvé.</p></div></td></tr>';
         return;
       }
 
@@ -2296,7 +2266,6 @@
         html += '<td><strong>' + echapperHtml(p.nom) + '</strong></td>';
         html += '<td><span class="badge ' + classeFamille + '">' + echapperHtml(p.categorie) + '</span></td>';
         html += '<td>' + (p.numcom ? '<span class="badge badge-unite">' + echapperHtml(p.numcom) + '</span>' : '-') + '</td>';
-        html += '<td>' + (p.responsable ? echapperHtml(p.responsable) : '-') + '</td>';
         html += '<td><span class="badge badge-unite">' + echapperHtml(u) + '</span></td>';
         html += '<td><span class="stock-valeur">' + Number(p.quantite).toFixed(1) + '</span></td>';
         html += '<td>' + Number(p.prix).toFixed(2) + ' DH</td>';
@@ -2323,7 +2292,6 @@
       const prix = parseFloat(document.getElementById('prod-prix').value);
       const fournisseur = document.getElementById('prod-fournisseur').value.trim();
       const numcom = document.getElementById('prod-numcom').value.trim();
-      const responsable = document.getElementById('prod-responsable').value.trim();
 
       if (nom === '' || categorie === '' || isNaN(quantite) || quantite < 0 || isNaN(prix) || prix < 0) {
         afficherMessage('Veuillez remplir correctement tous les champs obligatoires (*).', 'erreur');
@@ -2337,7 +2305,7 @@
           quantite: quantite, seuil: seuil,
           dateEntree: dateEntree, dateSortie: dateSortie,
           prix: prix, fournisseur: fournisseur,
-          numcom: numcom, responsable: responsable
+          numcom: numcom
         });
         afficherMessage('Produit « ' + nom + ' » ajouté avec succès.', 'succes');
       } else {
@@ -2353,7 +2321,6 @@
           produit.prix = prix;
           produit.fournisseur = fournisseur;
           produit.numcom = numcom;
-          produit.responsable = responsable;
           afficherMessage('Produit « ' + nom + ' » modifié avec succès.', 'succes');
         }
       }
@@ -2378,7 +2345,6 @@
       document.getElementById('prod-prix').value = produit.prix;
       document.getElementById('prod-fournisseur').value = produit.fournisseur || '';
       document.getElementById('prod-numcom').value = produit.numcom || '';
-      document.getElementById('prod-responsable').value = produit.responsable || '';
 
       document.getElementById('titre-form-produit').textContent = '✏️ Modifier le produit';
       document.getElementById('btn-sauvegarder-produit').textContent = '💾 Enregistrer les modifications';
@@ -2400,7 +2366,6 @@
       document.getElementById('prod-prix').value = '';
       document.getElementById('prod-fournisseur').value = '';
       document.getElementById('prod-numcom').value = '';
-      document.getElementById('prod-responsable').value = '';
 
       document.getElementById('titre-form-produit').textContent = '➕ Ajouter un produit';
       document.getElementById('btn-sauvegarder-produit').textContent = '💾 Ajouter le produit';
@@ -2434,10 +2399,8 @@
       document.getElementById('modal-produit-sub').textContent =
         produit.categorie + ' • ' + u + ' • Prix : ' + Number(produit.prix).toFixed(2) + ' DH/' + u;
 
-      // Infos détaillées du produit
       let infosHtml = '';
       infosHtml += '<div class="modal-info-item"><div class="mi-label">N° commercial</div><div class="mi-value">' + (produit.numcom ? echapperHtml(produit.numcom) : '-') + '</div></div>';
-      infosHtml += '<div class="modal-info-item"><div class="mi-label">Responsable</div><div class="mi-value">' + (produit.responsable ? echapperHtml(produit.responsable) : '-') + '</div></div>';
       infosHtml += '<div class="modal-info-item"><div class="mi-label">Fournisseur</div><div class="mi-value">' + (produit.fournisseur ? echapperHtml(produit.fournisseur) : '-') + '</div></div>';
       infosHtml += '<div class="modal-info-item"><div class="mi-label">Date d\'entrée</div><div class="mi-value">' + (produit.dateEntree || '-') + '</div></div>';
       infosHtml += '<div class="modal-info-item"><div class="mi-label">Date de sortie prévue</div><div class="mi-value">' + (produit.dateSortie || '-') + '</div></div>';
@@ -2491,7 +2454,7 @@
       const corps = document.getElementById('modal-corps-mouvements');
 
       if (mouvements.length === 0) {
-        corps.innerHTML = '<tr><td colspan="7"><div class="modal-empty"><div class="modal-empty-icone">📭</div><p>Aucun mouvement pour ce produit.</p></div></td></tr>';
+        corps.innerHTML = '<tr><td colspan="8"><div class="modal-empty"><div class="modal-empty-icone">📭</div><p>Aucun mouvement pour ce produit.</p></div></td></tr>';
         return;
       }
 
@@ -2512,6 +2475,7 @@
         html += '<td><span class="stock-valeur">' + Number(h.quantite).toFixed(1) + ' ' + echapperHtml(u) + '</span></td>';
         html += '<td>' + echapperHtml(h.numBL || '-') + '</td>';
         html += '<td>' + echapperHtml(h.client || '-') + '</td>';
+        html += '<td>' + (h.responsable ? echapperHtml(h.responsable) : '-') + '</td>';
         html += '<td>' + badgeRegle + '</td>';
         html += '<td>' + echapperHtml(h.note || '-') + '</td>';
         html += '</tr>';
@@ -2548,7 +2512,7 @@
       const corps = document.getElementById('corps-stocks-mouvements');
 
       if (produits.length === 0) {
-        corps.innerHTML = '<tr><td colspan="7"><div class="vide"><div class="vide-icone">📦</div><p>Aucun produit enregistré.</p></div></td></tr>';
+        corps.innerHTML = '<tr><td colspan="6"><div class="vide"><div class="vide-icone">📦</div><p>Aucun produit enregistré.</p></div></td></tr>';
         return;
       }
 
@@ -2569,7 +2533,6 @@
         html += '<td><strong>' + echapperHtml(p.nom) + '</strong></td>';
         html += '<td><span class="badge ' + classeFamille + '">' + echapperHtml(p.categorie) + '</span></td>';
         html += '<td>' + (p.numcom ? '<span class="badge badge-unite">' + echapperHtml(p.numcom) + '</span>' : '-') + '</td>';
-        html += '<td>' + (p.responsable ? echapperHtml(p.responsable) : '-') + '</td>';
         html += '<td><span class="badge badge-unite">' + echapperHtml(u) + '</span></td>';
         html += '<td><span class="stock-valeur">' + Number(p.quantite).toFixed(1) + ' ' + echapperHtml(u) + '</span></td>';
         html += '<td>' + statut + '</td>';
@@ -2587,6 +2550,7 @@
       const numBL = document.getElementById('mvt-bl').value.trim();
       const client = document.getElementById('mvt-client').value.trim();
       const regle = document.getElementById('mvt-regle').value;
+      const responsable = document.getElementById('mvt-responsable').value.trim();
       const note = document.getElementById('mvt-note').value.trim();
 
       if (idProduit === '') { afficherMessage('Veuillez choisir un produit.', 'erreur'); return; }
@@ -2607,13 +2571,20 @@
         produit.quantite = Number(produit.quantite) + quantite;
       }
 
-      historique.unshift({
+      const mouvement = {
         id: genererId(),
         produitNom: produit.nom,
         type: type, quantite: quantite, unite: produit.unite,
         date: date || new Date().toISOString().split('T')[0],
         numBL: numBL, client: client, regle: regle, note: note
-      });
+      };
+
+      // Responsable uniquement pour les sorties
+      if (type === 'sortie') {
+        mouvement.responsable = responsable;
+      }
+
+      historique.unshift(mouvement);
 
       sauvegarderDonnees();
       afficherTout();
@@ -2621,6 +2592,7 @@
       document.getElementById('mvt-quantite').value = '';
       document.getElementById('mvt-bl').value = '';
       document.getElementById('mvt-client').value = '';
+      document.getElementById('mvt-responsable').value = '';
       document.getElementById('mvt-note').value = '';
 
       const libelle = type === 'entree' ? 'Entrée' : 'Sortie';
@@ -2645,7 +2617,8 @@
         liste = liste.filter(function (h) {
           return (h.produitNom && h.produitNom.toLowerCase().includes(recherche)) ||
                  (h.client && h.client.toLowerCase().includes(recherche)) ||
-                 (h.numBL && h.numBL.toLowerCase().includes(recherche));
+                 (h.numBL && h.numBL.toLowerCase().includes(recherche)) ||
+                 (h.responsable && h.responsable.toLowerCase().includes(recherche));
         });
       }
       if (filtreType !== 'tous') liste = liste.filter(function (h) { return h.type === filtreType; });
@@ -2745,7 +2718,7 @@
 
         html += '<div class="month-subtitle">📋 Détail des opérations</div>';
         html += '<div class="table-wrapper"><div class="table-scroll"><table>';
-        html += '<thead><tr><th>Date</th><th>Produit</th><th>Type</th><th>Quantité</th><th>N° BL</th><th>Client</th><th>Règlement</th><th>Note</th></tr></thead><tbody>';
+        html += '<thead><tr><th>Date</th><th>Produit</th><th>Type</th><th>Quantité</th><th>N° BL</th><th>Client</th><th>Responsable</th><th>Règlement</th><th>Note</th></tr></thead><tbody>';
 
         ops.forEach(function (h) {
           const badgeType = h.type === 'entree'
@@ -2769,6 +2742,7 @@
           html += '<td><span class="stock-valeur">' + Number(h.quantite).toFixed(1) + ' ' + echapperHtml(u) + '</span></td>';
           html += '<td>' + echapperHtml(h.numBL || '-') + '</td>';
           html += '<td>' + echapperHtml(h.client || '-') + '</td>';
+          html += '<td>' + (h.responsable ? echapperHtml(h.responsable) : '-') + '</td>';
           html += '<td>' + badgeRegle + '</td>';
           html += '<td>' + echapperHtml(h.note || '-') + '</td>';
           html += '</tr>';
