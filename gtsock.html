@@ -96,7 +96,6 @@
       top: 0;
       z-index: 100;
       flex-wrap: wrap;
-      transition: background .3s ease;
     }
 
     .navbar-brand {
@@ -570,8 +569,62 @@
     .btn-warning { background: var(--orange); color: var(--blanc); }
     .btn-warning:hover { background: #c2410c; }
 
+    .btn-export {
+      background: var(--bleu);
+      color: var(--blanc);
+    }
+    .btn-export:hover { background: #1d4ed8; }
+
+    .btn-export-pdf {
+      background: #dc2626;
+      color: var(--blanc);
+    }
+    .btn-export-pdf:hover { background: #b91c1c; }
+
+    .btn-export-csv {
+      background: #059669;
+      color: var(--blanc);
+    }
+    .btn-export-csv:hover { background: #047857; }
+
+    .btn-print {
+      background: #7c3aed;
+      color: var(--blanc);
+    }
+    .btn-print:hover { background: #6d28d9; }
+
     .btn-sm { padding: 5px 10px; font-size: 13px; gap: 4px; }
     .btn-icon { padding: 6px 8px; min-width: 30px; justify-content: center; }
+
+    /* ===================== BARRE D'EXPORT ===================== */
+    .export-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 12px 16px;
+      background: var(--gris-50);
+      border: 1px solid var(--gris-200);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+    }
+
+    .export-bar .export-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gris-700);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-right: 4px;
+    }
+
+    .export-bar .export-info {
+      font-size: 12px;
+      color: var(--gris-500);
+      margin-left: auto;
+      font-weight: 500;
+    }
 
     /* ===================== FORMULAIRES ===================== */
     .form-grid {
@@ -617,7 +670,6 @@
       flex-wrap: wrap;
     }
 
-    /* Champ conditionnel (Responsable sortie) */
     .champ-sortie-only { display: none; }
     .champ-sortie-only.visible { display: flex; }
 
@@ -1351,6 +1403,9 @@
       .modal-body { padding: 16px; }
       .modal-stats { grid-template-columns: 1fr 1fr; }
       .modal-infos { grid-template-columns: 1fr 1fr; }
+
+      .export-bar { padding: 10px 12px; }
+      .export-bar .export-info { margin-left: 0; width: 100%; }
     }
 
     @media (max-width: 480px) {
@@ -1359,6 +1414,57 @@
       .month-stats { grid-template-columns: 1fr 1fr; }
       .familles-grid { grid-template-columns: 1fr 1fr; }
     }
+
+    /* ===================== IMPRESSION ===================== */
+    @media print {
+      .navbar, .btn-theme, .export-bar, .toolbar, .no-print,
+      .btn-retour, .btn, .modal-overlay, .toast-container {
+        display: none !important;
+      }
+
+      body { background: white !important; color: black !important; }
+      body.dark { background: white !important; color: black !important; }
+
+      .container { padding: 0 !important; max-width: 100% !important; }
+
+      .section { display: none !important; }
+      .section.active { display: block !important; }
+
+      .stat-card, .card, .table-wrapper, .month-card,
+      .famille-card, .famille-articles-wrapper {
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+        background: white !important;
+      }
+
+      .table-scroll { overflow: visible !important; }
+      table { min-width: 0 !important; width: 100% !important; }
+
+      .print-header {
+        display: block !important;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #333;
+      }
+
+      .print-header h1 {
+        font-size: 1.5rem;
+        margin-bottom: 4px;
+      }
+
+      .print-header .print-info {
+        font-size: 12px;
+        color: #666;
+      }
+
+      .month-card.collapsed .month-body { display: block !important; }
+
+      a[href]::after {
+        content: "";
+      }
+    }
+
+    .print-header { display: none; }
   </style>
 </head>
 <body>
@@ -1392,7 +1498,13 @@
 
   <main class="container">
 
-    <!-- ===================== SECTION DÉTAIL (FAMILLES → ARTICLES) ===================== -->
+    <!-- ===================== EN-TÊTE IMPRESSION ===================== -->
+    <div class="print-header" id="print-header">
+      <h1>T.A.M.A — Gestion de Stock Agricole</h1>
+      <div class="print-info" id="print-info">—</div>
+    </div>
+
+    <!-- ===================== SECTION DÉTAIL ===================== -->
     <section id="section-detail" class="section active">
       <div class="page-header">
         <div>
@@ -1426,11 +1538,26 @@
           </div>
         </div>
 
+        <div class="export-bar no-print">
+          <span class="export-label">📤 Exporter / Imprimer :</span>
+          <button class="btn btn-export-pdf btn-sm" onclick="imprimerEtat()">🖨️ Imprimer l'état</button>
+          <button class="btn btn-export-csv btn-sm" onclick="exporterCSV('familles')">📊 CSV familles</button>
+          <span class="export-info" id="export-info-detail"></span>
+        </div>
+
         <div class="familles-grid" id="familles-grid"></div>
       </div>
 
       <div id="vue-articles" style="display: none;">
         <button class="btn-retour" onclick="retourFamilles()">← Retour aux familles</button>
+
+        <div class="export-bar no-print">
+          <span class="export-label">📤 Exporter / Imprimer :</span>
+          <button class="btn btn-export-pdf btn-sm" onclick="imprimerEtat()">🖨️ Imprimer l'état</button>
+          <button class="btn btn-export-csv btn-sm" onclick="exporterCSV('famille-articles')">📊 CSV articles</button>
+          <button class="btn btn-export-pdf btn-sm" onclick="exporterPDF('famille-articles')">📄 PDF articles</button>
+          <span class="export-info" id="export-info-famille"></span>
+        </div>
 
         <div class="famille-articles-wrapper">
           <div class="famille-articles-header" id="famille-articles-header"></div>
@@ -1462,7 +1589,7 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card no-print">
         <div class="card-header">
           <h3 id="titre-form-produit">➕ Ajouter un produit</h3>
         </div>
@@ -1534,11 +1661,34 @@
         </div>
       </div>
 
-      <div class="toolbar">
+      <div class="toolbar no-print">
         <div class="search-box">
           <span class="icon">🔍</span>
           <input type="text" id="recherche-produit" placeholder="Rechercher un produit..." oninput="afficherProduits()">
         </div>
+        <select id="filtre-famille-produit" onchange="afficherProduits()" style="max-width:180px;">
+          <option value="toutes">Toutes familles</option>
+          <option value="Légumes">Légumes</option>
+          <option value="Fruits">Fruits</option>
+          <option value="Céréales">Céréales</option>
+          <option value="Tubercules">Tubercules</option>
+          <option value="Légumineuses">Légumineuses</option>
+          <option value="Oléagineux">Oléagineux</option>
+          <option value="Autres">Autres</option>
+        </select>
+        <select id="filtre-statut-produit" onchange="afficherProduits()" style="max-width:180px;">
+          <option value="tous">Tous statuts</option>
+          <option value="ok">✅ Disponibles</option>
+          <option value="faible">⚠️ Stock faible</option>
+        </select>
+      </div>
+
+      <div class="export-bar no-print">
+        <span class="export-label">📤 Exporter / Imprimer :</span>
+        <button class="btn btn-export-pdf btn-sm" onclick="imprimerEtat()">🖨️ Imprimer l'état</button>
+        <button class="btn btn-export-csv btn-sm" onclick="exporterCSV('produits')">📊 CSV produits</button>
+        <button class="btn btn-export-pdf btn-sm" onclick="exporterPDF('produits')">📄 PDF produits</button>
+        <span class="export-info" id="export-info-produits"></span>
       </div>
 
       <div class="table-wrapper">
@@ -1554,7 +1704,7 @@
                 <th>Prix/unité</th>
                 <th>Fournisseur</th>
                 <th>Statut</th>
-                <th>Actions</th>
+                <th class="no-print">Actions</th>
               </tr>
             </thead>
             <tbody id="corps-produits"></tbody>
@@ -1572,7 +1722,7 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card no-print">
         <div class="card-header">
           <h3>🔄 Enregistrer un mouvement</h3>
         </div>
@@ -1627,6 +1777,14 @@
         </div>
       </div>
 
+      <div class="export-bar no-print">
+        <span class="export-label">📤 Exporter / Imprimer :</span>
+        <button class="btn btn-export-pdf btn-sm" onclick="imprimerEtat()">🖨️ Imprimer l'état</button>
+        <button class="btn btn-export-csv btn-sm" onclick="exporterCSV('mouvements')">📊 CSV stocks</button>
+        <button class="btn btn-export-pdf btn-sm" onclick="exporterPDF('mouvements')">📄 PDF stocks</button>
+        <span class="export-info" id="export-info-mouvements"></span>
+      </div>
+
       <div class="table-wrapper">
         <div class="table-scroll">
           <table>
@@ -1655,7 +1813,7 @@
         </div>
       </div>
 
-      <div class="toolbar">
+      <div class="toolbar no-print">
         <div class="search-box">
           <span class="icon">🔍</span>
           <input type="text" id="recherche-historique" placeholder="Filtrer par produit, client, BL ou responsable..." oninput="afficherHistorique()">
@@ -1672,12 +1830,20 @@
         </select>
       </div>
 
+      <div class="export-bar no-print">
+        <span class="export-label">📤 Exporter / Imprimer :</span>
+        <button class="btn btn-export-pdf btn-sm" onclick="imprimerEtat()">🖨️ Imprimer l'état</button>
+        <button class="btn btn-export-csv btn-sm" onclick="exporterCSV('historique')">📊 CSV historique</button>
+        <button class="btn btn-export-pdf btn-sm" onclick="exporterPDF('historique')">📄 PDF historique</button>
+        <span class="export-info" id="export-info-historique"></span>
+      </div>
+
       <div id="zone-historique-mois"></div>
     </section>
 
   </main>
 
-  <!-- ===================== MODALE : MOUVEMENTS D'UN PRODUIT ===================== -->
+  <!-- ===================== MODALE ===================== -->
   <div class="modal-overlay" id="modal-produit" onclick="fermerModaleProduit(event)">
     <div class="modal" onclick="event.stopPropagation()">
       <div class="modal-header">
@@ -1706,6 +1872,7 @@
             <option value="oui">Réglé</option>
             <option value="non">Non réglé</option>
           </select>
+          <button class="btn btn-export-csv btn-sm" onclick="exporterCSVModal()">📊 CSV</button>
         </div>
 
         <div class="modal-section-title">📜 Historique des mouvements</div>
@@ -1863,7 +2030,6 @@
       return map[unite] || unite || 'kg';
     }
 
-    // Affiche ou masque le champ Responsable selon le type de mouvement
     function toggleChampResponsable() {
       const type = document.getElementById('mvt-type').value;
       const champ = document.getElementById('champ-responsable');
@@ -1876,7 +2042,7 @@
     }
 
     /* ============================================================
-       60 PRODUITS AGRICOLES D'EXEMPLE (sans responsable)
+       60 PRODUITS
        ============================================================ */
     function genererExemplesProduits() {
       const catalogue = [
@@ -1950,9 +2116,6 @@
       return produitsGeneres;
     }
 
-    /* ============================================================
-       HISTORIQUE D'EXEMPLE (responsable uniquement pour les sorties)
-       ============================================================ */
     function genererExemplesHistorique() {
       const exemples = [];
       const dateBase = new Date();
@@ -1995,7 +2158,6 @@
           note: note
         };
 
-        // Responsable seulement pour les sorties
         if (type === 'sortie') {
           mouvement.responsable = responsables[i % responsables.length];
         }
@@ -2065,6 +2227,7 @@
       afficherHistorique();
       mettreAJourBadges();
       toggleChampResponsable();
+      mettreAJourInfosExport();
     }
 
     function mettreAJourBadges() {
@@ -2234,24 +2397,44 @@
     }
 
     /* ============================================================
-       PRODUITS
+       PRODUITS (avec filtres famille + statut)
        ============================================================ */
-    function afficherProduits() {
+    function getProduitsFiltres() {
       const recherche = document.getElementById('recherche-produit').value.trim().toLowerCase();
-      const corps = document.getElementById('corps-produits');
+      const filtreFamille = document.getElementById('filtre-famille-produit').value;
+      const filtreStatut = document.getElementById('filtre-statut-produit').value;
 
-      let liste = produits;
+      let liste = produits.slice();
+
       if (recherche !== '') {
-        liste = produits.filter(function (p) {
+        liste = liste.filter(function (p) {
           return p.nom.toLowerCase().includes(recherche) ||
                  (p.numcom && p.numcom.toLowerCase().includes(recherche));
         });
       }
+      if (filtreFamille !== 'toutes') {
+        liste = liste.filter(function (p) { return p.categorie === filtreFamille; });
+      }
+      if (filtreStatut === 'ok') {
+        liste = liste.filter(function (p) { return Number(p.quantite) > Number(p.seuil); });
+      } else if (filtreStatut === 'faible') {
+        liste = liste.filter(function (p) { return Number(p.quantite) <= Number(p.seuil); });
+      }
+
+      return liste;
+    }
+
+    function afficherProduits() {
+      const liste = getProduitsFiltres();
+      const corps = document.getElementById('corps-produits');
 
       if (liste.length === 0) {
         corps.innerHTML = '<tr><td colspan="9"><div class="vide"><div class="vide-icone">🔍</div><p>Aucun produit trouvé.</p></div></td></tr>';
         return;
       }
+
+      // Tri alphabétique
+      liste.sort(function (a, b) { return a.nom.localeCompare(b.nom); });
 
       let html = '';
       liste.forEach(function (p) {
@@ -2271,7 +2454,7 @@
         html += '<td>' + Number(p.prix).toFixed(2) + ' DH</td>';
         html += '<td>' + echapperHtml(p.fournisseur || '-') + '</td>';
         html += '<td>' + statut + '</td>';
-        html += '<td><div class="cell-actions" onclick="event.stopPropagation()">';
+        html += '<td class="no-print"><div class="cell-actions" onclick="event.stopPropagation()">';
         html += '<button class="btn btn-warning btn-sm btn-icon" title="Modifier" onclick="modifierProduit(\'' + p.id + '\')">✏️</button>';
         html += '<button class="btn btn-danger btn-sm btn-icon" title="Supprimer" onclick="supprimerProduit(\'' + p.id + '\')">🗑️</button>';
         html += '</div></td>';
@@ -2384,7 +2567,7 @@
     }
 
     /* ============================================================
-       MODALE : MOUVEMENTS D'UN PRODUIT
+       MODALE
        ============================================================ */
     function ouvrirModaleProduit(id) {
       const produit = produits.find(function (p) { return p.id === id; });
@@ -2579,7 +2762,6 @@
         numBL: numBL, client: client, regle: regle, note: note
       };
 
-      // Responsable uniquement pour les sorties
       if (type === 'sortie') {
         mouvement.responsable = responsable;
       }
@@ -2606,11 +2788,10 @@
     /* ============================================================
        HISTORIQUE PAR MOIS
        ============================================================ */
-    function afficherHistorique() {
+    function getHistoriqueFiltre() {
       const recherche = document.getElementById('recherche-historique').value.trim().toLowerCase();
       const filtreType = document.getElementById('filtre-type-historique').value;
       const filtreRegle = document.getElementById('filtre-regle-historique').value;
-      const zone = document.getElementById('zone-historique-mois');
 
       let liste = historique.slice();
       if (recherche !== '') {
@@ -2623,6 +2804,13 @@
       }
       if (filtreType !== 'tous') liste = liste.filter(function (h) { return h.type === filtreType; });
       if (filtreRegle !== 'tous') liste = liste.filter(function (h) { return h.regle === filtreRegle; });
+
+      return liste;
+    }
+
+    function afficherHistorique() {
+      const liste = getHistoriqueFiltre();
+      const zone = document.getElementById('zone-historique-mois');
 
       if (liste.length === 0) {
         zone.innerHTML = '<div class="table-wrapper"><div class="vide"><div class="vide-icone">📜</div><p>Aucune opération trouvée.</p></div></div>';
@@ -2924,6 +3112,339 @@
     function toggleCollapsible(cle) {
       const bloc = document.getElementById('collapsible-' + cle);
       if (bloc) bloc.classList.toggle('open');
+    }
+
+    /* ============================================================
+       EXPORT / IMPRESSION
+       ============================================================ */
+    function mettreAJourInfosExport() {
+      const infosDetail = document.getElementById('export-info-detail');
+      if (infosDetail) {
+        infosDetail.textContent = produits.length + ' articles • ' + Object.keys(grouperParFamille()).length + ' familles';
+      }
+
+      const infosProduits = document.getElementById('export-info-produits');
+      if (infosProduits) {
+        const liste = getProduitsFiltres();
+        infosProduits.textContent = liste.length + ' produit' + (liste.length > 1 ? 's' : '') + ' affiché' + (liste.length > 1 ? 's' : '');
+      }
+
+      const infosMouvements = document.getElementById('export-info-mouvements');
+      if (infosMouvements) {
+        infosMouvements.textContent = produits.length + ' produits • ' + historique.length + ' mouvements';
+      }
+
+      const infosHist = document.getElementById('export-info-historique');
+      if (infosHist) {
+        const liste = getHistoriqueFiltre();
+        infosHist.textContent = liste.length + ' opération' + (liste.length > 1 ? 's' : '') + ' affichée' + (liste.length > 1 ? 's' : '');
+      }
+
+      const infosFamille = document.getElementById('export-info-famille');
+      if (infosFamille && familleActive) {
+        const articles = produits.filter(function (p) { return p.categorie === familleActive; });
+        infosFamille.textContent = articles.length + ' article' + (articles.length > 1 ? 's' : '') + ' dans « ' + familleActive + ' »';
+      }
+    }
+
+    function grouperParFamille() {
+      const groupes = {};
+      produits.forEach(function (p) {
+        if (!groupes[p.categorie]) groupes[p.categorie] = [];
+        groupes[p.categorie].push(p);
+      });
+      return groupes;
+    }
+
+    // Télécharge un fichier CSV
+    function telechargerFichier(nomFichier, contenu, mimeType) {
+      const blob = new Blob([contenu], { type: mimeType || 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = nomFichier;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Échappe une valeur pour CSV
+    function csvEchapper(valeur) {
+      if (valeur === null || valeur === undefined) return '';
+      const str = String(valeur);
+      if (str.includes(';') || str.includes('"') || str.includes('\n')) {
+        return '"' + str.replace(/"/g, '""') + '"';
+      }
+      return str;
+    }
+
+    // Génère le contenu CSV selon la source
+    function genererCSV(source) {
+      const lignes = [];
+      const separateur = ';';
+
+      if (source === 'familles') {
+        // Une ligne par famille
+        lignes.push(['Famille', 'Nombre articles', 'Quantité totale', 'Valeur stock (DH)', 'Alertes'].join(separateur));
+
+        const groupes = grouperParFamille();
+        const ordreFamilles = ['Légumes', 'Fruits', 'Céréales', 'Tubercules', 'Légumineuses', 'Oléagineux', 'Autres'];
+        const famillesPresentes = ordreFamilles.filter(function (f) { return groupes[f]; });
+        Object.keys(groupes).forEach(function (f) {
+          if (famillesPresentes.indexOf(f) === -1) famillesPresentes.push(f);
+        });
+
+        famillesPresentes.forEach(function (famille) {
+          const articles = groupes[famille];
+          const nb = articles.length;
+          const qte = articles.reduce(function (s, p) { return s + Number(p.quantite); }, 0);
+          const val = articles.reduce(function (s, p) { return s + (Number(p.quantite) * Number(p.prix)); }, 0);
+          const alertes = articles.filter(function (p) { return Number(p.quantite) <= Number(p.seuil); }).length;
+          lignes.push([csvEchapper(famille), nb, qte.toFixed(1), val.toFixed(2), alertes].join(separateur));
+        });
+      }
+
+      else if (source === 'famille-articles') {
+        if (!familleActive) {
+          afficherMessage('Aucune famille ouverte.', 'erreur');
+          return null;
+        }
+        lignes.push(['Article', 'N° commercial', 'Unité', 'Quantité', 'Prix unitaire (DH)', 'Valeur stock (DH)', 'Fournisseur', 'Statut'].join(separateur));
+
+        const articles = produits.filter(function (p) { return p.categorie === familleActive; });
+        articles.sort(function (a, b) { return a.nom.localeCompare(b.nom); });
+
+        articles.forEach(function (p) {
+          const enAlerte = Number(p.quantite) <= Number(p.seuil);
+          const u = libelleUnite(p.unite);
+          const val = Number(p.quantite) * Number(p.prix);
+          lignes.push([
+            csvEchapper(p.nom),
+            csvEchapper(p.numcom || ''),
+            csvEchapper(u),
+            Number(p.quantite).toFixed(1),
+            Number(p.prix).toFixed(2),
+            val.toFixed(2),
+            csvEchapper(p.fournisseur || ''),
+            enAlerte ? 'Faible' : 'Disponible'
+          ].join(separateur));
+        });
+      }
+
+      else if (source === 'produits') {
+        lignes.push(['Produit', 'Famille', 'N° commercial', 'Unité', 'Stock', 'Seuil', 'Prix unitaire (DH)', 'Valeur stock (DH)', 'Fournisseur', 'Date entrée', 'Date sortie', 'Statut'].join(separateur));
+
+        const liste = getProduitsFiltres();
+        liste.sort(function (a, b) { return a.nom.localeCompare(b.nom); });
+
+        liste.forEach(function (p) {
+          const enAlerte = Number(p.quantite) <= Number(p.seuil);
+          const u = libelleUnite(p.unite);
+          const val = Number(p.quantite) * Number(p.prix);
+          lignes.push([
+            csvEchapper(p.nom),
+            csvEchapper(p.categorie),
+            csvEchapper(p.numcom || ''),
+            csvEchapper(u),
+            Number(p.quantite).toFixed(1),
+            Number(p.seuil).toFixed(1),
+            Number(p.prix).toFixed(2),
+            val.toFixed(2),
+            csvEchapper(p.fournisseur || ''),
+            csvEchapper(p.dateEntree || ''),
+            csvEchapper(p.dateSortie || ''),
+            enAlerte ? 'Faible' : 'Disponible'
+          ].join(separateur));
+        });
+      }
+
+      else if (source === 'mouvements') {
+        lignes.push(['Produit', 'Famille', 'N° commercial', 'Unité', 'Stock actuel', 'Seuil', 'Prix unitaire (DH)', 'Statut'].join(separateur));
+
+        const produitsTries = produits.slice().sort(function (a, b) { return a.nom.localeCompare(b.nom); });
+
+        produitsTries.forEach(function (p) {
+          const enAlerte = Number(p.quantite) <= Number(p.seuil);
+          const u = libelleUnite(p.unite);
+          lignes.push([
+            csvEchapper(p.nom),
+            csvEchapper(p.categorie),
+            csvEchapper(p.numcom || ''),
+            csvEchapper(u),
+            Number(p.quantite).toFixed(1),
+            Number(p.seuil).toFixed(1),
+            Number(p.prix).toFixed(2),
+            enAlerte ? 'Faible' : 'Disponible'
+          ].join(separateur));
+        });
+      }
+
+      else if (source === 'historique') {
+        lignes.push(['Date', 'Produit', 'Type', 'Quantité', 'Unité', 'N° BL', 'Client', 'Responsable', 'Règlement', 'Note'].join(separateur));
+
+        const liste = getHistoriqueFiltre();
+        liste.sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
+
+        liste.forEach(function (h) {
+          let unite = h.unite;
+          if (!unite) {
+            const prod = produits.find(function (p) { return p.nom === h.produitNom; });
+            unite = prod ? prod.unite : 'kg';
+          }
+          const u = libelleUnite(unite);
+          lignes.push([
+            csvEchapper(h.date || ''),
+            csvEchapper(h.produitNom),
+            h.type === 'entree' ? 'Entrée' : 'Sortie',
+            Number(h.quantite).toFixed(1),
+            csvEchapper(u),
+            csvEchapper(h.numBL || ''),
+            csvEchapper(h.client || ''),
+            csvEchapper(h.responsable || ''),
+            h.regle === 'oui' ? 'Réglé' : 'Non réglé',
+            csvEchapper(h.note || '')
+          ].join(separateur));
+        });
+      }
+
+      else if (source === 'modal') {
+        if (!produitModalCourant) return null;
+        const produit = produitModalCourant;
+        const u = libelleUnite(produit.unite);
+
+        lignes.push(['Produit', csvEchapper(produit.nom)].join(separateur));
+        lignes.push(['Famille', csvEchapper(produit.categorie)].join(separateur));
+        lignes.push(['N° commercial', csvEchapper(produit.numcom || '')].join(separateur));
+        lignes.push(['Unité', csvEchapper(u)].join(separateur));
+        lignes.push(['Stock actuel', Number(produit.quantite).toFixed(1) + ' ' + u].join(separateur));
+        lignes.push(['Prix unitaire', Number(produit.prix).toFixed(2) + ' DH'].join(separateur));
+        lignes.push('');
+
+        lignes.push(['Date', 'Type', 'Quantité', 'N° BL', 'Client', 'Responsable', 'Règlement', 'Note'].join(separateur));
+
+        let mouvements = historique.filter(function (h) { return h.produitNom === produit.nom; });
+        const filtreType = document.getElementById('modal-filtre-type').value;
+        const filtreRegle = document.getElementById('modal-filtre-regle').value;
+
+        if (filtreType !== 'tous') mouvements = mouvements.filter(function (h) { return h.type === filtreType; });
+        if (filtreRegle !== 'tous') mouvements = mouvements.filter(function (h) { return h.regle === filtreRegle; });
+
+        mouvements.sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
+
+        mouvements.forEach(function (h) {
+          lignes.push([
+            csvEchapper(h.date || ''),
+            h.type === 'entree' ? 'Entrée' : 'Sortie',
+            Number(h.quantite).toFixed(1) + ' ' + u,
+            csvEchapper(h.numBL || ''),
+            csvEchapper(h.client || ''),
+            csvEchapper(h.responsable || ''),
+            h.regle === 'oui' ? 'Réglé' : 'Non réglé',
+            csvEchapper(h.note || '')
+          ].join(separateur));
+        });
+      }
+
+      return lignes.join('\n');
+    }
+
+    // Exporte en CSV
+    function exporterCSV(source) {
+      const csv = genererCSV(source);
+      if (!csv) return;
+
+      const dateStr = new Date().toISOString().split('T')[0];
+      let nomFichier = 'TAMA_' + source + '_' + dateStr + '.csv';
+
+      // BOM UTF-8 pour Excel
+      telechargerFichier(nomFichier, '\uFEFF' + csv, 'text/csv;charset=utf-8');
+      afficherMessage('Export CSV : ' + nomFichier, 'succes');
+    }
+
+    function exporterCSVModal() {
+      if (!produitModalCourant) return;
+      const csv = genererCSV('modal');
+      if (!csv) return;
+
+      const dateStr = new Date().toISOString().split('T')[0];
+      const nomFichier = 'TAMA_mouvements_' + produitModalCourant.nom.replace(/\s+/g, '_') + '_' + dateStr + '.csv';
+
+      telechargerFichier(nomFichier, '\uFEFF' + csv, 'text/csv;charset=utf-8');
+      afficherMessage('Export CSV : ' + nomFichier, 'succes');
+    }
+
+    // Exporte en PDF (via fenêtre d'impression)
+    function exporterPDF(source) {
+      // On utilise la même logique que l'impression mais avec un nom de fichier spécifique
+      // L'utilisateur peut ensuite "Enregistrer en PDF" depuis la fenêtre d'impression
+      imprimerEtat(source);
+    }
+
+    // Prépare et lance l'impression de l'état courant
+    function imprimerEtat(source) {
+      const sectionActive = document.querySelector('.section.active');
+      const nomSection = sectionActive ? sectionActive.id.replace('section-', '') : 'inconnu';
+
+      // Met à jour le header d'impression
+      const dateStr = new Date().toLocaleDateString('fr-FR', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      });
+
+      let titre = '';
+      let details = '';
+
+      if (nomSection === 'detail') {
+        if (familleActive) {
+          titre = 'Détail — Famille ' + familleActive;
+          const articles = produits.filter(function (p) { return p.categorie === familleActive; });
+          details = articles.length + ' article' + (articles.length > 1 ? 's' : '') + ' • Édité le ' + dateStr;
+        } else {
+          titre = 'Vue d\'ensemble — Familles d\'articles';
+          const groupes = grouperParFamille();
+          details = produits.length + ' articles • ' + Object.keys(groupes).length + ' familles • Édité le ' + dateStr;
+        }
+      } else if (nomSection === 'produits') {
+        const liste = getProduitsFiltres();
+        titre = 'Liste des produits';
+        let filtres = [];
+        const recherche = document.getElementById('recherche-produit').value.trim();
+        const filtreFamille = document.getElementById('filtre-famille-produit').value;
+        const filtreStatut = document.getElementById('filtre-statut-produit').value;
+
+        if (recherche) filtres.push('Recherche : "' + recherche + '"');
+        if (filtreFamille !== 'toutes') filtres.push('Famille : ' + filtreFamille);
+        if (filtreStatut === 'ok') filtres.push('Statut : Disponibles');
+        if (filtreStatut === 'faible') filtres.push('Statut : Stock faible');
+
+        details = liste.length + ' produit' + (liste.length > 1 ? 's' : '') + ' affiché' + (liste.length > 1 ? 's' : '');
+        if (filtres.length > 0) details += ' • Filtres : ' + filtres.join(', ');
+        details += ' • Édité le ' + dateStr;
+      } else if (nomSection === 'mouvements') {
+        titre = 'Stock actuel — Entrées / Sorties';
+        details = produits.length + ' produits • Édité le ' + dateStr;
+      } else if (nomSection === 'historique') {
+        const liste = getHistoriqueFiltre();
+        titre = 'Historique des opérations';
+        let filtres = [];
+        const recherche = document.getElementById('recherche-historique').value.trim();
+        const filtreType = document.getElementById('filtre-type-historique').value;
+        const filtreRegle = document.getElementById('filtre-regle-historique').value;
+
+        if (recherche) filtres.push('Recherche : "' + recherche + '"');
+        if (filtreType !== 'tous') filtres.push('Type : ' + (filtreType === 'entree' ? 'Entrées' : 'Sorties'));
+        if (filtreRegle !== 'tous') filtres.push('Règlement : ' + (filtreRegle === 'oui' ? 'Réglé' : 'Non réglé'));
+
+        details = liste.length + ' opération' + (liste.length > 1 ? 's' : '') + ' affichée' + (liste.length > 1 ? 's' : '');
+        if (filtres.length > 0) details += ' • Filtres : ' + filtres.join(', ');
+        details += ' • Édité le ' + dateStr;
+      }
+
+      document.getElementById('print-info').innerHTML =
+        '<strong>' + echapperHtml(titre) + '</strong><br>' + echapperHtml(details);
+
+      // Lance l'impression
+      window.print();
     }
 
     /* ============================================================
