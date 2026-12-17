@@ -154,6 +154,9 @@
       font-weight: 700;
       color: var(--vert-800);
       letter-spacing: -.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .page-header .sous-titre {
@@ -171,6 +174,29 @@
       color: var(--gris-700);
       border: 1px solid var(--gris-200);
       white-space: nowrap;
+    }
+
+    /* ===================== BOUTON RETOUR ===================== */
+    .btn-retour {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      background: var(--blanc);
+      color: var(--vert-800);
+      border: 1px solid var(--gris-200);
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: inherit;
+      margin-bottom: 14px;
+    }
+
+    .btn-retour:hover {
+      background: var(--vert-50);
+      border-color: var(--vert-500);
     }
 
     /* ===================== STATS ===================== */
@@ -214,6 +240,222 @@
     .stat-card .stat-sous {
       font-size: 12px;
       color: var(--gris-500);
+    }
+
+    /* ===================== FAMILLES (GRILLE) ===================== */
+    .familles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .famille-card {
+      background: var(--blanc);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--ombre-sm);
+      border: 1px solid var(--gris-200);
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+      font-family: inherit;
+      text-align: left;
+    }
+
+    .famille-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--ombre-md);
+      border-color: var(--vert-500);
+    }
+
+    .famille-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--vert-600);
+    }
+
+    .famille-card.famille-legumes::before { background: #166534; }
+    .famille-card.famille-fruits::before { background: #ea580c; }
+    .famille-card.famille-cereales::before { background: #ca8a04; }
+    .famille-card.famille-tubercules::before { background: #7c3aed; }
+    .famille-card.famille-legumineuses::before { background: #0891b2; }
+    .famille-card.famille-oleagineux::before { background: #db2777; }
+    .famille-card.famille-autres::before { background: var(--gris-400); }
+
+    .famille-card .famille-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .famille-card .famille-icone {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--vert-50);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .famille-card.famille-legumes .famille-icone { background: #dcfce7; }
+    .famille-card.famille-fruits .famille-icone { background: #ffedd5; }
+    .famille-card.famille-cereales .famille-icone { background: #fef9c3; }
+    .famille-card.famille-tubercules .famille-icone { background: #f3e8ff; }
+    .famille-card.famille-legumineuses .famille-icone { background: #e0f2fe; }
+    .famille-card.famille-oleagineux .famille-icone { background: #fce7f3; }
+
+    .famille-card .famille-nom {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gris-900);
+      letter-spacing: -.01em;
+    }
+
+    .famille-card .famille-nb {
+      font-size: 12px;
+      color: var(--gris-500);
+      font-weight: 600;
+    }
+
+    .famille-card .famille-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 8px;
+      border-top: 1px solid var(--gris-100);
+    }
+
+    .famille-card .famille-stat-ligne {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .famille-card .famille-stat-label {
+      color: var(--gris-500);
+      font-weight: 500;
+    }
+
+    .famille-card .famille-stat-valeur {
+      font-weight: 700;
+      color: var(--vert-800);
+    }
+
+    .famille-card .famille-stat-valeur.alerte {
+      color: var(--rouge);
+    }
+
+    .famille-card .famille-arrow {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--gris-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: var(--gris-500);
+      transition: var(--transition);
+    }
+
+    .famille-card:hover .famille-arrow {
+      background: var(--vert-600);
+      color: var(--blanc);
+      transform: translateX(2px);
+    }
+
+    /* ===================== ARTICLES D'UNE FAMILLE ===================== */
+    .famille-articles-header {
+      background: var(--vert-800);
+      color: var(--blanc);
+      padding: 16px 20px;
+      border-radius: var(--radius) var(--radius) 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .famille-articles-header .fa-titre {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .famille-articles-header .fa-icone {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .famille-articles-header h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--blanc);
+    }
+
+    .famille-articles-header .fa-sub {
+      font-size: 12px;
+      color: rgba(255,255,255,.85);
+      margin-top: 2px;
+    }
+
+    .famille-articles-header .fa-stats {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .famille-articles-header .fa-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
+
+    .famille-articles-header .fa-stat-label {
+      font-size: 10px;
+      color: rgba(255,255,255,.75);
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+
+    .famille-articles-header .fa-stat-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--blanc);
+    }
+
+    .famille-articles-wrapper {
+      background: var(--blanc);
+      border-radius: var(--radius);
+      box-shadow: var(--ombre-sm);
+      border: 1px solid var(--gris-200);
+      overflow: hidden;
+      margin-bottom: 20px;
     }
 
     /* ===================== CARTES ===================== */
@@ -400,7 +642,6 @@
     tbody tr:hover { background: var(--vert-50); }
     td strong { color: var(--gris-900); font-weight: 600; }
 
-    /* Ligne cliquable */
     tbody tr.cliquable { cursor: pointer; transition: background .15s; }
     tbody tr.cliquable:hover { background: var(--vert-50); }
     tbody tr.cliquable td strong::after {
@@ -913,7 +1154,6 @@
       flex: 1;
     }
 
-    /* Stats du produit dans la modale */
     .modal-stats {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -1026,6 +1266,11 @@
       .collapsible-header { padding: 10px 14px; }
       .toast-container { left: 12px; right: 12px; max-width: none; top: 70px; }
 
+      .familles-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+      .famille-card { padding: 14px; }
+      .famille-card .famille-icone { width: 36px; height: 36px; font-size: 18px; }
+      .famille-card .famille-nom { font-size: .92rem; }
+
       .modal-overlay { padding: 0; align-items: stretch; }
       .modal { max-height: 100vh; border-radius: 0; }
       .modal-header { padding: 14px 16px; }
@@ -1038,6 +1283,7 @@
       .stats-grid { grid-template-columns: 1fr; }
       .navbar-nav { gap: 4px; }
       .month-stats { grid-template-columns: 1fr 1fr; }
+      .familles-grid { grid-template-columns: 1fr 1fr; }
     }
   </style>
 </head>
@@ -1051,7 +1297,7 @@
     </div>
     <div class="navbar-nav">
       <button class="actif" id="nav-detail" onclick="afficherSection('detail')">
-        <span>📋</span><span class="nav-label">Détail</span>
+        <span>📋</span><span class="nav-label">Familles</span>
       </button>
       <button id="nav-produits" onclick="afficherSection('produits')">
         <span>📦</span><span class="nav-label">Produits</span>
@@ -1069,59 +1315,68 @@
 
   <main class="container">
 
-    <!-- ===================== SECTION DÉTAIL ===================== -->
+    <!-- ===================== SECTION DÉTAIL (FAMILLES → ARTICLES) ===================== -->
     <section id="section-detail" class="section active">
       <div class="page-header">
         <div>
-          <h2>📋 Détail des articles par famille</h2>
-          <div class="sous-titre">Cliquez sur un article pour voir ses mouvements</div>
+          <h2 id="detail-titre">📋 Familles d'articles</h2>
+          <div class="sous-titre" id="detail-sous-titre">Cliquez sur une famille pour voir ses articles</div>
         </div>
         <div class="date-badge" id="date-du-jour">📅 —</div>
       </div>
 
-      <div class="stats-grid">
-        <div class="stat-card">
-          <span class="stat-label">Total articles</span>
-          <span class="stat-value" id="stat-total-produits">0</span>
-          <span class="stat-sous">Références enregistrées</span>
+      <!-- Vue 1 : Grille des familles -->
+      <div id="vue-familles">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Total articles</span>
+            <span class="stat-value" id="stat-total-produits">0</span>
+            <span class="stat-sous">Références enregistrées</span>
+          </div>
+          <div class="stat-card info">
+            <span class="stat-label">Quantité totale</span>
+            <span class="stat-value" id="stat-quantite-totale">0</span>
+            <span class="stat-sous">Toutes unités confondues</span>
+          </div>
+          <div class="stat-card alerte">
+            <span class="stat-label">Stock faible</span>
+            <span class="stat-value" id="stat-stock-faible">0</span>
+            <span class="stat-sous">Articles sous le seuil</span>
+          </div>
+          <div class="stat-card warning">
+            <span class="stat-label">Valeur du stock</span>
+            <span class="stat-value" id="stat-valeur-stock">0 DH</span>
+            <span class="stat-sous">Valeur totale estimée</span>
+          </div>
         </div>
-        <div class="stat-card info">
-          <span class="stat-label">Quantité totale</span>
-          <span class="stat-value" id="stat-quantite-totale">0</span>
-          <span class="stat-sous">Toutes unités confondues</span>
-        </div>
-        <div class="stat-card alerte">
-          <span class="stat-label">Stock faible</span>
-          <span class="stat-value" id="stat-stock-faible">0</span>
-          <span class="stat-sous">Articles sous le seuil</span>
-        </div>
-        <div class="stat-card warning">
-          <span class="stat-label">Valeur du stock</span>
-          <span class="stat-value" id="stat-valeur-stock">0 DH</span>
-          <span class="stat-sous">Valeur totale estimée</span>
+
+        <div class="familles-grid" id="familles-grid">
+          <!-- Rempli par JavaScript -->
         </div>
       </div>
 
-      <div class="table-wrapper">
-        <div class="table-summary">
-          <div class="item">📦 <strong id="summary-nb-produits">0 articles</strong></div>
-          <div class="item">⚖️ <strong id="summary-quantite-totale">0</strong> en stock</div>
-          <div class="item">💰 <strong id="summary-valeur-totale">0 DH</strong> valeur totale</div>
-        </div>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Article</th>
-                <th>Famille</th>
-                <th>Unité</th>
-                <th>Quantité restante</th>
-                <th>Prix / unité</th>
-                <th>Statut</th>
-              </tr>
-            </thead>
-            <tbody id="corps-detail"></tbody>
-          </table>
+      <!-- Vue 2 : Articles d'une famille (cachée par défaut) -->
+      <div id="vue-articles" style="display: none;">
+        <button class="btn-retour" onclick="retourFamilles()">← Retour aux familles</button>
+
+        <div class="famille-articles-wrapper">
+          <div class="famille-articles-header" id="famille-articles-header">
+            <!-- Rempli par JavaScript -->
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Article</th>
+                  <th>Unité</th>
+                  <th>Quantité restante</th>
+                  <th>Prix / unité</th>
+                  <th>Statut</th>
+                </tr>
+              </thead>
+              <tbody id="corps-articles-famille"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
@@ -1358,12 +1613,8 @@
       </div>
 
       <div class="modal-body">
-        <!-- Statistiques du produit -->
-        <div class="modal-stats" id="modal-stats">
-          <!-- Rempli par JavaScript -->
-        </div>
+        <div class="modal-stats" id="modal-stats"></div>
 
-        <!-- Filtres -->
         <div class="modal-filters">
           <select id="modal-filtre-type" onchange="afficherMouvementsProduit()">
             <option value="tous">Tous les mouvements</option>
@@ -1377,7 +1628,6 @@
           </select>
         </div>
 
-        <!-- Tableau des mouvements -->
         <div class="modal-section-title">📜 Historique des mouvements</div>
         <div class="modal-table-wrapper">
           <div class="modal-table-scroll">
@@ -1412,7 +1662,8 @@
     let produits = [];
     let historique = [];
     let idProduitEnEdition = null;
-    let produitModalCourant = null; // Produit actuellement affiché dans la modale
+    let produitModalCourant = null;
+    let familleActive = null; // Famille actuellement ouverte (null = vue familles)
 
     const CLE_PRODUITS = 'tama_produits';
     const CLE_HISTORIQUE = 'tama_historique';
@@ -1429,6 +1680,17 @@
       '#db2777', '#0891b2', '#ca8a04', '#166534', '#9a3412'
     ];
 
+    // Infos sur les familles : icône et classe CSS
+    const FAMILLES_INFO = {
+      'Légumes': { icone: '🥬', classe: 'famille-legumes' },
+      'Fruits': { icone: '🍎', classe: 'famille-fruits' },
+      'Céréales': { icone: '🌾', classe: 'famille-cereales' },
+      'Tubercules': { icone: '🥔', classe: 'famille-tubercules' },
+      'Légumineuses': { icone: '🫘', classe: 'famille-legumineuses' },
+      'Oléagineux': { icone: '🌻', classe: 'famille-oleagineux' },
+      'Autres': { icone: '📦', classe: 'famille-autres' }
+    };
+
     /* ============================================================
        INITIALISATION
        ============================================================ */
@@ -1439,7 +1701,6 @@
       afficherTout();
     });
 
-    // Fermer la modale avec Échap
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
         const modal = document.getElementById('modal-produit');
@@ -1460,17 +1721,11 @@
       const produitsSauvegardes = localStorage.getItem(CLE_PRODUITS);
       const historiqueSauvegarde = localStorage.getItem(CLE_HISTORIQUE);
 
-      if (produitsSauvegardes) {
-        produits = JSON.parse(produitsSauvegardes);
-      } else {
-        produits = genererExemplesProduits();
-      }
+      if (produitsSauvegardes) produits = JSON.parse(produitsSauvegardes);
+      else produits = genererExemplesProduits();
 
-      if (historiqueSauvegarde) {
-        historique = JSON.parse(historiqueSauvegarde);
-      } else {
-        historique = genererExemplesHistorique();
-      }
+      if (historiqueSauvegarde) historique = JSON.parse(historiqueSauvegarde);
+      else historique = genererExemplesHistorique();
 
       sauvegarderDonnees();
     }
@@ -1631,6 +1886,11 @@
       });
       document.getElementById('nav-' + nom).classList.add('actif');
 
+      // Si on quitte la section détail, réinitialiser la vue familles
+      if (nom !== 'detail') {
+        familleActive = null;
+      }
+
       afficherTout();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1678,9 +1938,10 @@
     }
 
     /* ============================================================
-       SECTION DÉTAIL
+       SECTION DÉTAIL : FAMILLES → ARTICLES
        ============================================================ */
     function afficherDetail() {
+      // Stats globales (toujours mises à jour)
       const totalProduits = produits.length;
       const quantiteTotale = produits.reduce(function (s, p) { return s + Number(p.quantite); }, 0);
       const produitsFaibles = produits.filter(function (p) { return Number(p.quantite) <= Number(p.seuil); });
@@ -1691,34 +1952,142 @@
       document.getElementById('stat-stock-faible').textContent = produitsFaibles.length;
       document.getElementById('stat-valeur-stock').textContent = valeurTotale.toFixed(0) + ' DH';
 
-      document.getElementById('summary-nb-produits').textContent = produits.length + ' articles';
-      document.getElementById('summary-quantite-totale').textContent = quantiteTotale.toFixed(0);
-      document.getElementById('summary-valeur-totale').textContent = valeurTotale.toFixed(0) + ' DH';
+      // Afficher la bonne vue
+      if (familleActive === null) {
+        afficherVueFamilles();
+      } else {
+        afficherVueArticlesFamille(familleActive);
+      }
+    }
 
-      const corps = document.getElementById('corps-detail');
+    // Vue 1 : Grille des familles
+    function afficherVueFamilles() {
+      document.getElementById('vue-familles').style.display = 'block';
+      document.getElementById('vue-articles').style.display = 'none';
+      document.getElementById('detail-titre').innerHTML = '📋 Familles d\'articles';
+      document.getElementById('detail-sous-titre').textContent = 'Cliquez sur une famille pour voir ses articles';
 
-      if (produits.length === 0) {
-        corps.innerHTML = '<tr><td colspan="6"><div class="vide"><div class="vide-icone">📦</div><p>Aucun article enregistré.</p></div></td></tr>';
+      const grid = document.getElementById('familles-grid');
+
+      // Grouper les produits par famille
+      const groupes = {};
+      produits.forEach(function (p) {
+        if (!groupes[p.categorie]) groupes[p.categorie] = [];
+        groupes[p.categorie].push(p);
+      });
+
+      // Ordre des familles
+      const ordreFamilles = ['Légumes', 'Fruits', 'Céréales', 'Tubercules', 'Légumineuses', 'Oléagineux', 'Autres'];
+      const famillesPresentes = ordreFamilles.filter(function (f) { return groupes[f] && groupes[f].length > 0; });
+
+      // Ajouter les familles non prévues
+      Object.keys(groupes).forEach(function (f) {
+        if (famillesPresentes.indexOf(f) === -1) famillesPresentes.push(f);
+      });
+
+      if (famillesPresentes.length === 0) {
+        grid.innerHTML = '<div class="vide" style="grid-column: 1 / -1;"><div class="vide-icone">📦</div><p>Aucun article enregistré.</p></div>';
         return;
       }
 
-      const listeTriee = produits.slice().sort(function (a, b) {
-        if (a.categorie !== b.categorie) return a.categorie.localeCompare(b.categorie);
-        return a.nom.localeCompare(b.nom);
+      let html = '';
+      famillesPresentes.forEach(function (famille) {
+        const articles = groupes[famille];
+        const nbArticles = articles.length;
+        const quantiteTotale = articles.reduce(function (s, p) { return s + Number(p.quantite); }, 0);
+        const valeurTotale = articles.reduce(function (s, p) { return s + (Number(p.quantite) * Number(p.prix)); }, 0);
+        const nbFaibles = articles.filter(function (p) { return Number(p.quantite) <= Number(p.seuil); }).length;
+
+        const info = FAMILLES_INFO[famille] || { icone: '📦', classe: 'famille-autres' };
+
+        html += '<button class="famille-card ' + info.classe + '" onclick="ouvrirFamille(\'' + echapperAttr(famille) + '\')">';
+        html += '<div class="famille-arrow">→</div>';
+        html += '<div class="famille-header">';
+        html += '<div class="famille-icone">' + info.icone + '</div>';
+        html += '<div>';
+        html += '<div class="famille-nom">' + echapperHtml(famille) + '</div>';
+        html += '<div class="famille-nb">' + nbArticles + ' article' + (nbArticles > 1 ? 's' : '') + '</div>';
+        html += '</div>';
+        html += '</div>';
+        html += '<div class="famille-stats">';
+        html += '<div class="famille-stat-ligne"><span class="famille-stat-label">Quantité totale</span><span class="famille-stat-valeur">' + quantiteTotale.toFixed(0) + '</span></div>';
+        html += '<div class="famille-stat-ligne"><span class="famille-stat-label">Valeur stock</span><span class="famille-stat-valeur">' + valeurTotale.toFixed(0) + ' DH</span></div>';
+        html += '<div class="famille-stat-ligne"><span class="famille-stat-label">Alertes</span><span class="famille-stat-valeur' + (nbFaibles > 0 ? ' alerte' : '') + '">' + nbFaibles + '</span></div>';
+        html += '</div>';
+        html += '</button>';
       });
 
+      grid.innerHTML = html;
+    }
+
+    // Ouvre une famille → affiche ses articles
+    function ouvrirFamille(famille) {
+      familleActive = famille;
+      afficherDetail();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Retour à la grille des familles
+    function retourFamilles() {
+      familleActive = null;
+      afficherDetail();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Vue 2 : Articles d'une famille
+    function afficherVueArticlesFamille(famille) {
+      document.getElementById('vue-familles').style.display = 'none';
+      document.getElementById('vue-articles').style.display = 'block';
+
+      const articles = produits.filter(function (p) { return p.categorie === famille; });
+
+      const info = FAMILLES_INFO[famille] || { icone: '📦', classe: 'famille-autres' };
+
+      document.getElementById('detail-titre').innerHTML = '📋 ' + echapperHtml(famille);
+      document.getElementById('detail-sous-titre').textContent = 'Articles de la famille « ' + famille + ' »';
+
+      // En-tête de la famille
+      const quantiteTotale = articles.reduce(function (s, p) { return s + Number(p.quantite); }, 0);
+      const valeurTotale = articles.reduce(function (s, p) { return s + (Number(p.quantite) * Number(p.prix)); }, 0);
+      const nbFaibles = articles.filter(function (p) { return Number(p.quantite) <= Number(p.seuil); }).length;
+
+      let htmlHeader = '';
+      htmlHeader += '<div class="fa-titre">';
+      htmlHeader += '<div class="fa-icone">' + info.icone + '</div>';
+      htmlHeader += '<div>';
+      htmlHeader += '<h3>' + echapperHtml(famille) + '</h3>';
+      htmlHeader += '<div class="fa-sub">' + articles.length + ' article' + (articles.length > 1 ? 's' : '') + '</div>';
+      htmlHeader += '</div>';
+      htmlHeader += '</div>';
+      htmlHeader += '<div class="fa-stats">';
+      htmlHeader += '<div class="fa-stat"><span class="fa-stat-label">Quantité</span><span class="fa-stat-value">' + quantiteTotale.toFixed(0) + '</span></div>';
+      htmlHeader += '<div class="fa-stat"><span class="fa-stat-label">Valeur</span><span class="fa-stat-value">' + valeurTotale.toFixed(0) + ' DH</span></div>';
+      htmlHeader += '<div class="fa-stat"><span class="fa-stat-label">Alertes</span><span class="fa-stat-value">' + nbFaibles + '</span></div>';
+      htmlHeader += '</div>';
+
+      document.getElementById('famille-articles-header').innerHTML = htmlHeader;
+
+      // Tableau des articles
+      const corps = document.getElementById('corps-articles-famille');
+
+      if (articles.length === 0) {
+        corps.innerHTML = '<tr><td colspan="5"><div class="vide"><div class="vide-icone">📦</div><p>Aucun article dans cette famille.</p></div></td></tr>';
+        return;
+      }
+
+      // Trier par nom
+      articles.sort(function (a, b) { return a.nom.localeCompare(b.nom); });
+
       let html = '';
-      listeTriee.forEach(function (p) {
+      articles.forEach(function (p) {
         const enAlerte = Number(p.quantite) <= Number(p.seuil);
         const statut = enAlerte
           ? '<span class="badge badge-faible">⚠️ Faible</span>'
           : '<span class="badge badge-ok">✅ Disponible</span>';
-        const classeFamille = getClasseFamille(p.categorie);
         const u = libelleUnite(p.unite);
 
         html += '<tr class="cliquable" onclick="ouvrirModaleProduit(\'' + p.id + '\')">';
         html += '<td><strong>' + echapperHtml(p.nom) + '</strong></td>';
-        html += '<td><span class="badge ' + classeFamille + '">' + echapperHtml(p.categorie) + '</span></td>';
         html += '<td><span class="badge badge-unite">' + echapperHtml(u) + '</span></td>';
         html += '<td><span class="stock-valeur">' + Number(p.quantite).toFixed(1) + ' ' + echapperHtml(u) + '</span></td>';
         html += '<td><span class="prix-valeur">' + Number(p.prix).toFixed(2) + ' DH</span></td>';
@@ -1893,20 +2262,16 @@
 
       produitModalCourant = produit;
 
-      // Réinitialise les filtres
       document.getElementById('modal-filtre-type').value = 'tous';
       document.getElementById('modal-filtre-regle').value = 'tous';
 
-      // En-tête
       const u = libelleUnite(produit.unite);
       document.getElementById('modal-produit-nom').textContent = produit.nom;
       document.getElementById('modal-produit-sub').textContent =
         produit.categorie + ' • ' + u + ' • Prix : ' + Number(produit.prix).toFixed(2) + ' DH/' + u;
 
-      // Affiche les stats et les mouvements
       afficherMouvementsProduit();
 
-      // Ouvre la modale
       const modal = document.getElementById('modal-produit');
       modal.classList.add('visible');
       document.body.style.overflow = 'hidden';
@@ -1927,23 +2292,14 @@
       const produit = produitModalCourant;
       const u = libelleUnite(produit.unite);
 
-      // Récupérer les mouvements de ce produit
-      let mouvements = historique.filter(function (h) {
-        return h.produitNom === produit.nom;
-      });
+      let mouvements = historique.filter(function (h) { return h.produitNom === produit.nom; });
 
-      // Appliquer les filtres
       const filtreType = document.getElementById('modal-filtre-type').value;
       const filtreRegle = document.getElementById('modal-filtre-regle').value;
 
-      if (filtreType !== 'tous') {
-        mouvements = mouvements.filter(function (h) { return h.type === filtreType; });
-      }
-      if (filtreRegle !== 'tous') {
-        mouvements = mouvements.filter(function (h) { return h.regle === filtreRegle; });
-      }
+      if (filtreType !== 'tous') mouvements = mouvements.filter(function (h) { return h.type === filtreType; });
+      if (filtreRegle !== 'tous') mouvements = mouvements.filter(function (h) { return h.regle === filtreRegle; });
 
-      // Calculer les stats sur TOUS les mouvements (sans filtre)
       const tousMouvements = historique.filter(function (h) { return h.produitNom === produit.nom; });
       const totalEntrees = tousMouvements.filter(function (h) { return h.type === 'entree'; })
         .reduce(function (s, h) { return s + Number(h.quantite); }, 0);
@@ -1951,28 +2307,14 @@
         .reduce(function (s, h) { return s + Number(h.quantite); }, 0);
       const nbOperations = tousMouvements.length;
 
-      // Stats
       const statsHtml =
-        '<div class="modal-stat stock">' +
-          '<div class="ms-label">Stock actuel</div>' +
-          '<div class="ms-value">' + Number(produit.quantite).toFixed(1) + ' ' + echapperHtml(u) + '</div>' +
-        '</div>' +
-        '<div class="modal-stat entree">' +
-          '<div class="ms-label">Total entrées</div>' +
-          '<div class="ms-value">+' + totalEntrees.toFixed(1) + ' ' + echapperHtml(u) + '</div>' +
-        '</div>' +
-        '<div class="modal-stat sortie">' +
-          '<div class="ms-label">Total sorties</div>' +
-          '<div class="ms-value">-' + totalSorties.toFixed(1) + ' ' + echapperHtml(u) + '</div>' +
-        '</div>' +
-        '<div class="modal-stat">' +
-          '<div class="ms-label">Opérations</div>' +
-          '<div class="ms-value">' + nbOperations + '</div>' +
-        '</div>';
+        '<div class="modal-stat stock"><div class="ms-label">Stock actuel</div><div class="ms-value">' + Number(produit.quantite).toFixed(1) + ' ' + echapperHtml(u) + '</div></div>' +
+        '<div class="modal-stat entree"><div class="ms-label">Total entrées</div><div class="ms-value">+' + totalEntrees.toFixed(1) + ' ' + echapperHtml(u) + '</div></div>' +
+        '<div class="modal-stat sortie"><div class="ms-label">Total sorties</div><div class="ms-value">-' + totalSorties.toFixed(1) + ' ' + echapperHtml(u) + '</div></div>' +
+        '<div class="modal-stat"><div class="ms-label">Opérations</div><div class="ms-value">' + nbOperations + '</div></div>';
 
       document.getElementById('modal-stats').innerHTML = statsHtml;
 
-      // Tableau des mouvements
       const corps = document.getElementById('modal-corps-mouvements');
 
       if (mouvements.length === 0) {
@@ -1980,7 +2322,6 @@
         return;
       }
 
-      // Trier par date décroissante
       mouvements.sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
 
       let html = '';
@@ -2443,6 +2784,16 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+    }
+
+    function echapperAttr(texte) {
+      if (texte === null || texte === undefined) return '';
+      return String(texte)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
     }
   </script>
 </body>
