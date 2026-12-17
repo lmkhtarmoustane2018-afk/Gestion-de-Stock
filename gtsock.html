@@ -10,6 +10,7 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
+      /* Mode clair (par défaut) */
       --vert-900: #1b4332;
       --vert-800: #2d6a4f;
       --vert-700: #40916c;
@@ -42,6 +43,37 @@
       --transition: all .2s ease;
     }
 
+    /* Mode sombre */
+    body.dark {
+      --vert-900: #0d2818;
+      --vert-800: #1b4332;
+      --vert-700: #2d6a4f;
+      --vert-600: #40916c;
+      --vert-500: #52b788;
+      --vert-100: #1e3a2a;
+      --vert-50: #172b1f;
+      --blanc: #1e242b;
+      --gris-900: #f3f4f6;
+      --gris-700: #d1d5db;
+      --gris-500: #9ca3af;
+      --gris-400: #6b7280;
+      --gris-200: #374151;
+      --gris-100: #2a3038;
+      --gris-50: #141a20;
+      --rouge: #f87171;
+      --rouge-50: #3a1a1a;
+      --orange: #fb923c;
+      --orange-50: #3a2510;
+      --jaune: #fbbf24;
+      --jaune-50: #3a2f0a;
+      --bleu: #60a5fa;
+      --bleu-50: #1a2540;
+      --ombre-sm: 0 1px 2px rgba(0,0,0,.3);
+      --ombre: 0 1px 3px rgba(0,0,0,.4);
+      --ombre-md: 0 4px 6px -1px rgba(0,0,0,.4);
+      --ombre-lg: 0 10px 15px -3px rgba(0,0,0,.5);
+    }
+
     body {
       font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
       background: var(--gris-50);
@@ -50,6 +82,7 @@
       -webkit-font-smoothing: antialiased;
       font-size: 15px;
       line-height: 1.5;
+      transition: background .3s ease, color .3s ease;
     }
 
     /* ===================== NAVBAR ===================== */
@@ -65,6 +98,7 @@
       top: 0;
       z-index: 100;
       flex-wrap: wrap;
+      transition: background .3s ease;
     }
 
     .navbar-brand {
@@ -124,6 +158,34 @@
       font-weight: 700;
     }
     .navbar-nav button.actif .badge { background: rgba(255,255,255,.25); }
+
+    /* Bouton thème */
+    .btn-theme {
+      background: var(--gris-100);
+      border: 1px solid var(--gris-200);
+      color: var(--gris-700);
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+
+    .btn-theme:hover {
+      background: var(--gris-200);
+      transform: scale(1.05);
+    }
+
+    .navbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
     /* ===================== CONTAINER ===================== */
     .container {
@@ -216,6 +278,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+      transition: var(--transition);
     }
 
     .stat-card .stat-label {
@@ -242,7 +305,7 @@
       color: var(--gris-500);
     }
 
-    /* ===================== FAMILLES (GRILLE) ===================== */
+    /* ===================== FAMILLES ===================== */
     .familles-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -315,6 +378,13 @@
     .famille-card.famille-tubercules .famille-icone { background: #f3e8ff; }
     .famille-card.famille-legumineuses .famille-icone { background: #e0f2fe; }
     .famille-card.famille-oleagineux .famille-icone { background: #fce7f3; }
+
+    body.dark .famille-card.famille-legumes .famille-icone { background: #1a3a24; }
+    body.dark .famille-card.famille-fruits .famille-icone { background: #3a2510; }
+    body.dark .famille-card.famille-cereales .famille-icone { background: #3a2f0a; }
+    body.dark .famille-card.famille-tubercules .famille-icone { background: #2a1a3a; }
+    body.dark .famille-card.famille-legumineuses .famille-icone { background: #1a2f3a; }
+    body.dark .famille-card.famille-oleagineux .famille-icone { background: #3a1a2f; }
 
     .famille-card .famille-nom {
       font-size: 1.05rem;
@@ -671,6 +741,10 @@
     .badge-regle { background: var(--vert-100); color: var(--vert-900); }
     .badge-non-regle { background: var(--rouge-50); color: var(--rouge); }
 
+    body.dark .badge-ok,
+    body.dark .badge-regle { color: var(--vert-500); }
+    body.dark .badge-ok { color: var(--vert-500); }
+
     .badge-unite {
       background: var(--gris-100);
       color: var(--gris-700);
@@ -685,7 +759,16 @@
     .badge-famille-oleagineux { background: #fce7f3; color: #9d174d; }
     .badge-famille-autres { background: var(--gris-100); color: var(--gris-700); }
 
+    body.dark .badge-famille-legumes { background: #1a3a24; color: #86efac; }
+    body.dark .badge-famille-fruits { background: #3a2510; color: #fdba74; }
+    body.dark .badge-famille-cereales { background: #3a2f0a; color: #fde047; }
+    body.dark .badge-famille-tubercules { background: #2a1a3a; color: #d8b4fe; }
+    body.dark .badge-famille-legumineuses { background: #1a2f3a; color: #7dd3fc; }
+    body.dark .badge-famille-oleagineux { background: #3a1a2f; color: #f9a8d4; }
+
     .stock-valeur { font-weight: 700; color: var(--vert-800); }
+    body.dark .stock-valeur { color: var(--vert-500); }
+
     .prix-valeur { font-weight: 600; color: var(--gris-900); }
 
     /* ===================== MESSAGES ===================== */
@@ -1024,6 +1107,8 @@
       transform: translate(-50%, -100%);
     }
 
+    body.dark .svg-tooltip { background: #000; }
+
     .svg-tooltip.visible { opacity: 1; }
 
     .svg-tooltip .tt-jour {
@@ -1059,6 +1144,8 @@
       overflow-y: auto;
       animation: fadeOverlay .2s ease;
     }
+
+    body.dark .modal-overlay { background: rgba(0, 0, 0, .75); }
 
     .modal-overlay.visible { display: flex; }
 
@@ -1154,6 +1241,38 @@
       flex: 1;
     }
 
+    /* Infos produit dans la modale */
+    .modal-infos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 14px;
+      background: var(--gris-50);
+      border: 1px solid var(--gris-200);
+      border-radius: var(--radius-sm);
+    }
+
+    .modal-info-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .modal-info-item .mi-label {
+      font-size: 11px;
+      color: var(--gris-500);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+    }
+
+    .modal-info-item .mi-value {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gris-900);
+    }
+
     .modal-stats {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -1187,7 +1306,7 @@
     .modal-stat.entree .ms-value { color: var(--bleu); }
     .modal-stat.sortie .ms-value { color: var(--jaune); }
     .modal-stat.stock .ms-value { color: var(--vert-800); }
-    .modal-stat.alerte .ms-value { color: var(--rouge); }
+    body.dark .modal-stat.stock .ms-value { color: var(--vert-500); }
 
     .modal-section-title {
       font-size: 14px;
@@ -1277,6 +1396,7 @@
       .modal-header h3 { font-size: 1.05rem; }
       .modal-body { padding: 16px; }
       .modal-stats { grid-template-columns: 1fr 1fr; }
+      .modal-infos { grid-template-columns: 1fr 1fr; }
     }
 
     @media (max-width: 480px) {
@@ -1310,6 +1430,9 @@
         <span>📜</span><span class="nav-label">Historique</span>
         <span class="badge" id="badge-historique">0</span>
       </button>
+    </div>
+    <div class="navbar-right">
+      <button class="btn-theme" id="btn-theme" onclick="toggleTheme()" title="Changer le thème">🌙</button>
     </div>
   </nav>
 
@@ -1350,24 +1473,22 @@
           </div>
         </div>
 
-        <div class="familles-grid" id="familles-grid">
-          <!-- Rempli par JavaScript -->
-        </div>
+        <div class="familles-grid" id="familles-grid"></div>
       </div>
 
-      <!-- Vue 2 : Articles d'une famille (cachée par défaut) -->
+      <!-- Vue 2 : Articles d'une famille -->
       <div id="vue-articles" style="display: none;">
         <button class="btn-retour" onclick="retourFamilles()">← Retour aux familles</button>
 
         <div class="famille-articles-wrapper">
-          <div class="famille-articles-header" id="famille-articles-header">
-            <!-- Rempli par JavaScript -->
-          </div>
+          <div class="famille-articles-header" id="famille-articles-header"></div>
           <div class="table-scroll">
             <table>
               <thead>
                 <tr>
                   <th>Article</th>
+                  <th>N° commercial</th>
+                  <th>Responsable</th>
                   <th>Unité</th>
                   <th>Quantité restante</th>
                   <th>Prix / unité</th>
@@ -1450,6 +1571,14 @@
               <label>Fournisseur</label>
               <input type="text" id="prod-fournisseur" placeholder="Ex : Ferme Atlas">
             </div>
+            <div class="champ">
+              <label>N° commercial</label>
+              <input type="text" id="prod-numcom" placeholder="Ex : COM-2025-001">
+            </div>
+            <div class="champ">
+              <label>Responsable</label>
+              <input type="text" id="prod-responsable" placeholder="Ex : Ahmed Benali">
+            </div>
           </div>
           <div class="form-actions">
             <button class="btn btn-primaire" id="btn-sauvegarder-produit" onclick="sauvegarderProduit()">💾 Ajouter le produit</button>
@@ -1472,12 +1601,12 @@
               <tr>
                 <th>Produit</th>
                 <th>Famille</th>
+                <th>N° commercial</th>
+                <th>Responsable</th>
                 <th>Unité</th>
                 <th>Stock</th>
                 <th>Prix/unité</th>
                 <th>Fournisseur</th>
-                <th>Entrée</th>
-                <th>Sortie</th>
                 <th>Statut</th>
                 <th>Actions</th>
               </tr>
@@ -1555,9 +1684,10 @@
               <tr>
                 <th>Produit</th>
                 <th>Famille</th>
+                <th>N° commercial</th>
+                <th>Responsable</th>
                 <th>Unité</th>
                 <th>Stock actuel</th>
-                <th>Seuil</th>
                 <th>Statut</th>
               </tr>
             </thead>
@@ -1613,6 +1743,7 @@
       </div>
 
       <div class="modal-body">
+        <div class="modal-infos" id="modal-infos"></div>
         <div class="modal-stats" id="modal-stats"></div>
 
         <div class="modal-filters">
@@ -1663,12 +1794,13 @@
     let historique = [];
     let idProduitEnEdition = null;
     let produitModalCourant = null;
-    let familleActive = null; // Famille actuellement ouverte (null = vue familles)
+    let familleActive = null;
 
     const CLE_PRODUITS = 'tama_produits';
     const CLE_HISTORIQUE = 'tama_historique';
     const CLE_VERSION = 'tama_version';
-    const VERSION = '3';
+    const CLE_THEME = 'tama_theme';
+    const VERSION = '4';
 
     const NOMS_MOIS = [
       'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
@@ -1680,7 +1812,6 @@
       '#db2777', '#0891b2', '#ca8a04', '#166534', '#9a3412'
     ];
 
-    // Infos sur les familles : icône et classe CSS
     const FAMILLES_INFO = {
       'Légumes': { icone: '🥬', classe: 'famille-legumes' },
       'Fruits': { icone: '🍎', classe: 'famille-fruits' },
@@ -1695,6 +1826,7 @@
        INITIALISATION
        ============================================================ */
     window.addEventListener('DOMContentLoaded', function () {
+      chargerTheme();
       chargerDonnees();
       initialiserDatesParDefaut();
       afficherDateDuJour();
@@ -1710,6 +1842,28 @@
       }
     });
 
+    /* ============================================================
+       THÈME (CLAIR / SOMBRE)
+       ============================================================ */
+    function chargerTheme() {
+      const theme = localStorage.getItem(CLE_THEME);
+      if (theme === 'dark') {
+        document.body.classList.add('dark');
+        document.getElementById('btn-theme').textContent = '☀️';
+      } else {
+        document.getElementById('btn-theme').textContent = '🌙';
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.body.classList.toggle('dark');
+      localStorage.setItem(CLE_THEME, isDark ? 'dark' : 'light');
+      document.getElementById('btn-theme').textContent = isDark ? '☀️' : '🌙';
+    }
+
+    /* ============================================================
+       CHARGEMENT DES DONNÉES
+       ============================================================ */
     function chargerDonnees() {
       const versionSauvee = localStorage.getItem(CLE_VERSION);
       if (versionSauvee !== VERSION) {
@@ -1760,7 +1914,7 @@
     }
 
     /* ============================================================
-       60 PRODUITS AGRICOLES D'EXEMPLE
+       60 PRODUITS AGRICOLES D'EXEMPLE (avec N° commercial + responsable)
        ============================================================ */
     function genererExemplesProduits() {
       const catalogue = [
@@ -1802,6 +1956,12 @@
         'Ferme Al Amal', 'Société AgroSud', 'Groupement Doukkala'
       ];
 
+      const responsables = [
+        'Ahmed Benali', 'Fatima Zahra', 'Mohamed Alami', 'Khadija Idrissi',
+        'Youssef Tazi', 'Amina Berrada', 'Hassan Chraibi', 'Leila Mansouri',
+        'Omar Bennani'
+      ];
+
       const produitsGeneres = [];
       const dateBase = new Date();
 
@@ -1818,13 +1978,17 @@
         const dateSortie = new Date(dateBase);
         dateSortie.setDate(dateBase.getDate() + (index % 90 + 15));
 
+        const numcom = 'COM-' + dateBase.getFullYear() + '-' + String(index + 1).padStart(4, '0');
+        const responsable = responsables[index % responsables.length];
+
         produitsGeneres.push({
           id: genererId(),
           nom: nom, categorie: categorie, unite: unite,
           quantite: quantite, seuil: seuil,
           dateEntree: dateEntree.toISOString().split('T')[0],
           dateSortie: dateSortie.toISOString().split('T')[0],
-          prix: prix, fournisseur: fournisseurs[index % fournisseurs.length]
+          prix: prix, fournisseur: fournisseurs[index % fournisseurs.length],
+          numcom: numcom, responsable: responsable
         });
       });
 
@@ -1886,7 +2050,6 @@
       });
       document.getElementById('nav-' + nom).classList.add('actif');
 
-      // Si on quitte la section détail, réinitialiser la vue familles
       if (nom !== 'detail') {
         familleActive = null;
       }
@@ -1941,7 +2104,6 @@
        SECTION DÉTAIL : FAMILLES → ARTICLES
        ============================================================ */
     function afficherDetail() {
-      // Stats globales (toujours mises à jour)
       const totalProduits = produits.length;
       const quantiteTotale = produits.reduce(function (s, p) { return s + Number(p.quantite); }, 0);
       const produitsFaibles = produits.filter(function (p) { return Number(p.quantite) <= Number(p.seuil); });
@@ -1952,7 +2114,6 @@
       document.getElementById('stat-stock-faible').textContent = produitsFaibles.length;
       document.getElementById('stat-valeur-stock').textContent = valeurTotale.toFixed(0) + ' DH';
 
-      // Afficher la bonne vue
       if (familleActive === null) {
         afficherVueFamilles();
       } else {
@@ -1960,7 +2121,6 @@
       }
     }
 
-    // Vue 1 : Grille des familles
     function afficherVueFamilles() {
       document.getElementById('vue-familles').style.display = 'block';
       document.getElementById('vue-articles').style.display = 'none';
@@ -1969,18 +2129,15 @@
 
       const grid = document.getElementById('familles-grid');
 
-      // Grouper les produits par famille
       const groupes = {};
       produits.forEach(function (p) {
         if (!groupes[p.categorie]) groupes[p.categorie] = [];
         groupes[p.categorie].push(p);
       });
 
-      // Ordre des familles
       const ordreFamilles = ['Légumes', 'Fruits', 'Céréales', 'Tubercules', 'Légumineuses', 'Oléagineux', 'Autres'];
       const famillesPresentes = ordreFamilles.filter(function (f) { return groupes[f] && groupes[f].length > 0; });
 
-      // Ajouter les familles non prévues
       Object.keys(groupes).forEach(function (f) {
         if (famillesPresentes.indexOf(f) === -1) famillesPresentes.push(f);
       });
@@ -2020,33 +2177,28 @@
       grid.innerHTML = html;
     }
 
-    // Ouvre une famille → affiche ses articles
     function ouvrirFamille(famille) {
       familleActive = famille;
       afficherDetail();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Retour à la grille des familles
     function retourFamilles() {
       familleActive = null;
       afficherDetail();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Vue 2 : Articles d'une famille
     function afficherVueArticlesFamille(famille) {
       document.getElementById('vue-familles').style.display = 'none';
       document.getElementById('vue-articles').style.display = 'block';
 
       const articles = produits.filter(function (p) { return p.categorie === famille; });
-
       const info = FAMILLES_INFO[famille] || { icone: '📦', classe: 'famille-autres' };
 
       document.getElementById('detail-titre').innerHTML = '📋 ' + echapperHtml(famille);
       document.getElementById('detail-sous-titre').textContent = 'Articles de la famille « ' + famille + ' »';
 
-      // En-tête de la famille
       const quantiteTotale = articles.reduce(function (s, p) { return s + Number(p.quantite); }, 0);
       const valeurTotale = articles.reduce(function (s, p) { return s + (Number(p.quantite) * Number(p.prix)); }, 0);
       const nbFaibles = articles.filter(function (p) { return Number(p.quantite) <= Number(p.seuil); }).length;
@@ -2067,15 +2219,13 @@
 
       document.getElementById('famille-articles-header').innerHTML = htmlHeader;
 
-      // Tableau des articles
       const corps = document.getElementById('corps-articles-famille');
 
       if (articles.length === 0) {
-        corps.innerHTML = '<tr><td colspan="5"><div class="vide"><div class="vide-icone">📦</div><p>Aucun article dans cette famille.</p></div></td></tr>';
+        corps.innerHTML = '<tr><td colspan="7"><div class="vide"><div class="vide-icone">📦</div><p>Aucun article dans cette famille.</p></div></td></tr>';
         return;
       }
 
-      // Trier par nom
       articles.sort(function (a, b) { return a.nom.localeCompare(b.nom); });
 
       let html = '';
@@ -2088,6 +2238,8 @@
 
         html += '<tr class="cliquable" onclick="ouvrirModaleProduit(\'' + p.id + '\')">';
         html += '<td><strong>' + echapperHtml(p.nom) + '</strong></td>';
+        html += '<td>' + (p.numcom ? '<span class="badge badge-unite">' + echapperHtml(p.numcom) + '</span>' : '-') + '</td>';
+        html += '<td>' + (p.responsable ? echapperHtml(p.responsable) : '-') + '</td>';
         html += '<td><span class="badge badge-unite">' + echapperHtml(u) + '</span></td>';
         html += '<td><span class="stock-valeur">' + Number(p.quantite).toFixed(1) + ' ' + echapperHtml(u) + '</span></td>';
         html += '<td><span class="prix-valeur">' + Number(p.prix).toFixed(2) + ' DH</span></td>';
@@ -2119,7 +2271,11 @@
 
       let liste = produits;
       if (recherche !== '') {
-        liste = produits.filter(function (p) { return p.nom.toLowerCase().includes(recherche); });
+        liste = produits.filter(function (p) {
+          return p.nom.toLowerCase().includes(recherche) ||
+                 (p.numcom && p.numcom.toLowerCase().includes(recherche)) ||
+                 (p.responsable && p.responsable.toLowerCase().includes(recherche));
+        });
       }
 
       if (liste.length === 0) {
@@ -2139,12 +2295,12 @@
         html += '<tr class="cliquable" onclick="ouvrirModaleProduit(\'' + p.id + '\')">';
         html += '<td><strong>' + echapperHtml(p.nom) + '</strong></td>';
         html += '<td><span class="badge ' + classeFamille + '">' + echapperHtml(p.categorie) + '</span></td>';
+        html += '<td>' + (p.numcom ? '<span class="badge badge-unite">' + echapperHtml(p.numcom) + '</span>' : '-') + '</td>';
+        html += '<td>' + (p.responsable ? echapperHtml(p.responsable) : '-') + '</td>';
         html += '<td><span class="badge badge-unite">' + echapperHtml(u) + '</span></td>';
         html += '<td><span class="stock-valeur">' + Number(p.quantite).toFixed(1) + '</span></td>';
         html += '<td>' + Number(p.prix).toFixed(2) + ' DH</td>';
         html += '<td>' + echapperHtml(p.fournisseur || '-') + '</td>';
-        html += '<td>' + (p.dateEntree || '-') + '</td>';
-        html += '<td>' + (p.dateSortie || '-') + '</td>';
         html += '<td>' + statut + '</td>';
         html += '<td><div class="cell-actions" onclick="event.stopPropagation()">';
         html += '<button class="btn btn-warning btn-sm btn-icon" title="Modifier" onclick="modifierProduit(\'' + p.id + '\')">✏️</button>';
@@ -2166,6 +2322,8 @@
       const dateSortie = document.getElementById('prod-date-sortie').value;
       const prix = parseFloat(document.getElementById('prod-prix').value);
       const fournisseur = document.getElementById('prod-fournisseur').value.trim();
+      const numcom = document.getElementById('prod-numcom').value.trim();
+      const responsable = document.getElementById('prod-responsable').value.trim();
 
       if (nom === '' || categorie === '' || isNaN(quantite) || quantite < 0 || isNaN(prix) || prix < 0) {
         afficherMessage('Veuillez remplir correctement tous les champs obligatoires (*).', 'erreur');
@@ -2178,7 +2336,8 @@
           nom: nom, categorie: categorie, unite: unite,
           quantite: quantite, seuil: seuil,
           dateEntree: dateEntree, dateSortie: dateSortie,
-          prix: prix, fournisseur: fournisseur
+          prix: prix, fournisseur: fournisseur,
+          numcom: numcom, responsable: responsable
         });
         afficherMessage('Produit « ' + nom + ' » ajouté avec succès.', 'succes');
       } else {
@@ -2193,6 +2352,8 @@
           produit.dateSortie = dateSortie;
           produit.prix = prix;
           produit.fournisseur = fournisseur;
+          produit.numcom = numcom;
+          produit.responsable = responsable;
           afficherMessage('Produit « ' + nom + ' » modifié avec succès.', 'succes');
         }
       }
@@ -2216,6 +2377,8 @@
       document.getElementById('prod-date-sortie').value = produit.dateSortie || '';
       document.getElementById('prod-prix').value = produit.prix;
       document.getElementById('prod-fournisseur').value = produit.fournisseur || '';
+      document.getElementById('prod-numcom').value = produit.numcom || '';
+      document.getElementById('prod-responsable').value = produit.responsable || '';
 
       document.getElementById('titre-form-produit').textContent = '✏️ Modifier le produit';
       document.getElementById('btn-sauvegarder-produit').textContent = '💾 Enregistrer les modifications';
@@ -2236,6 +2399,8 @@
       document.getElementById('prod-date-sortie').value = '';
       document.getElementById('prod-prix').value = '';
       document.getElementById('prod-fournisseur').value = '';
+      document.getElementById('prod-numcom').value = '';
+      document.getElementById('prod-responsable').value = '';
 
       document.getElementById('titre-form-produit').textContent = '➕ Ajouter un produit';
       document.getElementById('btn-sauvegarder-produit').textContent = '💾 Ajouter le produit';
@@ -2261,7 +2426,6 @@
       if (!produit) return;
 
       produitModalCourant = produit;
-
       document.getElementById('modal-filtre-type').value = 'tous';
       document.getElementById('modal-filtre-regle').value = 'tous';
 
@@ -2269,6 +2433,15 @@
       document.getElementById('modal-produit-nom').textContent = produit.nom;
       document.getElementById('modal-produit-sub').textContent =
         produit.categorie + ' • ' + u + ' • Prix : ' + Number(produit.prix).toFixed(2) + ' DH/' + u;
+
+      // Infos détaillées du produit
+      let infosHtml = '';
+      infosHtml += '<div class="modal-info-item"><div class="mi-label">N° commercial</div><div class="mi-value">' + (produit.numcom ? echapperHtml(produit.numcom) : '-') + '</div></div>';
+      infosHtml += '<div class="modal-info-item"><div class="mi-label">Responsable</div><div class="mi-value">' + (produit.responsable ? echapperHtml(produit.responsable) : '-') + '</div></div>';
+      infosHtml += '<div class="modal-info-item"><div class="mi-label">Fournisseur</div><div class="mi-value">' + (produit.fournisseur ? echapperHtml(produit.fournisseur) : '-') + '</div></div>';
+      infosHtml += '<div class="modal-info-item"><div class="mi-label">Date d\'entrée</div><div class="mi-value">' + (produit.dateEntree || '-') + '</div></div>';
+      infosHtml += '<div class="modal-info-item"><div class="mi-label">Date de sortie prévue</div><div class="mi-value">' + (produit.dateSortie || '-') + '</div></div>';
+      document.getElementById('modal-infos').innerHTML = infosHtml;
 
       afficherMouvementsProduit();
 
@@ -2361,7 +2534,8 @@
       let html = '<option value="">-- Choisir un produit --</option>';
       produitsTries.forEach(function (p) {
         const u = libelleUnite(p.unite);
-        html += '<option value="' + p.id + '">' + echapperHtml(p.nom) + ' — ' + Number(p.quantite).toFixed(1) + ' ' + echapperHtml(u) + '</option>';
+        const numcom = p.numcom ? ' [' + p.numcom + ']' : '';
+        html += '<option value="' + p.id + '">' + echapperHtml(p.nom) + numcom + ' — ' + Number(p.quantite).toFixed(1) + ' ' + echapperHtml(u) + '</option>';
       });
       select.innerHTML = html;
 
@@ -2374,7 +2548,7 @@
       const corps = document.getElementById('corps-stocks-mouvements');
 
       if (produits.length === 0) {
-        corps.innerHTML = '<tr><td colspan="6"><div class="vide"><div class="vide-icone">📦</div><p>Aucun produit enregistré.</p></div></td></tr>';
+        corps.innerHTML = '<tr><td colspan="7"><div class="vide"><div class="vide-icone">📦</div><p>Aucun produit enregistré.</p></div></td></tr>';
         return;
       }
 
@@ -2394,9 +2568,10 @@
         html += '<tr class="cliquable" onclick="ouvrirModaleProduit(\'' + p.id + '\')">';
         html += '<td><strong>' + echapperHtml(p.nom) + '</strong></td>';
         html += '<td><span class="badge ' + classeFamille + '">' + echapperHtml(p.categorie) + '</span></td>';
+        html += '<td>' + (p.numcom ? '<span class="badge badge-unite">' + echapperHtml(p.numcom) + '</span>' : '-') + '</td>';
+        html += '<td>' + (p.responsable ? echapperHtml(p.responsable) : '-') + '</td>';
         html += '<td><span class="badge badge-unite">' + echapperHtml(u) + '</span></td>';
         html += '<td><span class="stock-valeur">' + Number(p.quantite).toFixed(1) + ' ' + echapperHtml(u) + '</span></td>';
-        html += '<td>' + Number(p.seuil).toFixed(1) + ' ' + echapperHtml(u) + '</td>';
         html += '<td>' + statut + '</td>';
         html += '</tr>';
       });
@@ -2503,9 +2678,8 @@
 
         ops.forEach(function (h) {
           const q = Number(h.quantite) || 0;
-          if (h.type === 'entree') {
-            totalEntrees += q;
-          } else {
+          if (h.type === 'entree') totalEntrees += q;
+          else {
             totalSorties += q;
             const prod = produits.find(function (p) { return p.nom === h.produitNom; });
             const prix = prod ? Number(prod.prix) : 0;
@@ -2637,6 +2811,11 @@
       function xCoord(jour) { return padL + ((jour - 1) / Math.max(nbJours - 1, 1)) * chartW; }
       function yCoord(val) { return padT + chartH - (val / maxY) * chartH; }
 
+      const isDark = document.body.classList.contains('dark');
+      const grilleCouleur = isDark ? '#374151' : '#e5e7eb';
+      const texteCouleur = isDark ? '#9ca3af' : '#6b7280';
+      const axeCouleur = isDark ? '#6b7280' : '#9ca3af';
+
       let svg = '';
       svg += '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">';
 
@@ -2644,22 +2823,22 @@
       for (let i = 0; i <= nbLignes; i++) {
         const val = (maxY / nbLignes) * i;
         const y = yCoord(val);
-        svg += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#e5e7eb" stroke-width="1" ' + (i === 0 ? '' : 'stroke-dasharray="3,3"') + '/>';
-        svg += '<text x="' + (padL - 10) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#6b7280" font-family="Inter, sans-serif" font-weight="600">' + val.toFixed(0) + '</text>';
+        svg += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="' + grilleCouleur + '" stroke-width="1" ' + (i === 0 ? '' : 'stroke-dasharray="3,3"') + '/>';
+        svg += '<text x="' + (padL - 10) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="' + texteCouleur + '" font-family="Inter, sans-serif" font-weight="600">' + val.toFixed(0) + '</text>';
       }
 
-      svg += '<line x1="' + padL + '" y1="' + padT + '" x2="' + padL + '" y2="' + (padT + chartH) + '" stroke="#9ca3af" stroke-width="1.5"/>';
-      svg += '<line x1="' + padL + '" y1="' + (padT + chartH) + '" x2="' + (W - padR) + '" y2="' + (padT + chartH) + '" stroke="#9ca3af" stroke-width="1.5"/>';
+      svg += '<line x1="' + padL + '" y1="' + padT + '" x2="' + padL + '" y2="' + (padT + chartH) + '" stroke="' + axeCouleur + '" stroke-width="1.5"/>';
+      svg += '<line x1="' + padL + '" y1="' + (padT + chartH) + '" x2="' + (W - padR) + '" y2="' + (padT + chartH) + '" stroke="' + axeCouleur + '" stroke-width="1.5"/>';
 
       const stepX = Math.ceil(nbJours / 10);
       for (let j = 1; j <= nbJours; j++) {
         if (j === 1 || j === nbJours || j % stepX === 0) {
           const x = xCoord(j);
-          svg += '<text x="' + x + '" y="' + (H - padB + 18) + '" text-anchor="middle" font-size="10" fill="#6b7280" font-family="Inter, sans-serif" font-weight="600">J' + j + '</text>';
+          svg += '<text x="' + x + '" y="' + (H - padB + 18) + '" text-anchor="middle" font-size="10" fill="' + texteCouleur + '" font-family="Inter, sans-serif" font-weight="600">J' + j + '</text>';
         }
       }
 
-      svg += '<text x="15" y="' + (padT + chartH / 2) + '" text-anchor="middle" font-size="11" fill="#6b7280" font-family="Inter, sans-serif" font-weight="700" transform="rotate(-90 15 ' + (padT + chartH / 2) + ')">Quantité vendue</text>';
+      svg += '<text x="15" y="' + (padT + chartH / 2) + '" text-anchor="middle" font-size="11" fill="' + texteCouleur + '" font-family="Inter, sans-serif" font-weight="700" transform="rotate(-90 15 ' + (padT + chartH / 2) + ')">Quantité vendue</text>';
 
       topProduits.forEach(function (nom, idx) {
         const couleur = PALETTE_CHART[idx % PALETTE_CHART.length];
