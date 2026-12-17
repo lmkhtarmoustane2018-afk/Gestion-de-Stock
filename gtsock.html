@@ -1226,6 +1226,13 @@
       margin-top: 2px;
     }
 
+    .modal-header-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
     .modal-close {
       background: rgba(255,255,255,.2);
       border: none;
@@ -1243,6 +1250,27 @@
     }
 
     .modal-close:hover { background: rgba(255,255,255,.35); }
+
+    .modal-export-btn {
+      background: rgba(255,255,255,.2);
+      border: none;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 8px;
+      color: var(--blanc);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: background .15s;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .modal-export-btn:hover { background: rgba(255,255,255,.35); }
 
     .modal-body {
       padding: 20px 22px;
@@ -1418,7 +1446,7 @@
     /* ===================== IMPRESSION ===================== */
     @media print {
       .navbar, .btn-theme, .export-bar, .toolbar, .no-print,
-      .btn-retour, .btn, .modal-overlay, .toast-container {
+      .btn-retour, .btn, .toast-container {
         display: none !important;
       }
 
@@ -1458,6 +1486,48 @@
       }
 
       .month-card.collapsed .month-body { display: block !important; }
+      .collapsible-block .collapsible-content { display: block !important; }
+
+      /* Si on imprime depuis la modale */
+      body.print-modal .section { display: none !important; }
+      body.print-modal .modal-overlay {
+        display: block !important;
+        position: static !important;
+        background: white !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      body.print-modal .modal {
+        max-width: 100% !important;
+        max-height: none !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      body.print-modal .modal-header {
+        background: white !important;
+        color: black !important;
+        border-bottom: 2px solid #333 !important;
+        padding: 12px 0 !important;
+      }
+      body.print-modal .modal-header h3 { color: black !important; }
+      body.print-modal .modal-header .modal-sub { color: #666 !important; }
+      body.print-modal .modal-header .modal-icone {
+        background: #eee !important;
+        color: black !important;
+      }
+      body.print-modal .modal-close,
+      body.print-modal .modal-export-btn { display: none !important; }
+
+      body.print-modal .modal-body {
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      body.print-modal .modal-table-wrapper {
+        border: 1px solid #ccc !important;
+      }
+      body.print-modal .modal-table-wrapper table {
+        min-width: 0 !important;
+      }
 
       a[href]::after {
         content: "";
@@ -1555,7 +1625,6 @@
           <span class="export-label">📤 Exporter / Imprimer :</span>
           <button class="btn btn-export-pdf btn-sm" onclick="imprimerEtat()">🖨️ Imprimer l'état</button>
           <button class="btn btn-export-csv btn-sm" onclick="exporterCSV('famille-articles')">📊 CSV articles</button>
-          <button class="btn btn-export-pdf btn-sm" onclick="exporterPDF('famille-articles')">📄 PDF articles</button>
           <span class="export-info" id="export-info-famille"></span>
         </div>
 
@@ -1687,7 +1756,6 @@
         <span class="export-label">📤 Exporter / Imprimer :</span>
         <button class="btn btn-export-pdf btn-sm" onclick="imprimerEtat()">🖨️ Imprimer l'état</button>
         <button class="btn btn-export-csv btn-sm" onclick="exporterCSV('produits')">📊 CSV produits</button>
-        <button class="btn btn-export-pdf btn-sm" onclick="exporterPDF('produits')">📄 PDF produits</button>
         <span class="export-info" id="export-info-produits"></span>
       </div>
 
@@ -1781,7 +1849,6 @@
         <span class="export-label">📤 Exporter / Imprimer :</span>
         <button class="btn btn-export-pdf btn-sm" onclick="imprimerEtat()">🖨️ Imprimer l'état</button>
         <button class="btn btn-export-csv btn-sm" onclick="exporterCSV('mouvements')">📊 CSV stocks</button>
-        <button class="btn btn-export-pdf btn-sm" onclick="exporterPDF('mouvements')">📄 PDF stocks</button>
         <span class="export-info" id="export-info-mouvements"></span>
       </div>
 
@@ -1834,7 +1901,6 @@
         <span class="export-label">📤 Exporter / Imprimer :</span>
         <button class="btn btn-export-pdf btn-sm" onclick="imprimerEtat()">🖨️ Imprimer l'état</button>
         <button class="btn btn-export-csv btn-sm" onclick="exporterCSV('historique')">📊 CSV historique</button>
-        <button class="btn btn-export-pdf btn-sm" onclick="exporterPDF('historique')">📄 PDF historique</button>
         <span class="export-info" id="export-info-historique"></span>
       </div>
 
@@ -1854,14 +1920,22 @@
             <div class="modal-sub" id="modal-produit-sub">—</div>
           </div>
         </div>
-        <button class="modal-close" onclick="fermerModaleProduit()">✕</button>
+        <div class="modal-header-actions">
+          <button class="modal-export-btn" onclick="exporterCSVModal()" title="Exporter en CSV">
+            <span>📊</span><span>CSV</span>
+          </button>
+          <button class="modal-export-btn" onclick="imprimerModal()" title="Imprimer / PDF">
+            <span>🖨️</span><span>PDF</span>
+          </button>
+          <button class="modal-close" onclick="fermerModaleProduit()">✕</button>
+        </div>
       </div>
 
       <div class="modal-body">
         <div class="modal-infos" id="modal-infos"></div>
         <div class="modal-stats" id="modal-stats"></div>
 
-        <div class="modal-filters">
+        <div class="modal-filters no-print">
           <select id="modal-filtre-type" onchange="afficherMouvementsProduit()">
             <option value="tous">Tous les mouvements</option>
             <option value="entree">Entrées uniquement</option>
@@ -1872,7 +1946,6 @@
             <option value="oui">Réglé</option>
             <option value="non">Non réglé</option>
           </select>
-          <button class="btn btn-export-csv btn-sm" onclick="exporterCSVModal()">📊 CSV</button>
         </div>
 
         <div class="modal-section-title">📜 Historique des mouvements</div>
@@ -2236,7 +2309,7 @@
     }
 
     /* ============================================================
-       SECTION DÉTAIL : FAMILLES → ARTICLES
+       SECTION DÉTAIL
        ============================================================ */
     function afficherDetail() {
       const totalProduits = produits.length;
@@ -2397,7 +2470,7 @@
     }
 
     /* ============================================================
-       PRODUITS (avec filtres famille + statut)
+       PRODUITS
        ============================================================ */
     function getProduitsFiltres() {
       const recherche = document.getElementById('recherche-produit').value.trim().toLowerCase();
@@ -2433,7 +2506,6 @@
         return;
       }
 
-      // Tri alphabétique
       liste.sort(function (a, b) { return a.nom.localeCompare(b.nom); });
 
       let html = '';
@@ -2462,6 +2534,7 @@
       });
 
       corps.innerHTML = html;
+      mettreAJourInfosExport();
     }
 
     function sauvegarderProduit() {
@@ -3120,7 +3193,8 @@
     function mettreAJourInfosExport() {
       const infosDetail = document.getElementById('export-info-detail');
       if (infosDetail) {
-        infosDetail.textContent = produits.length + ' articles • ' + Object.keys(grouperParFamille()).length + ' familles';
+        const groupes = grouperParFamille();
+        infosDetail.textContent = produits.length + ' articles • ' + Object.keys(groupes).length + ' familles';
       }
 
       const infosProduits = document.getElementById('export-info-produits');
@@ -3156,7 +3230,6 @@
       return groupes;
     }
 
-    // Télécharge un fichier CSV
     function telechargerFichier(nomFichier, contenu, mimeType) {
       const blob = new Blob([contenu], { type: mimeType || 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);
@@ -3169,7 +3242,6 @@
       URL.revokeObjectURL(url);
     }
 
-    // Échappe une valeur pour CSV
     function csvEchapper(valeur) {
       if (valeur === null || valeur === undefined) return '';
       const str = String(valeur);
@@ -3179,13 +3251,11 @@
       return str;
     }
 
-    // Génère le contenu CSV selon la source
     function genererCSV(source) {
       const lignes = [];
       const separateur = ';';
 
       if (source === 'familles') {
-        // Une ligne par famille
         lignes.push(['Famille', 'Nombre articles', 'Quantité totale', 'Valeur stock (DH)', 'Alertes'].join(separateur));
 
         const groupes = grouperParFamille();
@@ -3349,15 +3419,13 @@
       return lignes.join('\n');
     }
 
-    // Exporte en CSV
     function exporterCSV(source) {
       const csv = genererCSV(source);
       if (!csv) return;
 
       const dateStr = new Date().toISOString().split('T')[0];
-      let nomFichier = 'TAMA_' + source + '_' + dateStr + '.csv';
+      const nomFichier = 'TAMA_' + source + '_' + dateStr + '.csv';
 
-      // BOM UTF-8 pour Excel
       telechargerFichier(nomFichier, '\uFEFF' + csv, 'text/csv;charset=utf-8');
       afficherMessage('Export CSV : ' + nomFichier, 'succes');
     }
@@ -3374,19 +3442,11 @@
       afficherMessage('Export CSV : ' + nomFichier, 'succes');
     }
 
-    // Exporte en PDF (via fenêtre d'impression)
-    function exporterPDF(source) {
-      // On utilise la même logique que l'impression mais avec un nom de fichier spécifique
-      // L'utilisateur peut ensuite "Enregistrer en PDF" depuis la fenêtre d'impression
-      imprimerEtat(source);
-    }
-
-    // Prépare et lance l'impression de l'état courant
-    function imprimerEtat(source) {
+    // Prépare et lance l'impression de l'état courant (section)
+    function imprimerEtat() {
       const sectionActive = document.querySelector('.section.active');
       const nomSection = sectionActive ? sectionActive.id.replace('section-', '') : 'inconnu';
 
-      // Met à jour le header d'impression
       const dateStr = new Date().toLocaleDateString('fr-FR', {
         weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
       });
@@ -3443,8 +3503,49 @@
       document.getElementById('print-info').innerHTML =
         '<strong>' + echapperHtml(titre) + '</strong><br>' + echapperHtml(details);
 
-      // Lance l'impression
+      document.body.classList.remove('print-modal');
       window.print();
+    }
+
+    // Impression depuis la modale (mouvements d'un produit)
+    function imprimerModal() {
+      if (!produitModalCourant) return;
+
+      const produit = produitModalCourant;
+      const u = libelleUnite(produit.unite);
+      const dateStr = new Date().toLocaleDateString('fr-FR', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      });
+
+      // Construire le résumé pour l'en-tête d'impression
+      let filtres = [];
+      const filtreType = document.getElementById('modal-filtre-type').value;
+      const filtreRegle = document.getElementById('modal-filtre-regle').value;
+
+      if (filtreType !== 'tous') filtres.push('Type : ' + (filtreType === 'entree' ? 'Entrées' : 'Sorties'));
+      if (filtreRegle !== 'tous') filtres.push('Règlement : ' + (filtreRegle === 'oui' ? 'Réglé' : 'Non réglé'));
+
+      let mouvements = historique.filter(function (h) { return h.produitNom === produit.nom; });
+      if (filtreType !== 'tous') mouvements = mouvements.filter(function (h) { return h.type === filtreType; });
+      if (filtreRegle !== 'tous') mouvements = mouvements.filter(function (h) { return h.regle === filtreRegle; });
+
+      const titre = 'Mouvements du produit — ' + produit.nom;
+      let details = produit.categorie + ' • ' + u + ' • Stock actuel : ' + Number(produit.quantite).toFixed(1) + ' ' + u;
+      details += ' • ' + mouvements.length + ' opération' + (mouvements.length > 1 ? 's' : '');
+      if (filtres.length > 0) details += ' • Filtres : ' + filtres.join(', ');
+      details += ' • Édité le ' + dateStr;
+
+      document.getElementById('print-info').innerHTML =
+        '<strong>' + echapperHtml(titre) + '</strong><br>' + echapperHtml(details);
+
+      // Active le mode "impression modale"
+      document.body.classList.add('print-modal');
+      window.print();
+
+      // Retire la classe après un court délai (après la fermeture de la boîte d'impression)
+      setTimeout(function () {
+        document.body.classList.remove('print-modal');
+      }, 500);
     }
 
     /* ============================================================
