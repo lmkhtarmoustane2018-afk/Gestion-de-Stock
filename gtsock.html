@@ -4,12 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>T.A.M.A — Gestion de Stock Agricole</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     /* ===================== RESET & VARIABLES ===================== */
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
+      --fb-bleu: #1877f2;
+      --fb-bleu-fonce: #0b5ed7;
+      --fb-bleu-clair: #e7f3ff;
+      --fb-bleu-tres-clair: #f0f6ff;
       --vert-900: #1b4332;
       --vert-800: #2d6a4f;
       --vert-700: #40916c;
@@ -18,13 +22,14 @@
       --vert-100: #d8f3dc;
       --vert-50: #f0faf4;
       --blanc: #ffffff;
-      --gris-900: #1f2937;
-      --gris-700: #374151;
-      --gris-500: #6b7280;
-      --gris-400: #9ca3af;
-      --gris-200: #e5e7eb;
-      --gris-100: #f3f4f6;
-      --gris-50: #f9fafb;
+      --gris-900: #050505;
+      --gris-700: #1c1e21;
+      --gris-500: #65676b;
+      --gris-400: #8a8d91;
+      --gris-300: #ced0d4;
+      --gris-200: #e4e6eb;
+      --gris-100: #f0f2f5;
+      --gris-50: #f7f8fa;
       --rouge: #dc2626;
       --rouge-50: #fef2f2;
       --orange: #ea580c;
@@ -33,294 +38,350 @@
       --jaune-50: #fefce8;
       --bleu: #2563eb;
       --bleu-50: #eff6ff;
-      --violet: #7c3aed;
-      --rose: #db2777;
-      --cyan: #0891b2;
-      --ambre: #d97706;
       --ombre-sm: 0 1px 2px rgba(0,0,0,.05);
-      --ombre: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px rgba(0,0,0,.06);
-      --ombre-md: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -1px rgba(0,0,0,.06);
-      --ombre-lg: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -2px rgba(0,0,0,.05);
-      --radius: 12px;
-      --radius-sm: 8px;
+      --ombre: 0 1px 2px rgba(0,0,0,.1);
+      --ombre-md: 0 2px 8px rgba(0,0,0,.1);
+      --ombre-lg: 0 12px 28px rgba(0,0,0,.2), 0 2px 4px rgba(0,0,0,.1);
+      --radius: 8px;
+      --radius-sm: 6px;
+      --radius-lg: 12px;
       --transition: all .2s ease;
     }
 
     body {
-      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
-      background: var(--gris-50);
-      color: var(--gris-900);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--gris-100);
+      color: var(--gris-700);
       min-height: 100vh;
-      display: flex;
       -webkit-font-smoothing: antialiased;
+      font-size: 15px;
+      line-height: 1.34;
     }
 
-    /* ===================== SIDEBAR ===================== */
-    .sidebar {
-      width: 260px;
-      background: linear-gradient(180deg, var(--vert-900) 0%, var(--vert-800) 100%);
-      color: var(--blanc);
-      display: flex;
-      flex-direction: column;
+    /* ===================== TOPBAR FACEBOOK ===================== */
+    .topbar-fb {
       position: fixed;
-      height: 100vh;
-      left: 0;
       top: 0;
-      z-index: 100;
-      transition: transform .3s ease;
-      box-shadow: 2px 0 12px rgba(0,0,0,.08);
-    }
-
-    .sidebar-logo {
-      padding: 24px 20px;
+      left: 0;
+      right: 0;
+      height: 56px;
+      background: var(--blanc);
+      box-shadow: 0 1px 2px rgba(0,0,0,.1);
+      z-index: 300;
       display: flex;
       align-items: center;
+      padding: 0 16px;
       gap: 12px;
-      border-bottom: 1px solid rgba(255,255,255,.1);
     }
 
-    .logo-icon {
-      width: 46px;
-      height: 46px;
-      background: var(--vert-500);
-      border-radius: 12px;
+    .topbar-fb .logo-fb {
+      width: 40px;
+      height: 40px;
+      background: var(--fb-bleu);
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
-      box-shadow: 0 4px 10px rgba(0,0,0,.2);
-      font-weight: 800;
-      color: var(--vert-900);
-      letter-spacing: -0.5px;
-    }
-
-    .logo-text h1 {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: .02em;
       color: var(--blanc);
-    }
-    .logo-text span {
-      font-size: .7rem;
-      color: var(--vert-500);
-      font-weight: 600;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      display: block;
-      margin-top: 2px;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+      cursor: pointer;
     }
 
-    .sidebar-nav {
+    .topbar-fb .search-fb {
+      position: relative;
+      flex: 0 1 240px;
+    }
+
+    .topbar-fb .search-fb input {
+      width: 100%;
+      padding: 9px 12px 9px 36px;
+      border: none;
+      background: var(--gris-100);
+      border-radius: 20px;
+      font-size: 14px;
+      outline: none;
+      font-family: inherit;
+      color: var(--gris-700);
+    }
+
+    .topbar-fb .search-fb input:focus {
+      background: var(--gris-200);
+    }
+
+    .topbar-fb .search-fb .icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gris-500);
+      font-size: 15px;
+    }
+
+    .topbar-fb .nav-center {
       flex: 1;
-      padding: 20px 12px;
       display: flex;
-      flex-direction: column;
+      justify-content: center;
       gap: 4px;
     }
 
-    .nav-item {
+    .topbar-fb .nav-center button {
+      background: transparent;
+      border: none;
+      width: 110px;
+      height: 48px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 22px;
+      color: var(--gris-500);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background .15s;
+      font-family: inherit;
+    }
+
+    .topbar-fb .nav-center button:hover {
+      background: var(--gris-100);
+    }
+
+    .topbar-fb .nav-center button.actif {
+      color: var(--fb-bleu);
+    }
+
+    .topbar-fb .nav-center button.actif::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 3px;
+      background: var(--fb-bleu);
+      border-radius: 3px 3px 0 0;
+    }
+
+    .topbar-fb .nav-right {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .topbar-fb .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--gris-100);
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gris-700);
+      transition: background .15s;
+      position: relative;
+    }
+
+    .topbar-fb .icon-btn:hover {
+      background: var(--gris-200);
+    }
+
+    .topbar-fb .icon-btn .badge-count {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      background: var(--rouge);
+      color: var(--blanc);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 10px;
+      min-width: 16px;
+      text-align: center;
+    }
+
+    .topbar-fb .avatar-fb {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--vert-600), var(--vert-800));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blanc);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* ===================== LAYOUT PRINCIPAL ===================== */
+    .layout-fb {
+      display: flex;
+      padding-top: 56px;
+      min-height: 100vh;
+    }
+
+    /* ===================== SIDEBAR GAUCHE ===================== */
+    .sidebar-fb {
+      width: 280px;
+      background: var(--blanc);
+      position: fixed;
+      top: 56px;
+      left: 0;
+      bottom: 0;
+      overflow-y: auto;
+      padding: 16px 8px;
+      z-index: 100;
+      transition: transform .3s ease;
+      border-right: 1px solid var(--gris-200);
+    }
+
+    .sidebar-fb::-webkit-scrollbar { width: 6px; }
+    .sidebar-fb::-webkit-scrollbar-thumb { background: var(--gris-300); border-radius: 3px; }
+
+    .sidebar-profile {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
+      padding: 10px 8px;
+      border-radius: 8px;
       cursor: pointer;
-      font-size: .92rem;
-      font-weight: 500;
-      color: rgba(255,255,255,.8);
+      transition: background .15s;
+      margin-bottom: 6px;
+    }
+
+    .sidebar-profile:hover {
+      background: var(--gris-100);
+    }
+
+    .sidebar-profile .sp-avatar {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--vert-600), var(--vert-800));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blanc);
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-profile .sp-info {
+      min-width: 0;
+    }
+
+    .sidebar-profile .sp-name {
+      font-weight: 600;
+      color: var(--gris-900);
+      font-size: 14px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .sidebar-profile .sp-role {
+      font-size: 12px;
+      color: var(--gris-500);
+    }
+
+    .sidebar-divider {
+      height: 1px;
+      background: var(--gris-200);
+      margin: 8px 4px;
+    }
+
+    .sidebar-nav-fb {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-fb-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 8px;
+      border-radius: 8px;
+      cursor: pointer;
       background: transparent;
       border: none;
       width: 100%;
       text-align: left;
-      transition: var(--transition);
       font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gris-700);
+      transition: background .15s;
     }
 
-    .nav-item:hover {
-      background: rgba(255,255,255,.08);
-      color: var(--blanc);
+    .nav-fb-item:hover {
+      background: var(--gris-100);
     }
 
-    .nav-item.actif {
-      background: var(--vert-600);
-      color: var(--blanc);
-      box-shadow: 0 4px 12px rgba(0,0,0,.15);
+    .nav-fb-item.actif {
+      background: var(--fb-bleu-clair);
+      color: var(--fb-bleu);
+      font-weight: 600;
     }
 
-    .nav-item .icone {
-      width: 20px;
-      height: 20px;
+    .nav-fb-item .icone {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--gris-100);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      font-size: 16px;
+      flex-shrink: 0;
     }
 
-    .nav-item .badge-nav {
-      margin-left: auto;
-      background: rgba(255,255,255,.2);
+    .nav-fb-item.actif .icone {
+      background: var(--fb-bleu);
       color: var(--blanc);
-      font-size: .7rem;
+    }
+
+    .nav-fb-item .badge-nav {
+      margin-left: auto;
+      background: var(--gris-200);
+      color: var(--gris-700);
+      font-size: 11px;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 10px;
-      min-width: 24px;
-      text-align: center;
-    }
-    .nav-item.actif .badge-nav {
-      background: rgba(0,0,0,.2);
     }
 
-    .sidebar-footer {
-      padding: 16px 20px;
-      font-size: .72rem;
-      color: rgba(255,255,255,.5);
-      border-top: 1px solid rgba(255,255,255,.1);
-      line-height: 1.5;
-    }
-
-    /* ===================== BOUTON MENU MOBILE ===================== */
-    .menu-toggle {
-      display: none;
-      position: fixed;
-      top: 16px;
-      left: 16px;
-      z-index: 200;
-      background: var(--vert-800);
+    .nav-fb-item.actif .badge-nav {
+      background: var(--fb-bleu);
       color: var(--blanc);
-      border: none;
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      font-size: 22px;
-      cursor: pointer;
-      box-shadow: var(--ombre-md);
     }
 
-    .overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,.5);
-      z-index: 90;
+    .sidebar-footer-fb {
+      padding: 12px 8px;
+      font-size: 11px;
+      color: var(--gris-400);
+      line-height: 1.6;
+      border-top: 1px solid var(--gris-200);
+      margin-top: 12px;
     }
-    .overlay.visible { display: block; }
 
     /* ===================== CONTENU PRINCIPAL ===================== */
-    .main {
+    .main-fb {
       flex: 1;
-      margin-left: 260px;
-      padding: 24px 32px 40px;
+      margin-left: 280px;
+      padding: 16px 24px 40px;
       min-width: 0;
+      max-width: 1400px;
     }
 
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 24px;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .topbar h2 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--gris-900);
-      letter-spacing: -.02em;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .topbar .sous-titre {
-      font-size: .875rem;
-      color: var(--gris-500);
-      margin-top: 2px;
-    }
-
-    .topbar-actions {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-
-    /* ===================== BANNIÈRE DE TITRE ===================== */
-    .title-banner {
-      background: linear-gradient(135deg, var(--vert-800) 0%, var(--vert-600) 100%);
-      color: var(--blanc);
-      padding: 26px 28px;
-      border-radius: var(--radius);
-      box-shadow: var(--ombre-md);
-      margin-bottom: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .title-banner::after {
-      content: '🌾';
-      position: absolute;
-      right: -10px;
-      bottom: -20px;
-      font-size: 120px;
-      opacity: .12;
-      pointer-events: none;
-      transform: rotate(-15deg);
-    }
-
-    .title-banner .banner-content {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      z-index: 1;
-    }
-
-    .title-banner .banner-icone {
-      width: 58px;
-      height: 58px;
-      background: rgba(255,255,255,.18);
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 30px;
-      flex-shrink: 0;
-      backdrop-filter: blur(4px);
-    }
-
-    .title-banner h2 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: -.02em;
-      color: var(--blanc);
-    }
-
-    .title-banner .banner-sous {
-      font-size: .88rem;
-      color: rgba(255,255,255,.85);
-      margin-top: 4px;
-    }
-
-    .title-banner .banner-date {
-      background: rgba(255,255,255,.18);
-      padding: 8px 14px;
-      border-radius: var(--radius-sm);
-      font-size: .82rem;
-      font-weight: 500;
-      color: var(--blanc);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      z-index: 1;
-      white-space: nowrap;
-    }
-
-    /* ===================== SECTIONS ===================== */
     .section { display: none; animation: fadeIn .25s ease; }
     .section.active { display: block; }
 
@@ -329,99 +390,180 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ===================== CARTES STATS ===================== */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 18px;
-      margin-bottom: 28px;
-    }
-
-    .stat-card {
+    /* ===================== HEADER DE PAGE ===================== */
+    .page-header {
       background: var(--blanc);
-      border-radius: var(--radius);
-      padding: 22px;
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-bottom: 16px;
       box-shadow: var(--ombre);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      border: 1px solid var(--gris-200);
-      transition: var(--transition);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .stat-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--ombre-lg);
-    }
-
-    .stat-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 4px;
-      height: 100%;
-      background: var(--vert-600);
-    }
-
-    .stat-card.alerte::before { background: var(--rouge); }
-    .stat-card.warning::before { background: var(--orange); }
-    .stat-card.info::before { background: var(--bleu); }
-
-    .stat-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border: 1px solid var(--gris-200);
     }
 
-    .stat-titre {
-      font-size: .78rem;
+    .page-header .ph-titre {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .page-header .ph-icone {
+      width: 48px;
+      height: 48px;
+      background: var(--fb-bleu-clair);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .page-header h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gris-900);
+      letter-spacing: -.02em;
+    }
+
+    .page-header .ph-sous {
+      font-size: 13px;
+      color: var(--gris-500);
+      margin-top: 2px;
+    }
+
+    .page-header .ph-date {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gris-100);
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      color: var(--gris-700);
+      font-weight: 600;
+    }
+
+    /* ===================== STATS CARDS FACEBOOK ===================== */
+    .stats-grid-fb {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .stat-fb {
+      background: var(--blanc);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--ombre);
+      border: 1px solid var(--gris-200);
+      transition: var(--transition);
+    }
+
+    .stat-fb:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--ombre-md);
+    }
+
+    .stat-fb-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .stat-fb-top .stat-label {
+      font-size: 12px;
       color: var(--gris-500);
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: .05em;
     }
 
-    .stat-icone {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--vert-50);
+    .stat-fb-top .stat-icone {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--fb-bleu-clair);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 18px;
     }
 
-    .stat-card.alerte .stat-icone { background: var(--rouge-50); }
-    .stat-card.warning .stat-icone { background: var(--orange-50); }
-    .stat-card.info .stat-icone { background: var(--bleu-50); }
+    .stat-fb.alerte .stat-icone { background: var(--rouge-50); }
+    .stat-fb.info .stat-icone { background: var(--fb-bleu-clair); }
+    .stat-fb.warning .stat-icone { background: var(--orange-50); }
 
-    .stat-valeur {
-      font-size: 2rem;
+    .stat-fb-value {
+      font-size: 1.9rem;
       font-weight: 700;
       color: var(--gris-900);
       letter-spacing: -.03em;
-      line-height: 1;
+      line-height: 1.1;
     }
 
-    .stat-card.alerte .stat-valeur { color: var(--rouge); }
+    .stat-fb.alerte .stat-fb-value { color: var(--rouge); }
 
-    .stat-sous {
-      font-size: .78rem;
+    .stat-fb-sub {
+      font-size: 12px;
       color: var(--gris-500);
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
     }
 
-    /* ===================== BOUTONS ===================== */
-    .btn {
+    .stat-fb-sub .up { color: var(--vert-600); font-weight: 700; }
+    .stat-fb-sub .down { color: var(--rouge); font-weight: 700; }
+
+    /* ===================== CARTES FACEBOOK ===================== */
+    .card-fb {
+      background: var(--blanc);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--ombre);
+      border: 1px solid var(--gris-200);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .card-fb-header {
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--gris-200);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card-fb-header h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--gris-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-fb-body {
+      padding: 20px;
+    }
+
+    /* ===================== BOUTONS FACEBOOK ===================== */
+    .btn-fb {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 18px;
+      padding: 9px 16px;
       border: none;
-      border-radius: var(--radius-sm);
-      font-size: .88rem;
+      border-radius: 6px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       transition: var(--transition);
@@ -429,159 +571,100 @@
       white-space: nowrap;
     }
 
-    .btn:active { transform: scale(.97); }
+    .btn-fb:active { transform: scale(.97); }
 
-    .btn-primaire {
-      background: var(--vert-700);
+    .btn-fb-primaire {
+      background: var(--fb-bleu);
       color: var(--blanc);
-      box-shadow: 0 2px 6px rgba(64,145,108,.3);
     }
-    .btn-primaire:hover { background: var(--vert-800); }
+    .btn-fb-primaire:hover { background: var(--fb-bleu-fonce); }
 
-    .btn-secondaire {
-      background: var(--blanc);
+    .btn-fb-secondaire {
+      background: var(--gris-200);
       color: var(--gris-700);
-      border: 1px solid var(--gris-200);
     }
-    .btn-secondaire:hover { background: var(--gris-100); }
+    .btn-fb-secondaire:hover { background: var(--gris-300); }
 
-    .btn-danger {
+    .btn-fb-danger {
       background: var(--rouge);
       color: var(--blanc);
     }
-    .btn-danger:hover { background: #b91c1c; }
+    .btn-fb-danger:hover { background: #b91c1c; }
 
-    .btn-warning {
+    .btn-fb-warning {
       background: var(--orange);
       color: var(--blanc);
     }
-    .btn-warning:hover { background: #c2410c; }
+    .btn-fb-warning:hover { background: #c2410c; }
 
-    .btn-sm {
+    .btn-fb-sm {
       padding: 6px 12px;
-      font-size: .78rem;
+      font-size: 13px;
       gap: 5px;
     }
 
-    .btn-icon {
+    .btn-fb-icon {
       padding: 7px 9px;
       min-width: 32px;
       justify-content: center;
     }
 
     /* ===================== FORMULAIRES ===================== */
-    .card {
-      background: var(--blanc);
-      border-radius: var(--radius);
-      box-shadow: var(--ombre);
-      border: 1px solid var(--gris-200);
-      margin-bottom: 24px;
-      overflow: hidden;
-    }
-
-    .card-header {
-      padding: 18px 22px;
-      border-bottom: 1px solid var(--gris-200);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--gris-50);
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .card-header h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--gris-900);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .card-body { padding: 22px; }
-
-    .form-grid {
+    .form-grid-fb {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
-      margin-bottom: 18px;
+      gap: 14px;
+      margin-bottom: 16px;
     }
 
-    .champ { display: flex; flex-direction: column; gap: 6px; }
+    .champ-fb {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
 
-    .champ label {
-      font-size: .8rem;
+    .champ-fb label {
+      font-size: 12px;
       font-weight: 600;
-      color: var(--gris-700);
+      color: var(--gris-500);
+      text-transform: uppercase;
+      letter-spacing: .03em;
     }
 
-    .champ label .requis { color: var(--rouge); }
+    .champ-fb label .requis { color: var(--rouge); }
 
-    input, select {
+    .champ-fb input,
+    .champ-fb select {
       padding: 10px 12px;
-      border: 1px solid var(--gris-200);
-      border-radius: var(--radius-sm);
-      font-size: .9rem;
+      border: 1px solid var(--gris-300);
+      border-radius: 6px;
+      font-size: 14px;
       font-family: inherit;
-      color: var(--gris-900);
+      color: var(--gris-700);
       background: var(--blanc);
-      transition: var(--transition);
       outline: none;
+      transition: border .15s;
       width: 100%;
     }
 
-    input:focus, select:focus {
-      border-color: var(--vert-600);
-      box-shadow: 0 0 0 3px rgba(82,183,136,.15);
+    .champ-fb input:focus,
+    .champ-fb select:focus {
+      border-color: var(--fb-bleu);
+      box-shadow: 0 0 0 2px rgba(24,119,242,.15);
     }
 
-    input::placeholder { color: var(--gris-400); }
-
-    .form-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding-top: 4px;
-    }
-
-    /* ===================== BARRE DE RECHERCHE ===================== */
-    .toolbar {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .search-box {
-      position: relative;
-      flex: 1;
-      min-width: 220px;
-    }
-
-    .search-box input { padding-left: 38px; }
-
-    .search-box .icon {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--gris-400);
-      font-size: 16px;
-      pointer-events: none;
-    }
+    .champ-fb input::placeholder { color: var(--gris-400); }
 
     /* ===================== TABLEAUX ===================== */
-    .table-wrapper {
+    .table-fb-wrapper {
       background: var(--blanc);
-      border-radius: var(--radius);
+      border-radius: var(--radius-lg);
       box-shadow: var(--ombre);
       border: 1px solid var(--gris-200);
       overflow: hidden;
     }
 
-    .table-scroll { overflow-x: auto; }
+    .table-fb-scroll { overflow-x: auto; }
 
     table {
       width: 100%;
@@ -591,31 +674,31 @@
 
     thead {
       background: var(--gris-50);
-      border-bottom: 2px solid var(--gris-200);
+      border-bottom: 1px solid var(--gris-200);
     }
 
     th {
       padding: 12px 16px;
       text-align: left;
-      font-size: .75rem;
+      font-size: 12px;
       font-weight: 700;
       color: var(--gris-500);
       text-transform: uppercase;
-      letter-spacing: .05em;
+      letter-spacing: .03em;
       white-space: nowrap;
     }
 
     td {
-      padding: 13px 16px;
-      font-size: .87rem;
+      padding: 12px 16px;
+      font-size: 14px;
       color: var(--gris-700);
-      border-bottom: 1px solid var(--gris-100);
+      border-bottom: 1px solid var(--gris-200);
     }
 
     tbody tr:last-child td { border-bottom: none; }
 
     tbody tr { transition: background .15s; }
-    tbody tr:hover { background: var(--vert-50); }
+    tbody tr:hover { background: var(--gris-50); }
 
     td strong { color: var(--gris-900); font-weight: 600; }
 
@@ -624,54 +707,50 @@
       gap: 6px;
     }
 
-    /* ===================== BADGES ===================== */
-    .badge {
+    /* ===================== BADGES FACEBOOK ===================== */
+    .badge-fb {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 4px 10px;
-      border-radius: 20px;
-      font-size: .72rem;
-      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
       white-space: nowrap;
     }
 
-    .badge-ok { background: var(--vert-100); color: var(--vert-900); }
-    .badge-faible { background: var(--rouge-50); color: var(--rouge); }
-    .badge-entree { background: var(--bleu-50); color: var(--bleu); }
-    .badge-sortie { background: var(--jaune-50); color: var(--jaune); }
-    .badge-cat {
+    .badge-fb-ok { background: var(--vert-100); color: var(--vert-900); }
+    .badge-fb-faible { background: var(--rouge-50); color: var(--rouge); }
+    .badge-fb-entree { background: var(--fb-bleu-clair); color: var(--fb-bleu); }
+    .badge-fb-sortie { background: var(--jaune-50); color: var(--jaune); }
+    .badge-fb-cat { background: var(--gris-200); color: var(--gris-700); }
+
+    .badge-fb-famille-legumes { background: #dcfce7; color: #166534; }
+    .badge-fb-famille-fruits { background: #ffedd5; color: #9a3412; }
+    .badge-fb-famille-cereales { background: #fef9c3; color: #854d0e; }
+    .badge-fb-famille-tubercules { background: #f3e8ff; color: #6b21a8; }
+    .badge-fb-famille-legumineuses { background: #e0f2fe; color: #075985; }
+    .badge-fb-famille-oleagineux { background: #fce7f3; color: #9d174d; }
+    .badge-fb-famille-autres { background: var(--gris-200); color: var(--gris-700); }
+
+    .badge-fb-unite {
       background: var(--gris-100);
-      color: var(--gris-700);
+      color: var(--gris-500);
       font-weight: 600;
+      font-size: 11px;
+      padding: 2px 7px;
     }
 
-    .badge-famille-legumes { background: #dcfce7; color: #166534; }
-    .badge-famille-fruits { background: #ffedd5; color: #9a3412; }
-    .badge-famille-cereales { background: #fef9c3; color: #854d0e; }
-    .badge-famille-tubercules { background: #f3e8ff; color: #6b21a8; }
-    .badge-famille-legumineuses { background: #e0f2fe; color: #075985; }
-    .badge-famille-oleagineux { background: #fce7f3; color: #9d174d; }
-    .badge-famille-autres { background: var(--gris-100); color: var(--gris-700); }
+    .badge-fb-regle { background: var(--vert-100); color: var(--vert-900); }
+    .badge-fb-non-regle { background: var(--rouge-50); color: var(--rouge); }
 
-    .badge-unite {
-      background: var(--gris-100);
-      color: var(--gris-700);
-      font-weight: 600;
-      font-size: .7rem;
-      padding: 3px 8px;
-    }
-
-    .badge-regle { background: var(--vert-100); color: var(--vert-900); }
-    .badge-non-regle { background: var(--rouge-50); color: var(--rouge); }
-
-    .stock-valeur {
+    .stock-valeur-fb {
       font-weight: 700;
       color: var(--vert-800);
-      font-size: .92rem;
+      font-size: 14px;
     }
 
-    .prix-valeur {
+    .prix-valeur-fb {
       font-weight: 600;
       color: var(--gris-900);
     }
@@ -679,7 +758,7 @@
     /* ===================== MESSAGES ===================== */
     .toast-container {
       position: fixed;
-      top: 20px;
+      top: 72px;
       right: 20px;
       z-index: 999;
       display: flex;
@@ -688,26 +767,26 @@
       max-width: 360px;
     }
 
-    .toast {
+    .toast-fb {
       background: var(--blanc);
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius-lg);
       padding: 14px 18px;
       box-shadow: var(--ombre-lg);
-      border-left: 4px solid var(--vert-600);
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      font-size: .87rem;
+      font-size: 14px;
       color: var(--gris-700);
       animation: slideIn .3s ease;
       border: 1px solid var(--gris-200);
+      border-left: 4px solid var(--vert-600);
     }
 
-    .toast.erreur { border-left-color: var(--rouge); }
-    .toast.avertissement { border-left-color: var(--orange); }
+    .toast-fb.erreur { border-left-color: var(--rouge); }
+    .toast-fb.avertissement { border-left-color: var(--orange); }
 
-    .toast .toast-icone { font-size: 18px; flex-shrink: 0; }
-    .toast .toast-texte { flex: 1; line-height: 1.4; }
+    .toast-fb .toast-icone { font-size: 18px; flex-shrink: 0; }
+    .toast-fb .toast-texte { flex: 1; line-height: 1.4; }
 
     @keyframes slideIn {
       from { opacity: 0; transform: translateX(30px); }
@@ -715,53 +794,54 @@
     }
 
     /* ===================== ÉTAT VIDE ===================== */
-    .vide {
+    .vide-fb {
       text-align: center;
       padding: 50px 20px;
       color: var(--gris-400);
     }
-    .vide .vide-icone { font-size: 42px; margin-bottom: 10px; }
-    .vide p { font-size: .9rem; }
+    .vide-fb .vide-icone { font-size: 42px; margin-bottom: 10px; }
+    .vide-fb p { font-size: 14px; }
 
-    /* ===================== TABLEAU DÉTAIL ===================== */
-    .table-summary {
+    /* ===================== RÉSUMÉ TABLEAU ===================== */
+    .table-summary-fb {
       display: flex;
       gap: 16px;
       flex-wrap: wrap;
-      padding: 14px 22px;
-      background: var(--vert-50);
+      padding: 12px 20px;
+      background: var(--fb-bleu-tres-clair);
       border-bottom: 1px solid var(--gris-200);
-      font-size: .85rem;
+      font-size: 13px;
     }
 
-    .table-summary .item {
+    .table-summary-fb .item {
       display: flex;
       align-items: center;
       gap: 6px;
       color: var(--gris-700);
+      font-weight: 500;
     }
 
-    .table-summary .item strong {
-      color: var(--vert-800);
+    .table-summary-fb .item strong {
+      color: var(--fb-bleu);
       font-weight: 700;
     }
 
     /* ===================== HISTORIQUE PAR MOIS ===================== */
-    .month-card {
+    .month-card-fb {
       background: var(--blanc);
-      border-radius: var(--radius);
+      border-radius: var(--radius-lg);
       box-shadow: var(--ombre);
       border: 1px solid var(--gris-200);
-      margin-bottom: 24px;
+      margin-bottom: 16px;
       overflow: hidden;
     }
 
-    .month-header {
+    .month-header-fb {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 18px 22px;
-      background: linear-gradient(135deg, var(--vert-800) 0%, var(--vert-600) 100%);
+      padding: 16px 20px;
+      background: linear-gradient(135deg, var(--fb-bleu) 0%, var(--fb-bleu-fonce) 100%);
       color: var(--blanc);
       gap: 16px;
       flex-wrap: wrap;
@@ -769,104 +849,101 @@
       user-select: none;
     }
 
-    .month-header .month-title {
+    .month-header-fb .month-title {
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
-    .month-header .month-icone {
-      width: 44px;
-      height: 44px;
+    .month-header-fb .month-icone {
+      width: 40px;
+      height: 40px;
       background: rgba(255,255,255,.2);
       border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
+      font-size: 20px;
     }
 
-    .month-header h3 {
-      font-size: 1.15rem;
+    .month-header-fb h3 {
+      font-size: 17px;
       font-weight: 700;
-      letter-spacing: -.01em;
       color: var(--blanc);
     }
 
-    .month-header .month-sub {
-      font-size: .8rem;
+    .month-header-fb .month-sub {
+      font-size: 12px;
       color: rgba(255,255,255,.85);
       margin-top: 2px;
     }
 
-    .month-header .month-chevron {
-      font-size: 18px;
+    .month-header-fb .month-chevron {
+      font-size: 16px;
       transition: transform .25s;
       background: rgba(255,255,255,.2);
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .month-card.collapsed .month-chevron {
+    .month-card-fb.collapsed .month-chevron {
       transform: rotate(-90deg);
     }
 
-    .month-body {
+    .month-body-fb {
       padding: 0;
-      transition: max-height .35s ease;
       overflow: hidden;
     }
 
-    .month-card.collapsed .month-body {
+    .month-card-fb.collapsed .month-body-fb {
       display: none;
     }
 
-    .month-stats {
+    .month-stats-fb {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 12px;
-      padding: 20px 22px;
-      background: var(--vert-50);
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      padding: 16px 20px;
+      background: var(--gris-50);
       border-bottom: 1px solid var(--gris-200);
     }
 
-    .month-stat {
+    .month-stat-fb {
       background: var(--blanc);
-      border-radius: var(--radius-sm);
-      padding: 14px 16px;
+      border-radius: 8px;
+      padding: 12px 14px;
       border: 1px solid var(--gris-200);
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
     }
 
-    .month-stat .ms-label {
-      font-size: .7rem;
+    .month-stat-fb .ms-label {
+      font-size: 11px;
       color: var(--gris-500);
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: .05em;
+      letter-spacing: .03em;
     }
 
-    .month-stat .ms-value {
-      font-size: 1.3rem;
+    .month-stat-fb .ms-value {
+      font-size: 1.2rem;
       font-weight: 700;
       color: var(--gris-900);
-      letter-spacing: -.02em;
     }
 
-    .month-stat.entree .ms-value { color: var(--bleu); }
-    .month-stat.sortie .ms-value { color: var(--jaune); }
-    .month-stat.ventes .ms-value { color: var(--vert-800); }
-    .month-stat.ops .ms-value { color: var(--gris-700); }
+    .month-stat-fb.entree .ms-value { color: var(--fb-bleu); }
+    .month-stat-fb.sortie .ms-value { color: var(--jaune); }
+    .month-stat-fb.ventes .ms-value { color: var(--vert-800); }
+    .month-stat-fb.ops .ms-value { color: var(--gris-700); }
 
-    .month-subtitle {
-      padding: 16px 22px 8px;
-      font-size: .85rem;
+    .month-subtitle-fb {
+      padding: 16px 20px 8px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--gris-900);
       display: flex;
@@ -874,29 +951,29 @@
       gap: 8px;
     }
 
-    .month-body .table-wrapper {
+    .month-body-fb .table-fb-wrapper {
       border: none;
       border-radius: 0;
       box-shadow: none;
       margin-bottom: 0;
     }
 
-    .month-body .table-wrapper + .month-subtitle {
+    .month-body-fb .table-fb-wrapper + .month-subtitle-fb {
       border-top: 1px solid var(--gris-200);
       margin-top: 8px;
     }
 
     /* ===================== SECTION REPLIABLE ===================== */
-    .collapsible-block {
+    .collapsible-block-fb {
       border-top: 1px solid var(--gris-200);
       margin-top: 8px;
     }
 
-    .collapsible-header {
+    .collapsible-header-fb {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 22px;
+      padding: 14px 20px;
       cursor: pointer;
       user-select: none;
       background: var(--blanc);
@@ -905,12 +982,12 @@
       flex-wrap: wrap;
     }
 
-    .collapsible-header:hover {
-      background: var(--vert-50);
+    .collapsible-header-fb:hover {
+      background: var(--gris-50);
     }
 
-    .collapsible-header .ch-title {
-      font-size: .9rem;
+    .collapsible-header-fb .ch-title {
+      font-size: 14px;
       font-weight: 700;
       color: var(--gris-900);
       display: flex;
@@ -918,22 +995,22 @@
       gap: 8px;
     }
 
-    .collapsible-header .ch-meta {
-      font-size: .75rem;
+    .collapsible-header-fb .ch-meta {
+      font-size: 12px;
       color: var(--gris-500);
       font-weight: 600;
       background: var(--gris-100);
       padding: 3px 10px;
-      border-radius: 20px;
+      border-radius: 12px;
     }
 
-    .collapsible-header .ch-chevron {
-      font-size: 14px;
+    .collapsible-header-fb .ch-chevron {
+      font-size: 12px;
       color: var(--gris-500);
       transition: transform .25s;
       background: var(--gris-100);
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 8px;
       display: flex;
       align-items: center;
@@ -941,16 +1018,16 @@
       flex-shrink: 0;
     }
 
-    .collapsible-block.open .ch-chevron {
+    .collapsible-block-fb.open .ch-chevron {
       transform: rotate(90deg);
     }
 
-    .collapsible-content {
+    .collapsible-content-fb {
       display: none;
       animation: slideDown .25s ease;
     }
 
-    .collapsible-block.open .collapsible-content {
+    .collapsible-block-fb.open .collapsible-content-fb {
       display: block;
     }
 
@@ -960,20 +1037,19 @@
     }
 
     /* ===================== GRAPHIQUE SVG ===================== */
-    .chart-section {
-      padding: 0 22px 22px;
+    .chart-section-fb {
+      padding: 0 20px 20px;
     }
 
-    .chart-wrapper {
+    .chart-wrapper-fb {
       background: var(--blanc);
       border: 1px solid var(--gris-200);
-      border-radius: var(--radius);
+      border-radius: var(--radius-lg);
       padding: 16px;
-      box-shadow: var(--ombre-sm);
       overflow-x: auto;
     }
 
-    .chart-title-area {
+    .chart-title-area-fb {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -982,8 +1058,8 @@
       gap: 8px;
     }
 
-    .chart-title-area .chart-title {
-      font-size: 1rem;
+    .chart-title-area-fb .chart-title {
+      font-size: 15px;
       font-weight: 700;
       color: var(--gris-900);
       display: flex;
@@ -991,81 +1067,65 @@
       gap: 8px;
     }
 
-    .chart-title-area .chart-total {
-      font-size: .8rem;
+    .chart-title-area-fb .chart-total {
+      font-size: 13px;
       color: var(--gris-500);
       font-weight: 600;
     }
 
-    .chart-title-area .chart-total strong {
+    .chart-title-area-fb .chart-total strong {
       color: var(--vert-800);
     }
 
-    .chart-svg-container {
+    .chart-svg-container-fb {
       position: relative;
       width: 100%;
       min-width: 600px;
     }
 
-    .chart-svg-container svg {
+    .chart-svg-container-fb svg {
       display: block;
       width: 100%;
       height: auto;
     }
 
-    .chart-legend {
+    .chart-legend-fb {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
       margin-top: 14px;
       padding-top: 12px;
       border-top: 1px solid var(--gris-200);
     }
 
-    .chart-legend .legend-item {
+    .chart-legend-fb .legend-item {
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: .78rem;
+      font-size: 12px;
       color: var(--gris-700);
-      font-weight: 500;
-      cursor: pointer;
+      font-weight: 600;
       padding: 4px 8px;
       border-radius: 6px;
-      transition: background .15s;
     }
 
-    .chart-legend .legend-item:hover {
+    .chart-legend-fb .legend-item:hover {
       background: var(--gris-100);
     }
 
-    .chart-legend .legend-color {
+    .chart-legend-fb .legend-color {
       width: 14px;
       height: 3px;
       border-radius: 2px;
     }
 
-    .chart-legend .legend-color.dashed {
-      height: 2px;
-      background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 8px) !important;
-    }
-
-    .chart-empty {
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--gris-400);
-      font-size: .9rem;
-      font-style: italic;
-    }
-
-    /* Tooltip SVG */
-    .svg-tooltip {
+    .svg-tooltip-fb {
       position: absolute;
       background: var(--gris-900);
       color: var(--blanc);
       padding: 8px 12px;
       border-radius: 8px;
-      font-size: .78rem;
+      font-size: 12px;
       font-weight: 600;
       pointer-events: none;
       z-index: 100;
@@ -1076,403 +1136,537 @@
       transform: translate(-50%, -100%);
     }
 
-    .svg-tooltip.visible {
-      opacity: 1;
-    }
+    .svg-tooltip-fb.visible { opacity: 1; }
 
-    .svg-tooltip .tt-jour {
-      font-size: .7rem;
-      color: var(--vert-500);
+    .svg-tooltip-fb .tt-jour {
+      font-size: 10px;
+      color: var(--fb-bleu);
       text-transform: uppercase;
       letter-spacing: .05em;
       margin-bottom: 3px;
     }
 
-    .svg-tooltip .tt-row {
+    .svg-tooltip-fb .tt-row {
       display: flex;
       align-items: center;
       gap: 6px;
       margin-top: 3px;
     }
 
-    .svg-tooltip .tt-dot {
+    .svg-tooltip-fb .tt-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
     }
 
+    /* ===================== RECHERCHE / TOOLBAR ===================== */
+    .toolbar-fb {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-box-fb {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .search-box-fb input {
+      padding-left: 38px;
+      padding: 10px 12px 10px 38px;
+      border: 1px solid var(--gris-300);
+      border-radius: 20px;
+      font-size: 14px;
+      width: 100%;
+      outline: none;
+      font-family: inherit;
+      background: var(--blanc);
+      color: var(--gris-700);
+      transition: border .15s;
+    }
+
+    .search-box-fb input:focus {
+      border-color: var(--fb-bleu);
+    }
+
+    .search-box-fb .icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gris-500);
+      font-size: 15px;
+      pointer-events: none;
+    }
+
+    .toolbar-fb select {
+      padding: 10px 12px;
+      border: 1px solid var(--gris-300);
+      border-radius: 20px;
+      font-size: 14px;
+      background: var(--blanc);
+      color: var(--gris-700);
+      font-family: inherit;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* ===================== BOUTON MENU MOBILE ===================== */
+    .menu-toggle-fb {
+      display: none;
+      position: fixed;
+      top: 72px;
+      left: 16px;
+      z-index: 200;
+      background: var(--fb-bleu);
+      color: var(--blanc);
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: var(--ombre-md);
+    }
+
+    .overlay-fb {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.5);
+      z-index: 90;
+    }
+    .overlay-fb.visible { display: block; }
+
     /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 1100px) {
+      .topbar-fb .nav-center { display: none; }
+    }
+
     @media (max-width: 900px) {
-      .sidebar { transform: translateX(-100%); }
-      .sidebar.open { transform: translateX(0); }
-      .menu-toggle { display: flex; align-items: center; justify-content: center; }
-      .main { margin-left: 0; padding: 70px 16px 30px; }
-      .topbar h2 { font-size: 1.25rem; }
-      .title-banner { padding: 20px; }
-      .title-banner h2 { font-size: 1.2rem; }
-      .title-banner .banner-icone { width: 46px; height: 46px; font-size: 24px; }
-      .title-banner .banner-date { width: 100%; justify-content: center; }
-      .stats-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
-      .stat-valeur { font-size: 1.5rem; }
-      .stat-card { padding: 16px; }
-      .card-body { padding: 16px; }
-      .card-header { padding: 14px 16px; }
-      .month-header { padding: 14px 16px; }
-      .month-header h3 { font-size: 1rem; }
-      .month-stats { padding: 14px 16px; }
-      .chart-section { padding: 0 16px 16px; }
-      .collapsible-header { padding: 14px 16px; }
+      .sidebar-fb { transform: translateX(-100%); }
+      .sidebar-fb.open { transform: translateX(0); }
+      .menu-toggle-fb { display: flex; align-items: center; justify-content: center; }
+      .main-fb { margin-left: 0; padding: 16px; padding-top: 72px; }
+      .page-header h2 { font-size: 1.25rem; }
+      .page-header .ph-icone { width: 40px; height: 40px; font-size: 20px; }
+      .stats-grid-fb { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+      .stat-fb-value { font-size: 1.5rem; }
+      .stat-fb { padding: 16px; }
+      .card-fb-body { padding: 16px; }
+      .month-header-fb { padding: 14px 16px; }
+      .month-header-fb h3 { font-size: 15px; }
+      .month-stats-fb { padding: 12px 16px; }
+      .chart-section-fb { padding: 0 16px 16px; }
+      .collapsible-header-fb { padding: 12px 16px; }
     }
 
     @media (max-width: 500px) {
-      .stats-grid { grid-template-columns: 1fr 1fr; }
-      .stat-icone { width: 32px; height: 32px; font-size: 16px; }
-      .stat-valeur { font-size: 1.3rem; }
-      .toast-container { left: 12px; right: 12px; max-width: none; }
-      .title-banner .banner-content { flex-direction: column; align-items: flex-start; gap: 10px; }
-      .month-stats { grid-template-columns: 1fr 1fr; }
+      .stats-grid-fb { grid-template-columns: 1fr 1fr; }
+      .stat-fb .stat-icone { width: 32px; height: 32px; font-size: 15px; }
+      .stat-fb-value { font-size: 1.3rem; }
+      .toast-container { left: 12px; right: 12px; max-width: none; top: 68px; }
+      .topbar-fb .search-fb { display: none; }
+      .topbar-fb .nav-right .icon-btn:not(.avatar) { display: none; }
+      .month-stats-fb { grid-template-columns: 1fr 1fr; }
+      .page-header { padding: 16px; }
+      .page-header .ph-date { display: none; }
     }
   </style>
 </head>
 <body>
 
+  <!-- ===================== TOPBAR FACEBOOK ===================== -->
+  <header class="topbar-fb">
+    <div class="logo-fb" title="T.A.M.A">T.A.M.A</div>
+
+    <div class="search-fb">
+      <span class="icon">🔍</span>
+      <input type="text" placeholder="Rechercher sur T.A.M.A" id="search-global">
+    </div>
+
+    <div class="nav-center">
+      <button class="actif" id="topnav-detail" onclick="afficherSection('detail')" title="Détail articles">📋</button>
+      <button id="topnav-produits" onclick="afficherSection('produits')" title="Produits">📦</button>
+      <button id="topnav-mouvements" onclick="afficherSection('mouvements')" title="Entrées / Sorties">🔄</button>
+      <button id="topnav-historique" onclick="afficherSection('historique')" title="Historique">📜</button>
+    </div>
+
+    <div class="nav-right">
+      <button class="icon-btn" title="Menu">
+        <span>☰</span>
+      </button>
+      <button class="icon-btn" title="Messages">
+        <span>💬</span>
+        <span class="badge-count">3</span>
+      </button>
+      <button class="icon-btn" title="Notifications">
+        <span>🔔</span>
+        <span class="badge-count" id="badge-notif">0</span>
+      </button>
+      <div class="avatar-fb" title="Mon compte">T</div>
+    </div>
+  </header>
+
   <!-- ===================== BOUTON MENU MOBILE ===================== -->
-  <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
-  <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+  <button class="menu-toggle-fb" onclick="toggleSidebar()">☰</button>
+  <div class="overlay-fb" id="overlay" onclick="toggleSidebar()"></div>
 
-  <!-- ===================== SIDEBAR ===================== -->
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-logo">
-      <div class="logo-icon">TAMA</div>
-      <div class="logo-text">
-        <h1>T.A.M.A</h1>
-        <span>Gestion agricole</span>
-      </div>
-    </div>
+  <!-- ===================== LAYOUT ===================== -->
+  <div class="layout-fb">
 
-    <nav class="sidebar-nav">
-      <button class="nav-item actif" id="nav-detail" onclick="afficherSection('detail')">
-        <span class="icone">📋</span>
-        <span>Détail articles</span>
-      </button>
-      <button class="nav-item" id="nav-produits" onclick="afficherSection('produits')">
-        <span class="icone">📦</span>
-        <span>Produits</span>
-        <span class="badge-nav" id="badge-produits">0</span>
-      </button>
-      <button class="nav-item" id="nav-mouvements" onclick="afficherSection('mouvements')">
-        <span class="icone">🔄</span>
-        <span>Entrées / Sorties</span>
-      </button>
-      <button class="nav-item" id="nav-historique" onclick="afficherSection('historique')">
-        <span class="icone">📜</span>
-        <span>Historique</span>
-        <span class="badge-nav" id="badge-historique">0</span>
-      </button>
-    </nav>
+    <!-- ===================== SIDEBAR GAUCHE ===================== -->
+    <aside class="sidebar-fb" id="sidebar">
 
-    <div class="sidebar-footer">
-      T.A.M.A — Gestion agricole<br>
-      Données sauvegardées localement.
-    </div>
-  </aside>
-
-  <!-- ===================== CONTENU PRINCIPAL ===================== -->
-  <main class="main">
-
-    <!-- ===================== SECTION DÉTAIL ===================== -->
-    <section id="section-detail" class="section active">
-
-      <div class="title-banner">
-        <div class="banner-content">
-          <div class="banner-icone">📋</div>
-          <div>
-            <h2>Détail des articles par famille</h2>
-            <div class="banner-sous">Chaque article avec sa famille, son unité, sa quantité et son prix</div>
-          </div>
-        </div>
-        <div class="banner-date" id="date-du-jour">📅 —</div>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-header">
-            <span class="stat-titre">Total articles</span>
-            <div class="stat-icone">📦</div>
-          </div>
-          <div class="stat-valeur" id="stat-total-produits">0</div>
-          <div class="stat-sous">Références enregistrées</div>
-        </div>
-
-        <div class="stat-card info">
-          <div class="stat-header">
-            <span class="stat-titre">Quantité totale</span>
-            <div class="stat-icone">⚖️</div>
-          </div>
-          <div class="stat-valeur" id="stat-quantite-totale">0</div>
-          <div class="stat-sous">Toutes unités confondues</div>
-        </div>
-
-        <div class="stat-card alerte" id="carte-alertes">
-          <div class="stat-header">
-            <span class="stat-titre">Stock faible</span>
-            <div class="stat-icone">⚠️</div>
-          </div>
-          <div class="stat-valeur" id="stat-stock-faible">0</div>
-          <div class="stat-sous">Articles sous le seuil</div>
-        </div>
-
-        <div class="stat-card warning">
-          <div class="stat-header">
-            <span class="stat-titre">Valeur du stock</span>
-            <div class="stat-icone">💰</div>
-          </div>
-          <div class="stat-valeur" id="stat-valeur-stock">0 DH</div>
-          <div class="stat-sous">Valeur totale estimée</div>
+      <div class="sidebar-profile">
+        <div class="sp-avatar">T</div>
+        <div class="sp-info">
+          <div class="sp-name">T.A.M.A</div>
+          <div class="sp-role">Gestion agricole</div>
         </div>
       </div>
 
-      <div class="table-wrapper">
-        <div class="table-summary">
-          <div class="item">📦 <strong id="summary-nb-produits">0 articles</strong></div>
-          <div class="item">⚖️ <strong id="summary-quantite-totale">0</strong> en stock</div>
-          <div class="item">💰 <strong id="summary-valeur-totale">0 DH</strong> valeur totale</div>
-        </div>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Article</th>
-                <th>Famille</th>
-                <th>Unité</th>
-                <th>Quantité restante</th>
-                <th>Prix / unité</th>
-                <th>Statut</th>
-              </tr>
-            </thead>
-            <tbody id="corps-detail"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+      <div class="sidebar-divider"></div>
 
-    <!-- ===================== SECTION PRODUITS ===================== -->
-    <section id="section-produits" class="section">
-      <div class="topbar">
-        <div>
-          <h2>📦 Gestion des produits</h2>
-          <div class="sous-titre">Ajoutez, modifiez ou supprimez vos produits agricoles</div>
-        </div>
-      </div>
+      <nav class="sidebar-nav-fb">
+        <button class="nav-fb-item actif" id="nav-detail" onclick="afficherSection('detail')">
+          <span class="icone">📋</span>
+          <span>Détail articles</span>
+        </button>
+        <button class="nav-fb-item" id="nav-produits" onclick="afficherSection('produits')">
+          <span class="icone">📦</span>
+          <span>Produits</span>
+          <span class="badge-nav" id="badge-produits">0</span>
+        </button>
+        <button class="nav-fb-item" id="nav-mouvements" onclick="afficherSection('mouvements')">
+          <span class="icone">🔄</span>
+          <span>Entrées / Sorties</span>
+        </button>
+        <button class="nav-fb-item" id="nav-historique" onclick="afficherSection('historique')">
+          <span class="icone">📜</span>
+          <span>Historique</span>
+          <span class="badge-nav" id="badge-historique">0</span>
+        </button>
+      </nav>
 
-      <div class="card">
-        <div class="card-header">
-          <h3 id="titre-form-produit">➕ Ajouter un produit</h3>
-        </div>
-        <div class="card-body">
-          <div class="form-grid">
-            <div class="champ">
-              <label>Nom du produit <span class="requis">*</span></label>
-              <input type="text" id="prod-nom" placeholder="Ex : Tomate">
-            </div>
-            <div class="champ">
-              <label>Famille <span class="requis">*</span></label>
-              <select id="prod-categorie">
-                <option value="">-- Choisir --</option>
-                <option value="Légumes">Légumes</option>
-                <option value="Fruits">Fruits</option>
-                <option value="Céréales">Céréales</option>
-                <option value="Tubercules">Tubercules</option>
-                <option value="Légumineuses">Légumineuses</option>
-                <option value="Oléagineux">Oléagineux</option>
-                <option value="Autres">Autres</option>
-              </select>
-            </div>
-            <div class="champ">
-              <label>Unité de mesure <span class="requis">*</span></label>
-              <select id="prod-unite">
-                <option value="kg">Kilogramme (kg)</option>
-                <option value="tonne">Tonne (t)</option>
-                <option value="quintal">Quintal (q)</option>
-                <option value="litre">Litre (L)</option>
-                <option value="m2">Mètre carré (m²)</option>
-                <option value="unite">Unité</option>
-                <option value="caisse">Caisse</option>
-                <option value="sac">Sac</option>
-              </select>
-            </div>
-            <div class="champ">
-              <label>Quantité en stock <span class="requis">*</span></label>
-              <input type="number" id="prod-quantite" min="0" step="0.1" placeholder="Ex : 500">
-            </div>
-            <div class="champ">
-              <label>Seuil d'alerte</label>
-              <input type="number" id="prod-seuil" min="0" step="0.1" value="50" placeholder="Ex : 50">
-            </div>
-            <div class="champ">
-              <label>Date d'entrée</label>
-              <input type="date" id="prod-date-entree">
-            </div>
-            <div class="champ">
-              <label>Date de sortie prévue</label>
-              <input type="date" id="prod-date-sortie">
-            </div>
-            <div class="champ">
-              <label>Prix par unité (DH) <span class="requis">*</span></label>
-              <input type="number" id="prod-prix" min="0" step="0.01" placeholder="Ex : 8.5">
-            </div>
-            <div class="champ">
-              <label>Fournisseur</label>
-              <input type="text" id="prod-fournisseur" placeholder="Ex : Ferme Atlas">
+      <div class="sidebar-divider"></div>
+
+      <div class="sidebar-footer-fb">
+        <strong>T.A.M.A</strong><br>
+        Gestion de stock agricole<br>
+        Données sauvegardées localement dans votre navigateur.
+      </div>
+    </aside>
+
+    <!-- ===================== CONTENU PRINCIPAL ===================== -->
+    <main class="main-fb">
+
+      <!-- ===================== SECTION DÉTAIL ===================== -->
+      <section id="section-detail" class="section active">
+
+        <div class="page-header">
+          <div class="ph-titre">
+            <div class="ph-icone">📋</div>
+            <div>
+              <h2>Détail des articles par famille</h2>
+              <div class="ph-sous">Chaque article avec sa famille, son unité, sa quantité et son prix</div>
             </div>
           </div>
-          <div class="form-actions">
-            <button class="btn btn-primaire" id="btn-sauvegarder-produit" onclick="sauvegarderProduit()">💾 Ajouter le produit</button>
-            <button class="btn btn-secondaire" id="btn-annuler-produit" onclick="reinitialiserFormulaireProduit()" style="display:none;">✖ Annuler</button>
+          <div class="ph-date" id="date-du-jour">📅 —</div>
+        </div>
+
+        <div class="stats-grid-fb">
+          <div class="stat-fb">
+            <div class="stat-fb-top">
+              <span class="stat-label">Total articles</span>
+              <div class="stat-icone">📦</div>
+            </div>
+            <div class="stat-fb-value" id="stat-total-produits">0</div>
+            <div class="stat-fb-sub">Références enregistrées</div>
+          </div>
+
+          <div class="stat-fb info">
+            <div class="stat-fb-top">
+              <span class="stat-label">Quantité totale</span>
+              <div class="stat-icone">⚖️</div>
+            </div>
+            <div class="stat-fb-value" id="stat-quantite-totale">0</div>
+            <div class="stat-fb-sub">Toutes unités confondues</div>
+          </div>
+
+          <div class="stat-fb alerte" id="carte-alertes">
+            <div class="stat-fb-top">
+              <span class="stat-label">Stock faible</span>
+              <div class="stat-icone">⚠️</div>
+            </div>
+            <div class="stat-fb-value" id="stat-stock-faible">0</div>
+            <div class="stat-fb-sub">Articles sous le seuil</div>
+          </div>
+
+          <div class="stat-fb warning">
+            <div class="stat-fb-top">
+              <span class="stat-label">Valeur du stock</span>
+              <div class="stat-icone">💰</div>
+            </div>
+            <div class="stat-fb-value" id="stat-valeur-stock">0 DH</div>
+            <div class="stat-fb-sub">Valeur totale estimée</div>
           </div>
         </div>
-      </div>
 
-      <div class="toolbar">
-        <div class="search-box">
-          <span class="icon">🔍</span>
-          <input type="text" id="recherche-produit" placeholder="Rechercher un produit par son nom..." oninput="afficherProduits()">
-        </div>
-        <button class="btn btn-secondaire" onclick="document.getElementById('recherche-produit').value='';afficherProduits();">Réinitialiser</button>
-      </div>
-
-      <div class="table-wrapper">
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Produit</th>
-                <th>Famille</th>
-                <th>Unité</th>
-                <th>Stock</th>
-                <th>Prix/unité</th>
-                <th>Fournisseur</th>
-                <th>Entrée</th>
-                <th>Sortie</th>
-                <th>Statut</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="corps-produits"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== SECTION MOUVEMENTS ===================== -->
-    <section id="section-mouvements" class="section">
-      <div class="topbar">
-        <div>
-          <h2>🔄 Entrées et sorties</h2>
-          <div class="sous-titre">Enregistrez les mouvements avec BL, client et règlement</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h3>🔄 Enregistrer un mouvement</h3>
-        </div>
-        <div class="card-body">
-          <div class="form-grid">
-            <div class="champ">
-              <label>Produit <span class="requis">*</span></label>
-              <select id="mvt-produit"></select>
-            </div>
-            <div class="champ">
-              <label>Type de mouvement <span class="requis">*</span></label>
-              <select id="mvt-type">
-                <option value="entree">⬇️ Entrée (ajout de stock)</option>
-                <option value="sortie">⬆️ Sortie (retrait de stock)</option>
-              </select>
-            </div>
-            <div class="champ">
-              <label>Quantité <span class="requis">*</span></label>
-              <input type="number" id="mvt-quantite" min="0.1" step="0.1" placeholder="Ex : 100">
-            </div>
-            <div class="champ">
-              <label>Date de l'opération</label>
-              <input type="date" id="mvt-date">
-            </div>
-            <div class="champ">
-              <label>Numéro de BL</label>
-              <input type="text" id="mvt-bl" placeholder="Ex : BL-2025-001">
-            </div>
-            <div class="champ">
-              <label>Nom du client</label>
-              <input type="text" id="mvt-client" placeholder="Ex : Marché Central">
-            </div>
-            <div class="champ">
-              <label>Règlement <span class="requis">*</span></label>
-              <select id="mvt-regle">
-                <option value="non">❌ Non réglé</option>
-                <option value="oui">✅ Réglé</option>
-              </select>
-            </div>
-            <div class="champ">
-              <label>Note (facultatif)</label>
-              <input type="text" id="mvt-note" placeholder="Ex : Récolte matin">
-            </div>
+        <div class="table-fb-wrapper">
+          <div class="table-summary-fb">
+            <div class="item">📦 <strong id="summary-nb-produits">0 articles</strong></div>
+            <div class="item">⚖️ <strong id="summary-quantite-totale">0</strong> en stock</div>
+            <div class="item">💰 <strong id="summary-valeur-totale">0 DH</strong> valeur totale</div>
           </div>
-          <div class="form-actions">
-            <button class="btn btn-primaire" onclick="enregistrerMouvement()">✅ Enregistrer le mouvement</button>
+          <div class="table-fb-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Article</th>
+                  <th>Famille</th>
+                  <th>Unité</th>
+                  <th>Quantité restante</th>
+                  <th>Prix / unité</th>
+                  <th>Statut</th>
+                </tr>
+              </thead>
+              <tbody id="corps-detail"></tbody>
+            </table>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="table-wrapper">
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Produit</th>
-                <th>Famille</th>
-                <th>Unité</th>
-                <th>Stock actuel</th>
-                <th>Seuil d'alerte</th>
-                <th>Statut</th>
-              </tr>
-            </thead>
-            <tbody id="corps-stocks-mouvements"></tbody>
-          </table>
+      <!-- ===================== SECTION PRODUITS ===================== -->
+      <section id="section-produits" class="section">
+        <div class="page-header">
+          <div class="ph-titre">
+            <div class="ph-icone">📦</div>
+            <div>
+              <h2>Gestion des produits</h2>
+              <div class="ph-sous">Ajoutez, modifiez ou supprimez vos produits agricoles</div>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ===================== SECTION HISTORIQUE ===================== -->
-    <section id="section-historique" class="section">
-      <div class="topbar">
-        <div>
-          <h2>📜 Historique des opérations</h2>
-          <div class="sous-titre">Résumé mensuel des ventes et des opérations</div>
+        <div class="card-fb">
+          <div class="card-fb-header">
+            <h3 id="titre-form-produit">➕ Ajouter un produit</h3>
+          </div>
+          <div class="card-fb-body">
+            <div class="form-grid-fb">
+              <div class="champ-fb">
+                <label>Nom du produit <span class="requis">*</span></label>
+                <input type="text" id="prod-nom" placeholder="Ex : Tomate">
+              </div>
+              <div class="champ-fb">
+                <label>Famille <span class="requis">*</span></label>
+                <select id="prod-categorie">
+                  <option value="">-- Choisir --</option>
+                  <option value="Légumes">Légumes</option>
+                  <option value="Fruits">Fruits</option>
+                  <option value="Céréales">Céréales</option>
+                  <option value="Tubercules">Tubercules</option>
+                  <option value="Légumineuses">Légumineuses</option>
+                  <option value="Oléagineux">Oléagineux</option>
+                  <option value="Autres">Autres</option>
+                </select>
+              </div>
+              <div class="champ-fb">
+                <label>Unité de mesure <span class="requis">*</span></label>
+                <select id="prod-unite">
+                  <option value="kg">Kilogramme (kg)</option>
+                  <option value="tonne">Tonne (t)</option>
+                  <option value="quintal">Quintal (q)</option>
+                  <option value="litre">Litre (L)</option>
+                  <option value="m2">Mètre carré (m²)</option>
+                  <option value="unite">Unité</option>
+                  <option value="caisse">Caisse</option>
+                  <option value="sac">Sac</option>
+                </select>
+              </div>
+              <div class="champ-fb">
+                <label>Quantité en stock <span class="requis">*</span></label>
+                <input type="number" id="prod-quantite" min="0" step="0.1" placeholder="Ex : 500">
+              </div>
+              <div class="champ-fb">
+                <label>Seuil d'alerte</label>
+                <input type="number" id="prod-seuil" min="0" step="0.1" value="50" placeholder="Ex : 50">
+              </div>
+              <div class="champ-fb">
+                <label>Date d'entrée</label>
+                <input type="date" id="prod-date-entree">
+              </div>
+              <div class="champ-fb">
+                <label>Date de sortie prévue</label>
+                <input type="date" id="prod-date-sortie">
+              </div>
+              <div class="champ-fb">
+                <label>Prix par unité (DH) <span class="requis">*</span></label>
+                <input type="number" id="prod-prix" min="0" step="0.01" placeholder="Ex : 8.5">
+              </div>
+              <div class="champ-fb">
+                <label>Fournisseur</label>
+                <input type="text" id="prod-fournisseur" placeholder="Ex : Ferme Atlas">
+              </div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn-fb btn-fb-primaire" id="btn-sauvegarder-produit" onclick="sauvegarderProduit()">💾 Ajouter le produit</button>
+              <button class="btn-fb btn-fb-secondaire" id="btn-annuler-produit" onclick="reinitialiserFormulaireProduit()" style="display:none;">✖ Annuler</button>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div class="toolbar">
-        <div class="search-box">
-          <span class="icon">🔍</span>
-          <input type="text" id="recherche-historique" placeholder="Filtrer par produit, client ou BL..." oninput="afficherHistorique()">
+        <div class="toolbar-fb">
+          <div class="search-box-fb">
+            <span class="icon">🔍</span>
+            <input type="text" id="recherche-produit" placeholder="Rechercher un produit par son nom..." oninput="afficherProduits()">
+          </div>
+          <button class="btn-fb btn-fb-secondaire btn-fb-sm" onclick="document.getElementById('recherche-produit').value='';afficherProduits();">Réinitialiser</button>
         </div>
-        <select id="filtre-type-historique" onchange="afficherHistorique()" style="max-width:180px;">
-          <option value="tous">Tous les types</option>
-          <option value="entree">Entrées uniquement</option>
-          <option value="sortie">Sorties uniquement</option>
-        </select>
-        <select id="filtre-regle-historique" onchange="afficherHistorique()" style="max-width:180px;">
-          <option value="tous">Tous règlements</option>
-          <option value="oui">Réglé</option>
-          <option value="non">Non réglé</option>
-        </select>
-      </div>
 
-      <div id="zone-historique-mois"></div>
-    </section>
+        <div class="table-fb-wrapper">
+          <div class="table-fb-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Produit</th>
+                  <th>Famille</th>
+                  <th>Unité</th>
+                  <th>Stock</th>
+                  <th>Prix/unité</th>
+                  <th>Fournisseur</th>
+                  <th>Entrée</th>
+                  <th>Sortie</th>
+                  <th>Statut</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="corps-produits"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
 
-  </main>
+      <!-- ===================== SECTION MOUVEMENTS ===================== -->
+      <section id="section-mouvements" class="section">
+        <div class="page-header">
+          <div class="ph-titre">
+            <div class="ph-icone">🔄</div>
+            <div>
+              <h2>Entrées et sorties</h2>
+              <div class="ph-sous">Enregistrez les mouvements avec BL, client et règlement</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-fb">
+          <div class="card-fb-header">
+            <h3>🔄 Enregistrer un mouvement</h3>
+          </div>
+          <div class="card-fb-body">
+            <div class="form-grid-fb">
+              <div class="champ-fb">
+                <label>Produit <span class="requis">*</span></label>
+                <select id="mvt-produit"></select>
+              </div>
+              <div class="champ-fb">
+                <label>Type de mouvement <span class="requis">*</span></label>
+                <select id="mvt-type">
+                  <option value="entree">⬇️ Entrée (ajout de stock)</option>
+                  <option value="sortie">⬆️ Sortie (retrait de stock)</option>
+                </select>
+              </div>
+              <div class="champ-fb">
+                <label>Quantité <span class="requis">*</span></label>
+                <input type="number" id="mvt-quantite" min="0.1" step="0.1" placeholder="Ex : 100">
+              </div>
+              <div class="champ-fb">
+                <label>Date de l'opération</label>
+                <input type="date" id="mvt-date">
+              </div>
+              <div class="champ-fb">
+                <label>Numéro de BL</label>
+                <input type="text" id="mvt-bl" placeholder="Ex : BL-2025-001">
+              </div>
+              <div class="champ-fb">
+                <label>Nom du client</label>
+                <input type="text" id="mvt-client" placeholder="Ex : Marché Central">
+              </div>
+              <div class="champ-fb">
+                <label>Règlement <span class="requis">*</span></label>
+                <select id="mvt-regle">
+                  <option value="non">❌ Non réglé</option>
+                  <option value="oui">✅ Réglé</option>
+                </select>
+              </div>
+              <div class="champ-fb">
+                <label>Note (facultatif)</label>
+                <input type="text" id="mvt-note" placeholder="Ex : Récolte matin">
+              </div>
+            </div>
+            <div>
+              <button class="btn-fb btn-fb-primaire" onclick="enregistrerMouvement()">✅ Enregistrer le mouvement</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-fb-wrapper">
+          <div class="table-fb-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Produit</th>
+                  <th>Famille</th>
+                  <th>Unité</th>
+                  <th>Stock actuel</th>
+                  <th>Seuil d'alerte</th>
+                  <th>Statut</th>
+                </tr>
+              </thead>
+              <tbody id="corps-stocks-mouvements"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SECTION HISTORIQUE ===================== -->
+      <section id="section-historique" class="section">
+        <div class="page-header">
+          <div class="ph-titre">
+            <div class="ph-icone">📜</div>
+            <div>
+              <h2>Historique des opérations</h2>
+              <div class="ph-sous">Résumé mensuel des ventes et des opérations</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar-fb">
+          <div class="search-box-fb">
+            <span class="icon">🔍</span>
+            <input type="text" id="recherche-historique" placeholder="Filtrer par produit, client ou BL..." oninput="afficherHistorique()">
+          </div>
+          <select id="filtre-type-historique" onchange="afficherHistorique()" style="max-width:180px;">
+            <option value="tous">Tous les types</option>
+            <option value="entree">Entrées uniquement</option>
+            <option value="sortie">Sorties uniquement</option>
+          </select>
+          <select id="filtre-regle-historique" onchange="afficherHistorique()" style="max-width:180px;">
+            <option value="tous">Tous règlements</option>
+            <option value="oui">Réglé</option>
+            <option value="non">Non réglé</option>
+          </select>
+        </div>
+
+        <div id="zone-historique-mois"></div>
+      </section>
+
+    </main>
+  </div>
 
   <!-- ===================== TOASTS ===================== -->
   <div class="toast-container" id="toast-container"></div>
@@ -1489,16 +1683,15 @@
     const CLE_PRODUITS = 'tama_produits';
     const CLE_HISTORIQUE = 'tama_historique';
     const CLE_VERSION = 'tama_version';
-    const VERSION = '2';
+    const VERSION = '3';
 
     const NOMS_MOIS = [
       'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
       'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'
     ];
 
-    // Palette de couleurs pour les courbes du graphique
     const PALETTE_CHART = [
-      '#40916c', '#2563eb', '#d97706', '#dc2626', '#7c3aed',
+      '#1877f2', '#40916c', '#d97706', '#dc2626', '#7c3aed',
       '#db2777', '#0891b2', '#ca8a04', '#166534', '#9a3412',
       '#6b21a8', '#075985', '#9d174d', '#854d0e', '#1b4332'
     ];
@@ -1560,19 +1753,10 @@
       document.getElementById('date-du-jour').textContent = '📅 ' + date;
     }
 
-    /* ============================================================
-       LIBELLÉS D'UNITÉS
-       ============================================================ */
     function libelleUnite(unite) {
       const map = {
-        'kg': 'kg',
-        'tonne': 't',
-        'quintal': 'q',
-        'litre': 'L',
-        'm2': 'm²',
-        'unite': 'unité',
-        'caisse': 'caisse',
-        'sac': 'sac'
+        'kg': 'kg', 'tonne': 't', 'quintal': 'q', 'litre': 'L',
+        'm2': 'm²', 'unite': 'unité', 'caisse': 'caisse', 'sac': 'sac'
       };
       return map[unite] || unite || 'kg';
     }
@@ -1582,66 +1766,36 @@
        ============================================================ */
     function genererExemplesProduits() {
       const catalogue = [
-        ['Tomate', 'Légumes', 8.5, 'kg'],
-        ['Poivron', 'Légumes', 12.0, 'kg'],
-        ['Courgette', 'Légumes', 6.0, 'kg'],
-        ['Aubergine', 'Légumes', 7.5, 'kg'],
-        ['Carotte', 'Légumes', 4.5, 'kg'],
-        ['Pomme de terre', 'Légumes', 3.5, 'kg'],
-        ['Oignon', 'Légumes', 4.0, 'kg'],
-        ['Ail', 'Légumes', 15.0, 'kg'],
-        ['Concombre', 'Légumes', 5.5, 'kg'],
-        ['Laitue', 'Légumes', 6.5, 'unite'],
-        ['Épinard', 'Légumes', 9.0, 'kg'],
-        ['Chou-fleur', 'Légumes', 7.0, 'unite'],
-        ['Brocoli', 'Légumes', 11.0, 'kg'],
-        ['Haricot vert', 'Légumes', 14.0, 'kg'],
-        ['Petit pois', 'Légumes', 13.0, 'kg'],
-        ['Piment', 'Légumes', 10.0, 'kg'],
-        ['Betterave', 'Légumes', 5.0, 'kg'],
-        ['Navet', 'Légumes', 4.0, 'kg'],
-        ['Orange', 'Fruits', 7.0, 'kg'],
-        ['Citron', 'Fruits', 9.5, 'kg'],
-        ['Pomme', 'Fruits', 8.0, 'kg'],
-        ['Poire', 'Fruits', 9.0, 'kg'],
-        ['Banane', 'Fruits', 6.5, 'kg'],
-        ['Fraise', 'Fruits', 18.0, 'caisse'],
-        ['Raisin', 'Fruits', 12.5, 'kg'],
-        ['Pastèque', 'Fruits', 4.0, 'unite'],
-        ['Melon', 'Fruits', 7.5, 'unite'],
-        ['Pêche', 'Fruits', 10.5, 'kg'],
-        ['Abricot', 'Fruits', 11.0, 'kg'],
-        ['Prune', 'Fruits', 9.5, 'kg'],
-        ['Kiwi', 'Fruits', 13.0, 'kg'],
-        ['Grenade', 'Fruits', 12.0, 'kg'],
-        ['Datte', 'Fruits', 25.0, 'kg'],
-        ['Figue', 'Fruits', 14.5, 'kg'],
-        ['Blé tendre', 'Céréales', 3.2, 'tonne'],
-        ['Blé dur', 'Céréales', 3.8, 'tonne'],
-        ['Orge', 'Céréales', 2.8, 'tonne'],
-        ['Maïs', 'Céréales', 2.5, 'tonne'],
-        ['Riz', 'Céréales', 9.0, 'kg'],
-        ['Avoine', 'Céréales', 3.0, 'tonne'],
-        ['Seigle', 'Céréales', 2.9, 'tonne'],
-        ['Sorgho', 'Céréales', 2.6, 'tonne'],
-        ['Millet', 'Céréales', 3.5, 'kg'],
-        ['Quinoa', 'Céréales', 22.0, 'kg'],
-        ['Patate douce', 'Tubercules', 5.5, 'kg'],
-        ['Manioc', 'Tubercules', 4.2, 'kg'],
-        ['Ignames', 'Tubercules', 6.0, 'kg'],
-        ['Taro', 'Tubercules', 7.0, 'kg'],
-        ['Topinambour', 'Tubercules', 8.0, 'kg'],
-        ['Rutabaga', 'Tubercules', 5.0, 'kg'],
-        ['Lentille', 'Légumineuses', 14.0, 'sac'],
-        ['Pois chiche', 'Légumineuses', 11.0, 'sac'],
-        ['Haricot sec', 'Légumineuses', 12.0, 'sac'],
-        ['Fève', 'Légumineuses', 10.0, 'kg'],
-        ['Lupin', 'Légumineuses', 8.5, 'kg'],
-        ['Soja', 'Légumineuses', 9.5, 'kg'],
-        ['Tournesol', 'Oléagineux', 6.0, 'litre'],
-        ['Colza', 'Oléagineux', 5.5, 'litre'],
-        ['Sésame', 'Oléagineux', 18.0, 'kg'],
-        ['Arachide', 'Oléagineux', 13.0, 'sac']
+        ['Tomate', 'Légumes', 8.5, 'kg'], ['Poivron', 'Légumes', 12.0, 'kg'],
+        ['Courgette', 'Légumes', 6.0, 'kg'], ['Aubergine', 'Légumes', 7.5, 'kg'],
+        ['Carotte', 'Légumes', 4.5, 'kg'], ['Pomme de terre', 'Légumes', 3.5, 'kg'],
+        ['Oignon', 'Légumes', 4.0, 'kg'], ['Ail', 'Légumes', 15.0, 'kg'],
+        ['Concombre', 'Légumes', 5.5, 'kg'], ['Laitue', 'Légumes', 6.5, 'unite'],
+        ['Épinard', 'Légumes', 9.0, 'kg'], ['Chou-fleur', 'Légumes', 7.0, 'unite'],
+        ['Brocoli', 'Légumes', 11.0, 'kg'], ['Haricot vert', 'Légumes', 14.0, 'kg'],
+        ['Petit pois', 'Légumes', 13.0, 'kg'], ['Piment', 'Légumes', 10.0, 'kg'],
+        ['Betterave', 'Légumes', 5.0, 'kg'], ['Navet', 'Légumes', 4.0, 'kg'],
+        ['Orange', 'Fruits', 7.0, 'kg'], ['Citron', 'Fruits', 9.5, 'kg'],
+        ['Pomme', 'Fruits', 8.0, 'kg'], ['Poire', 'Fruits', 9.0, 'kg'],
+        ['Banane', 'Fruits', 6.5, 'kg'], ['Fraise', 'Fruits', 18.0, 'caisse'],
+        ['Raisin', 'Fruits', 12.5, 'kg'], ['Pastèque', 'Fruits', 4.0, 'unite'],
+        ['Melon', 'Fruits', 7.5, 'unite'], ['Pêche', 'Fruits', 10.5, 'kg'],
+        ['Abricot', 'Fruits', 11.0, 'kg'], ['Prune', 'Fruits', 9.5, 'kg'],
+        ['Kiwi', 'Fruits', 13.0, 'kg'], ['Grenade', 'Fruits', 12.0, 'kg'],
+        ['Datte', 'Fruits', 25.0, 'kg'], ['Figue', 'Fruits', 14.5, 'kg'],
+        ['Blé tendre', 'Céréales', 3.2, 'tonne'], ['Blé dur', 'Céréales', 3.8, 'tonne'],
+        ['Orge', 'Céréales', 2.8, 'tonne'], ['Maïs', 'Céréales', 2.5, 'tonne'],
+        ['Riz', 'Céréales', 9.0, 'kg'], ['Avoine', 'Céréales', 3.0, 'tonne'],
+        ['Seigle', 'Céréales', 2.9, 'tonne'], ['Sorgho', 'Céréales', 2.6, 'tonne'],
+        ['Millet', 'Céréales', 3.5, 'kg'], ['Quinoa', 'Céréales', 22.0, 'kg'],
+        ['Patate douce', 'Tubercules', 5.5, 'kg'], ['Manioc', 'Tubercules', 4.2, 'kg'],
+        ['Ignames', 'Tubercules', 6.0, 'kg'], ['Taro', 'Tubercules', 7.0, 'kg'],
+        ['Topinambour', 'Tubercules', 8.0, 'kg'], ['Rutabaga', 'Tubercules', 5.0, 'kg'],
+        ['Lentille', 'Légumineuses', 14.0, 'sac'], ['Pois chiche', 'Légumineuses', 11.0, 'sac'],
+        ['Haricot sec', 'Légumineuses', 12.0, 'sac'], ['Fève', 'Légumineuses', 10.0, 'kg'],
+        ['Lupin', 'Légumineuses', 8.5, 'kg'], ['Soja', 'Légumineuses', 9.5, 'kg'],
+        ['Tournesol', 'Oléagineux', 6.0, 'litre'], ['Colza', 'Oléagineux', 5.5, 'litre'],
+        ['Sésame', 'Oléagineux', 18.0, 'kg'], ['Arachide', 'Oléagineux', 13.0, 'sac']
       ];
 
       const fournisseurs = [
@@ -1654,24 +1808,12 @@
       const dateBase = new Date();
 
       catalogue.forEach(function (item, index) {
-        const nom = item[0];
-        const categorie = item[1];
-        const prix = item[2];
-        const unite = item[3];
-
-        let quantite;
-        let seuil;
+        const nom = item[0], categorie = item[1], prix = item[2], unite = item[3];
+        let quantite, seuil;
         const cas = index % 7;
-        if (cas === 0) {
-          seuil = 60;
-          quantite = Math.floor(Math.random() * 40) + 10;
-        } else if (cas === 1) {
-          seuil = 80;
-          quantite = Math.floor(Math.random() * 30) + 5;
-        } else {
-          seuil = 50;
-          quantite = Math.floor(Math.random() * 800) + 100;
-        }
+        if (cas === 0) { seuil = 60; quantite = Math.floor(Math.random() * 40) + 10; }
+        else if (cas === 1) { seuil = 80; quantite = Math.floor(Math.random() * 30) + 5; }
+        else { seuil = 50; quantite = Math.floor(Math.random() * 800) + 100; }
 
         const dateEntree = new Date(dateBase);
         dateEntree.setDate(dateBase.getDate() - (index % 60 + 5));
@@ -1680,28 +1822,20 @@
 
         produitsGeneres.push({
           id: genererId(),
-          nom: nom,
-          categorie: categorie,
-          unite: unite,
-          quantite: quantite,
-          seuil: seuil,
+          nom: nom, categorie: categorie, unite: unite,
+          quantite: quantite, seuil: seuil,
           dateEntree: dateEntree.toISOString().split('T')[0],
           dateSortie: dateSortie.toISOString().split('T')[0],
-          prix: prix,
-          fournisseur: fournisseurs[index % fournisseurs.length]
+          prix: prix, fournisseur: fournisseurs[index % fournisseurs.length]
         });
       });
 
       return produitsGeneres;
     }
 
-    /* ============================================================
-       HISTORIQUE D'EXEMPLE
-       ============================================================ */
     function genererExemplesHistorique() {
       const exemples = [];
       const dateBase = new Date();
-
       const clients = [
         'Marché Central', 'Grossiste Atlas', 'Supermarché Carrefour',
         'Restaurant Le Jardin', 'Hôtel Palmier', 'Client Particulier',
@@ -1711,42 +1845,32 @@
       for (let i = 0; i < 250; i++) {
         const produit = produits[i % produits.length];
         if (!produit) continue;
-
         const type = i % 3 === 0 ? 'sortie' : 'entree';
         const quantite = Math.floor(Math.random() * 200) + 20;
-
         const date = new Date(dateBase);
         const moisAleatoire = Math.floor(Math.random() * 6);
         date.setMonth(dateBase.getMonth() - moisAleatoire);
         date.setDate(Math.floor(Math.random() * 28) + 1);
-
         const notes = {
           entree: ['Récolte matin', 'Livraison ferme', 'Réapprovisionnement', 'Récolte du jour', 'Stock initial'],
           sortie: ['Commande marché', 'Vente grossiste', 'Livraison client', 'Vente détail', 'Export']
         };
         const noteList = notes[type];
         const note = noteList[i % noteList.length];
-
         const numBL = 'BL-' + date.getFullYear() + '-' + String(i + 1).padStart(4, '0');
 
         exemples.push({
           id: genererId(),
           produitNom: produit.nom,
-          type: type,
-          quantite: quantite,
-          unite: produit.unite,
+          type: type, quantite: quantite, unite: produit.unite,
           date: date.toISOString().split('T')[0],
-          numBL: numBL,
-          client: clients[i % clients.length],
+          numBL: numBL, client: clients[i % clients.length],
           regle: i % 4 === 0 ? 'non' : 'oui',
           note: note
         });
       }
 
-      exemples.sort(function (a, b) {
-        return new Date(b.date) - new Date(a.date);
-      });
-
+      exemples.sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
       return exemples;
     }
 
@@ -1759,10 +1883,16 @@
       });
       document.getElementById('section-' + nom).classList.add('active');
 
-      document.querySelectorAll('.nav-item').forEach(function (btn) {
+      document.querySelectorAll('.nav-fb-item').forEach(function (btn) {
         btn.classList.remove('actif');
       });
       document.getElementById('nav-' + nom).classList.add('actif');
+
+      document.querySelectorAll('.nav-center button').forEach(function (btn) {
+        btn.classList.remove('actif');
+      });
+      const topnav = document.getElementById('topnav-' + nom);
+      if (topnav) topnav.classList.add('actif');
 
       if (window.innerWidth <= 900) {
         document.getElementById('sidebar').classList.remove('open');
@@ -1784,7 +1914,7 @@
     function afficherMessage(texte, type) {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
-      toast.className = 'toast ' + (type || 'succes');
+      toast.className = 'toast-fb ' + (type || 'succes');
 
       let icone = '✅';
       if (type === 'erreur') icone = '❌';
@@ -1818,6 +1948,8 @@
     function mettreAJourBadges() {
       document.getElementById('badge-produits').textContent = produits.length;
       document.getElementById('badge-historique').textContent = historique.length;
+      const alertes = produits.filter(function (p) { return Number(p.quantite) <= Number(p.seuil); }).length;
+      document.getElementById('badge-notif').textContent = alertes;
     }
 
     /* ============================================================
@@ -1834,9 +1966,6 @@
       document.getElementById('stat-stock-faible').textContent = produitsFaibles.length;
       document.getElementById('stat-valeur-stock').textContent = valeurTotale.toFixed(0) + ' DH';
 
-      const carteAlertes = document.getElementById('carte-alertes');
-      carteAlertes.classList.toggle('alerte', produitsFaibles.length > 0);
-
       document.getElementById('summary-nb-produits').textContent = produits.length + ' articles';
       document.getElementById('summary-quantite-totale').textContent = quantiteTotale.toFixed(0);
       document.getElementById('summary-valeur-totale').textContent = valeurTotale.toFixed(0) + ' DH';
@@ -1844,7 +1973,7 @@
       const corps = document.getElementById('corps-detail');
 
       if (produits.length === 0) {
-        corps.innerHTML = '<tr><td colspan="6"><div class="vide"><div class="vide-icone">📦</div><p>Aucun article enregistré.</p></div></td></tr>';
+        corps.innerHTML = '<tr><td colspan="6"><div class="vide-fb"><div class="vide-icone">📦</div><p>Aucun article enregistré.</p></div></td></tr>';
         return;
       }
 
@@ -1857,17 +1986,17 @@
       listeTriee.forEach(function (p) {
         const enAlerte = Number(p.quantite) <= Number(p.seuil);
         const statut = enAlerte
-          ? '<span class="badge badge-faible">⚠️ Faible</span>'
-          : '<span class="badge badge-ok">✅ Disponible</span>';
+          ? '<span class="badge-fb badge-fb-faible">⚠️ Faible</span>'
+          : '<span class="badge-fb badge-fb-ok">✅ Disponible</span>';
         const classeFamille = getClasseFamille(p.categorie);
         const u = libelleUnite(p.unite);
 
         html += '<tr>';
         html += '<td><strong>' + echapperHtml(p.nom) + '</strong></td>';
-        html += '<td><span class="badge ' + classeFamille + '">' + echapperHtml(p.categorie) + '</span></td>';
-        html += '<td><span class="badge badge-unite">' + echapperHtml(u) + '</span></td>';
-        html += '<td><span class="stock-valeur">' + Number(p.quantite).toFixed(1) + ' ' + echapperHtml(u) + '</span></td>';
-        html += '<td><span class="prix-valeur">' + Number(p.prix).toFixed(2) + ' DH</span></td>';
+        html += '<td><span class="badge-fb ' + classeFamille + '">' + echapperHtml(p.categorie) + '</span></td>';
+        html += '<td><span class="badge-fb badge-fb-unite">' + echapperHtml(u) + '</span></td>';
+        html += '<td><span class="stock-valeur-fb">' + Number(p.quantite).toFixed(1) + ' ' + echapperHtml(u) + '</span></td>';
+        html += '<td><span class="prix-valeur-fb">' + Number(p.prix).toFixed(2) + ' DH</span></td>';
         html += '<td>' + statut + '</td>';
         html += '</tr>';
       });
@@ -1877,14 +2006,14 @@
 
     function getClasseFamille(categorie) {
       const map = {
-        'Légumes': 'badge-famille-legumes',
-        'Fruits': 'badge-famille-fruits',
-        'Céréales': 'badge-famille-cereales',
-        'Tubercules': 'badge-famille-tubercules',
-        'Légumineuses': 'badge-famille-legumineuses',
-        'Oléagineux': 'badge-famille-oleagineux'
+        'Légumes': 'badge-fb-famille-legumes',
+        'Fruits': 'badge-fb-famille-fruits',
+        'Céréales': 'badge-fb-famille-cereales',
+        'Tubercules': 'badge-fb-famille-tubercules',
+        'Légumineuses': 'badge-fb-famille-legumineuses',
+        'Oléagineux': 'badge-fb-famille-oleagineux'
       };
-      return map[categorie] || 'badge-famille-autres';
+      return map[categorie] || 'badge-fb-famille-autres';
     }
 
     /* ============================================================
@@ -1900,7 +2029,7 @@
       }
 
       if (liste.length === 0) {
-        corps.innerHTML = '<tr><td colspan="10"><div class="vide"><div class="vide-icone">🔍</div><p>Aucun produit trouvé.</p></div></td></tr>';
+        corps.innerHTML = '<tr><td colspan="10"><div class="vide-fb"><div class="vide-icone">🔍</div><p>Aucun produit trouvé.</p></div></td></tr>';
         return;
       }
 
@@ -1908,24 +2037,24 @@
       liste.forEach(function (p) {
         const enAlerte = Number(p.quantite) <= Number(p.seuil);
         const statut = enAlerte
-          ? '<span class="badge badge-faible">⚠️ Faible</span>'
-          : '<span class="badge badge-ok">✅ Disponible</span>';
+          ? '<span class="badge-fb badge-fb-faible">⚠️ Faible</span>'
+          : '<span class="badge-fb badge-fb-ok">✅ Disponible</span>';
         const classeFamille = getClasseFamille(p.categorie);
         const u = libelleUnite(p.unite);
 
         html += '<tr>';
         html += '<td><strong>' + echapperHtml(p.nom) + '</strong></td>';
-        html += '<td><span class="badge ' + classeFamille + '">' + echapperHtml(p.categorie) + '</span></td>';
-        html += '<td><span class="badge badge-unite">' + echapperHtml(u) + '</span></td>';
-        html += '<td><span class="stock-valeur">' + Number(p.quantite).toFixed(1) + '</span></td>';
+        html += '<td><span class="badge-fb ' + classeFamille + '">' + echapperHtml(p.categorie) + '</span></td>';
+        html += '<td><span class="badge-fb badge-fb-unite">' + echapperHtml(u) + '</span></td>';
+        html += '<td><span class="stock-valeur-fb">' + Number(p.quantite).toFixed(1) + '</span></td>';
         html += '<td>' + Number(p.prix).toFixed(2) + ' DH</td>';
         html += '<td>' + echapperHtml(p.fournisseur || '-') + '</td>';
         html += '<td>' + (p.dateEntree || '-') + '</td>';
         html += '<td>' + (p.dateSortie || '-') + '</td>';
         html += '<td>' + statut + '</td>';
         html += '<td><div class="cell-actions">';
-        html += '<button class="btn btn-warning btn-sm btn-icon" title="Modifier" onclick="modifierProduit(\'' + p.id + '\')">✏️</button>';
-        html += '<button class="btn btn-danger btn-sm btn-icon" title="Supprimer" onclick="supprimerProduit(\'' + p.id + '\')">🗑️</button>';
+        html += '<button class="btn-fb btn-fb-warning btn-fb-sm btn-fb-icon" title="Modifier" onclick="modifierProduit(\'' + p.id + '\')">✏️</button>';
+        html += '<button class="btn-fb btn-fb-danger btn-fb-sm btn-fb-icon" title="Supprimer" onclick="supprimerProduit(\'' + p.id + '\')">🗑️</button>';
         html += '</div></td>';
         html += '</tr>';
       });
@@ -1982,7 +2111,6 @@
     function modifierProduit(id) {
       const produit = produits.find(function (p) { return p.id === id; });
       if (!produit) return;
-
       idProduitEnEdition = id;
 
       document.getElementById('prod-nom').value = produit.nom;
@@ -2023,7 +2151,6 @@
     function supprimerProduit(id) {
       const produit = produits.find(function (p) { return p.id === id; });
       if (!produit) return;
-
       if (!confirm('Voulez-vous vraiment supprimer le produit « ' + produit.nom + ' » ?')) return;
 
       produits = produits.filter(function (p) { return p.id !== id; });
@@ -2059,7 +2186,7 @@
       const corps = document.getElementById('corps-stocks-mouvements');
 
       if (produits.length === 0) {
-        corps.innerHTML = '<tr><td colspan="6"><div class="vide"><div class="vide-icone">📦</div><p>Aucun produit enregistré.</p></div></td></tr>';
+        corps.innerHTML = '<tr><td colspan="6"><div class="vide-fb"><div class="vide-icone">📦</div><p>Aucun produit enregistré.</p></div></td></tr>';
         return;
       }
 
@@ -2071,16 +2198,16 @@
       produitsTries.forEach(function (p) {
         const enAlerte = Number(p.quantite) <= Number(p.seuil);
         const statut = enAlerte
-          ? '<span class="badge badge-faible">⚠️ Stock faible</span>'
-          : '<span class="badge badge-ok">✅ Stock suffisant</span>';
+          ? '<span class="badge-fb badge-fb-faible">⚠️ Stock faible</span>'
+          : '<span class="badge-fb badge-fb-ok">✅ Stock suffisant</span>';
         const classeFamille = getClasseFamille(p.categorie);
         const u = libelleUnite(p.unite);
 
         html += '<tr>';
         html += '<td><strong>' + echapperHtml(p.nom) + '</strong></td>';
-        html += '<td><span class="badge ' + classeFamille + '">' + echapperHtml(p.categorie) + '</span></td>';
-        html += '<td><span class="badge badge-unite">' + echapperHtml(u) + '</span></td>';
-        html += '<td><span class="stock-valeur">' + Number(p.quantite).toFixed(1) + ' ' + echapperHtml(u) + '</span></td>';
+        html += '<td><span class="badge-fb ' + classeFamille + '">' + echapperHtml(p.categorie) + '</span></td>';
+        html += '<td><span class="badge-fb badge-fb-unite">' + echapperHtml(u) + '</span></td>';
+        html += '<td><span class="stock-valeur-fb">' + Number(p.quantite).toFixed(1) + ' ' + echapperHtml(u) + '</span></td>';
         html += '<td>' + Number(p.seuil).toFixed(1) + ' ' + echapperHtml(u) + '</td>';
         html += '<td>' + statut + '</td>';
         html += '</tr>';
@@ -2099,29 +2226,17 @@
       const regle = document.getElementById('mvt-regle').value;
       const note = document.getElementById('mvt-note').value.trim();
 
-      if (idProduit === '') {
-        afficherMessage('Veuillez choisir un produit.', 'erreur');
-        return;
-      }
-      if (isNaN(quantite) || quantite <= 0) {
-        afficherMessage('Veuillez saisir une quantité valide supérieure à 0.', 'erreur');
-        return;
-      }
+      if (idProduit === '') { afficherMessage('Veuillez choisir un produit.', 'erreur'); return; }
+      if (isNaN(quantite) || quantite <= 0) { afficherMessage('Veuillez saisir une quantité valide supérieure à 0.', 'erreur'); return; }
 
       const produit = produits.find(function (p) { return p.id === idProduit; });
-      if (!produit) {
-        afficherMessage('Produit introuvable.', 'erreur');
-        return;
-      }
+      if (!produit) { afficherMessage('Produit introuvable.', 'erreur'); return; }
 
       const u = libelleUnite(produit.unite);
 
       if (type === 'sortie') {
         if (quantite > Number(produit.quantite)) {
-          afficherMessage(
-            'Sortie impossible : ' + quantite + ' ' + u + ' demandés, seulement ' + Number(produit.quantite).toFixed(1) + ' ' + u + ' disponibles.',
-            'erreur'
-          );
+          afficherMessage('Sortie impossible : ' + quantite + ' ' + u + ' demandés, seulement ' + Number(produit.quantite).toFixed(1) + ' ' + u + ' disponibles.', 'erreur');
           return;
         }
         produit.quantite = Number(produit.quantite) - quantite;
@@ -2132,14 +2247,9 @@
       historique.unshift({
         id: genererId(),
         produitNom: produit.nom,
-        type: type,
-        quantite: quantite,
-        unite: produit.unite,
+        type: type, quantite: quantite, unite: produit.unite,
         date: date || new Date().toISOString().split('T')[0],
-        numBL: numBL,
-        client: client,
-        regle: regle,
-        note: note
+        numBL: numBL, client: client, regle: regle, note: note
       });
 
       sauvegarderDonnees();
@@ -2159,7 +2269,7 @@
     }
 
     /* ============================================================
-       HISTORIQUE PAR MOIS AVEC GRAPHIQUE SVG (LINE CHART)
+       HISTORIQUE PAR MOIS AVEC GRAPHIQUE SVG
        ============================================================ */
     function afficherHistorique() {
       const recherche = document.getElementById('recherche-historique').value.trim().toLowerCase();
@@ -2175,15 +2285,11 @@
                  (h.numBL && h.numBL.toLowerCase().includes(recherche));
         });
       }
-      if (filtreType !== 'tous') {
-        liste = liste.filter(function (h) { return h.type === filtreType; });
-      }
-      if (filtreRegle !== 'tous') {
-        liste = liste.filter(function (h) { return h.regle === filtreRegle; });
-      }
+      if (filtreType !== 'tous') liste = liste.filter(function (h) { return h.type === filtreType; });
+      if (filtreRegle !== 'tous') liste = liste.filter(function (h) { return h.regle === filtreRegle; });
 
       if (liste.length === 0) {
-        zone.innerHTML = '<div class="table-wrapper"><div class="vide"><div class="vide-icone">📜</div><p>Aucune opération trouvée.</p></div></div>';
+        zone.innerHTML = '<div class="table-fb-wrapper"><div class="vide-fb"><div class="vide-icone">📜</div><p>Aucune opération trouvée.</p></div></div>';
         return;
       }
 
@@ -2204,37 +2310,26 @@
         const moisNum = parseInt(cle.substring(5, 7), 10) - 1;
         const nomMois = NOMS_MOIS[moisNum] + ' ' + annee;
 
-        let totalEntrees = 0, totalSorties = 0, nbEntrees = 0, nbSorties = 0;
-        let ventes = 0;
-        let nbNonRegle = 0;
-
+        let totalEntrees = 0, totalSorties = 0, ventes = 0, nbNonRegle = 0;
         const parProduit = {};
 
         ops.forEach(function (h) {
           const q = Number(h.quantite) || 0;
           if (h.type === 'entree') {
             totalEntrees += q;
-            nbEntrees++;
           } else {
             totalSorties += q;
-            nbSorties++;
             const prod = produits.find(function (p) { return p.nom === h.produitNom; });
             const prix = prod ? Number(prod.prix) : 0;
             ventes += q * prix;
           }
-
           if (h.regle === 'non') nbNonRegle++;
 
           if (h.type === 'sortie') {
-            if (!parProduit[h.produitNom]) {
-              parProduit[h.produitNom] = { total: 0, jours: {} };
-            }
+            if (!parProduit[h.produitNom]) parProduit[h.produitNom] = { total: 0, jours: {} };
             parProduit[h.produitNom].total += q;
-            const jourCle = h.date;
-            if (!parProduit[h.produitNom].jours[jourCle]) {
-              parProduit[h.produitNom].jours[jourCle] = 0;
-            }
-            parProduit[h.produitNom].jours[jourCle] += q;
+            if (!parProduit[h.produitNom].jours[h.date]) parProduit[h.produitNom].jours[h.date] = 0;
+            parProduit[h.produitNom].jours[h.date] += q;
           }
         });
 
@@ -2244,8 +2339,8 @@
 
         const totalOps = ops.length;
 
-        html += '<div class="month-card" id="mois-' + cle + '">';
-        html += '<div class="month-header" onclick="toggleMois(\'' + cle + '\')">';
+        html += '<div class="month-card-fb" id="mois-' + cle + '">';
+        html += '<div class="month-header-fb" onclick="toggleMois(\'' + cle + '\')">';
         html += '<div class="month-title">';
         html += '<div class="month-icone">📅</div>';
         html += '<div>';
@@ -2256,49 +2351,48 @@
         html += '<div class="month-chevron">▼</div>';
         html += '</div>';
 
-        html += '<div class="month-body">';
+        html += '<div class="month-body-fb">';
 
-        html += '<div class="month-stats">';
-        html += '<div class="month-stat entree"><span class="ms-label">Entrées</span><span class="ms-value">+' + totalEntrees.toFixed(0) + '</span></div>';
-        html += '<div class="month-stat sortie"><span class="ms-label">Sorties</span><span class="ms-value">-' + totalSorties.toFixed(0) + '</span></div>';
-        html += '<div class="month-stat ventes"><span class="ms-label">Ventes (DH)</span><span class="ms-value">' + ventes.toFixed(0) + '</span></div>';
-        html += '<div class="month-stat ops"><span class="ms-label">Opérations</span><span class="ms-value">' + totalOps + '</span></div>';
+        html += '<div class="month-stats-fb">';
+        html += '<div class="month-stat-fb entree"><span class="ms-label">Entrées</span><span class="ms-value">+' + totalEntrees.toFixed(0) + '</span></div>';
+        html += '<div class="month-stat-fb sortie"><span class="ms-label">Sorties</span><span class="ms-value">-' + totalSorties.toFixed(0) + '</span></div>';
+        html += '<div class="month-stat-fb ventes"><span class="ms-label">Ventes (DH)</span><span class="ms-value">' + ventes.toFixed(0) + '</span></div>';
+        html += '<div class="month-stat-fb ops"><span class="ms-label">Opérations</span><span class="ms-value">' + totalOps + '</span></div>';
         if (nbNonRegle > 0) {
-          html += '<div class="month-stat sortie"><span class="ms-label">Non réglés</span><span class="ms-value">' + nbNonRegle + '</span></div>';
+          html += '<div class="month-stat-fb sortie"><span class="ms-label">Non réglés</span><span class="ms-value">' + nbNonRegle + '</span></div>';
         }
         html += '</div>';
 
-        // ===== SECTION REPLIABLE : Graphique SVG =====
+        // Section repliable avec graphique
         if (produitsVendus.length > 0) {
-          html += '<div class="collapsible-block" id="collapsible-' + cle + '">';
-          html += '<div class="collapsible-header" onclick="toggleCollapsible(\'' + cle + '\')">';
+          html += '<div class="collapsible-block-fb" id="collapsible-' + cle + '">';
+          html += '<div class="collapsible-header-fb" onclick="toggleCollapsible(\'' + cle + '\')">';
           html += '<div class="ch-title">📈 Évolution des ventes par article ce mois (par jour)</div>';
           html += '<span class="ch-meta">' + produitsVendus.length + ' article' + (produitsVendus.length > 1 ? 's' : '') + '</span>';
           html += '<div class="ch-chevron">▶</div>';
           html += '</div>';
 
-          html += '<div class="collapsible-content">';
-          html += '<div class="chart-section">';
+          html += '<div class="collapsible-content-fb">';
+          html += '<div class="chart-section-fb">';
           html += genererGraphiqueSVG(cle, parProduit, produitsVendus);
           html += '</div>';
           html += '</div>';
           html += '</div>';
         } else {
-          html += '<div class="month-subtitle">📈 Aucune vente ce mois</div>';
+          html += '<div class="month-subtitle-fb">📈 Aucune vente ce mois</div>';
         }
 
-        // Détail des opérations
-        html += '<div class="month-subtitle">📋 Détail des opérations</div>';
-        html += '<div class="table-wrapper"><div class="table-scroll"><table>';
+        html += '<div class="month-subtitle-fb">📋 Détail des opérations</div>';
+        html += '<div class="table-fb-wrapper"><div class="table-fb-scroll"><table>';
         html += '<thead><tr><th>Date</th><th>Produit</th><th>Type</th><th>Quantité</th><th>N° BL</th><th>Client</th><th>Règlement</th><th>Note</th></tr></thead><tbody>';
 
         ops.forEach(function (h) {
           const badgeType = h.type === 'entree'
-            ? '<span class="badge badge-entree">⬇️ Entrée</span>'
-            : '<span class="badge badge-sortie">⬆️ Sortie</span>';
+            ? '<span class="badge-fb badge-fb-entree">⬇️ Entrée</span>'
+            : '<span class="badge-fb badge-fb-sortie">⬆️ Sortie</span>';
           const badgeRegle = h.regle === 'oui'
-            ? '<span class="badge badge-regle">✅ Réglé</span>'
-            : '<span class="badge badge-non-regle">❌ Non réglé</span>';
+            ? '<span class="badge-fb badge-fb-regle">✅ Réglé</span>'
+            : '<span class="badge-fb badge-fb-non-regle">❌ Non réglé</span>';
 
           let unite = h.unite;
           if (!unite) {
@@ -2311,7 +2405,7 @@
           html += '<td>' + (h.date || '-') + '</td>';
           html += '<td><strong>' + echapperHtml(h.produitNom) + '</strong></td>';
           html += '<td>' + badgeType + '</td>';
-          html += '<td><span class="stock-valeur">' + Number(h.quantite).toFixed(1) + ' ' + echapperHtml(u) + '</span></td>';
+          html += '<td><span class="stock-valeur-fb">' + Number(h.quantite).toFixed(1) + ' ' + echapperHtml(u) + '</span></td>';
           html += '<td>' + echapperHtml(h.numBL || '-') + '</td>';
           html += '<td>' + echapperHtml(h.client || '-') + '</td>';
           html += '<td>' + badgeRegle + '</td>';
@@ -2327,7 +2421,7 @@
     }
 
     /* ============================================================
-       GÉNÉRATION DU GRAPHIQUE SVG (LINE CHART)
+       GRAPHIQUE SVG (LINE CHART)
        ============================================================ */
     function genererGraphiqueSVG(cle, parProduit, produitsVendus) {
       const [anneeStr, moisStr] = cle.split('-');
@@ -2335,21 +2429,13 @@
       const moisIndex = parseInt(moisStr, 10) - 1;
       const nbJours = new Date(anneeNum, moisIndex + 1, 0).getDate();
 
-      // Limiter à 5 articles pour ne pas surcharger le graphique
       const topProduits = produitsVendus.slice(0, 5);
 
-      // Dimensions SVG
-      const W = 800;
-      const H = 360;
-      const padL = 55;
-      const padR = 20;
-      const padT = 20;
-      const padB = 45;
-
+      const W = 800, H = 360;
+      const padL = 55, padR = 20, padT = 20, padB = 45;
       const chartW = W - padL - padR;
       const chartH = H - padT - padB;
 
-      // Calcul des max
       let maxQuantite = 0;
       topProduits.forEach(function (nom) {
         for (let j = 1; j <= nbJours; j++) {
@@ -2359,47 +2445,35 @@
         }
       });
       if (maxQuantite === 0) maxQuantite = 10;
-      // Arrondir vers le haut (joli)
       const maxY = Math.ceil(maxQuantite / 10) * 10 || 10;
 
-      // Fonctions de conversion
-      function xCoord(jour) {
-        return padL + ((jour - 1) / Math.max(nbJours - 1, 1)) * chartW;
-      }
-      function yCoord(val) {
-        return padT + chartH - (val / maxY) * chartH;
-      }
+      function xCoord(jour) { return padL + ((jour - 1) / Math.max(nbJours - 1, 1)) * chartW; }
+      function yCoord(val) { return padT + chartH - (val / maxY) * chartH; }
 
       let svg = '';
       svg += '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">';
 
-      // Grille horizontale + labels Y
       const nbLignes = 5;
       for (let i = 0; i <= nbLignes; i++) {
         const val = (maxY / nbLignes) * i;
         const y = yCoord(val);
-        svg += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#e5e7eb" stroke-width="1" ' + (i === 0 ? '' : 'stroke-dasharray="3,3"') + '/>';
-        svg += '<text x="' + (padL - 10) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#6b7280" font-family="Inter, sans-serif" font-weight="600">' + val.toFixed(0) + '</text>';
+        svg += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#e4e6eb" stroke-width="1" ' + (i === 0 ? '' : 'stroke-dasharray="3,3"') + '/>';
+        svg += '<text x="' + (padL - 10) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#65676b" font-family="Inter, sans-serif" font-weight="600">' + val.toFixed(0) + '</text>';
       }
 
-      // Axe Y
-      svg += '<line x1="' + padL + '" y1="' + padT + '" x2="' + padL + '" y2="' + (padT + chartH) + '" stroke="#9ca3af" stroke-width="1.5"/>';
-      // Axe X
-      svg += '<line x1="' + padL + '" y1="' + (padT + chartH) + '" x2="' + (W - padR) + '" y2="' + (padT + chartH) + '" stroke="#9ca3af" stroke-width="1.5"/>';
+      svg += '<line x1="' + padL + '" y1="' + padT + '" x2="' + padL + '" y2="' + (padT + chartH) + '" stroke="#8a8d91" stroke-width="1.5"/>';
+      svg += '<line x1="' + padL + '" y1="' + (padT + chartH) + '" x2="' + (W - padR) + '" y2="' + (padT + chartH) + '" stroke="#8a8d91" stroke-width="1.5"/>';
 
-      // Labels X (jours)
       const stepX = Math.ceil(nbJours / 10);
       for (let j = 1; j <= nbJours; j++) {
         if (j === 1 || j === nbJours || j % stepX === 0) {
           const x = xCoord(j);
-          svg += '<text x="' + x + '" y="' + (H - padB + 18) + '" text-anchor="middle" font-size="10" fill="#6b7280" font-family="Inter, sans-serif" font-weight="600">J' + j + '</text>';
+          svg += '<text x="' + x + '" y="' + (H - padB + 18) + '" text-anchor="middle" font-size="10" fill="#65676b" font-family="Inter, sans-serif" font-weight="600">J' + j + '</text>';
         }
       }
 
-      // Titre axe Y
-      svg += '<text x="15" y="' + (padT + chartH / 2) + '" text-anchor="middle" font-size="11" fill="#6b7280" font-family="Inter, sans-serif" font-weight="700" transform="rotate(-90 15 ' + (padT + chartH / 2) + ')">Quantité vendue</text>';
+      svg += '<text x="15" y="' + (padT + chartH / 2) + '" text-anchor="middle" font-size="11" fill="#65676b" font-family="Inter, sans-serif" font-weight="700" transform="rotate(-90 15 ' + (padT + chartH / 2) + ')">Quantité vendue</text>';
 
-      // Courbes pour chaque produit
       topProduits.forEach(function (nom, idx) {
         const couleur = PALETTE_CHART[idx % PALETTE_CHART.length];
         const points = [];
@@ -2409,13 +2483,11 @@
           points.push({ x: xCoord(j), y: yCoord(q), val: q, jour: j });
         }
 
-        // Chemin de la ligne
         let path = '';
         points.forEach(function (pt, i) {
           path += (i === 0 ? 'M' : 'L') + pt.x.toFixed(1) + ',' + pt.y.toFixed(1) + ' ';
         });
 
-        // Aire sous la courbe (uniquement pour le 1er article pour ne pas surcharger)
         if (idx === 0) {
           let areaPath = 'M' + points[0].x.toFixed(1) + ',' + (padT + chartH) + ' ';
           points.forEach(function (pt) {
@@ -2425,10 +2497,8 @@
           svg += '<path d="' + areaPath + '" fill="' + couleur + '" fill-opacity="0.08"/>';
         }
 
-        // Ligne
         svg += '<path d="' + path + '" fill="none" stroke="' + couleur + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
 
-        // Points (uniquement pour les valeurs > 0)
         points.forEach(function (pt) {
           if (pt.val > 0) {
             svg += '<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="4" fill="' + couleur + '" stroke="#fff" stroke-width="2" class="chart-point" data-produit="' + echapperHtml(nom) + '" data-jour="' + pt.jour + '" data-val="' + pt.val.toFixed(1) + '" style="cursor:pointer;"/>';
@@ -2438,8 +2508,7 @@
 
       svg += '</svg>';
 
-      // Légende
-      let legend = '<div class="chart-legend">';
+      let legend = '<div class="chart-legend-fb">';
       topProduits.forEach(function (nom, idx) {
         const couleur = PALETTE_CHART[idx % PALETTE_CHART.length];
         const prod = produits.find(function (p) { return p.nom === nom; });
@@ -2448,59 +2517,50 @@
       });
       legend += '</div>';
 
-      // Total
       let totalHtml = '';
       if (topProduits.length > 0) {
         const totalTop = topProduits.reduce(function (s, n) { return s + parProduit[n].total; }, 0);
         totalHtml = '<div class="chart-total">Top ' + topProduits.length + ' : <strong>' + totalTop.toFixed(1) + '</strong></div>';
       }
 
-      const titleHtml = '<div class="chart-title-area"><div class="chart-title">📊 Courbe des ventes journalières</div>' + totalHtml + '</div>';
+      const titleHtml = '<div class="chart-title-area-fb"><div class="chart-title">📊 Courbe des ventes journalières</div>' + totalHtml + '</div>';
 
-      return '<div class="chart-wrapper">' +
+      return '<div class="chart-wrapper-fb">' +
              titleHtml +
-             '<div class="chart-svg-container">' + svg + '<div class="svg-tooltip" id="svg-tooltip-' + cle + '"></div></div>' +
+             '<div class="chart-svg-container-fb">' + svg + '</div>' +
              legend +
              '</div>';
     }
 
     /* ============================================================
-       TOOLTIP SVG (survol des points)
+       TOOLTIP SVG
        ============================================================ */
     document.addEventListener('mouseover', function (e) {
       if (e.target && e.target.classList && e.target.classList.contains('chart-point')) {
         const point = e.target;
-        const produitNom = point.getAttribute('data-produit');
-        const jour = point.getAttribute('data-jour');
-        const val = point.getAttribute('data-val');
-
-        // Trouver le conteneur parent
-        const container = point.closest('.chart-svg-container');
+        const container = point.closest('.chart-svg-container-fb');
         if (!container) return;
 
-        let tooltip = container.querySelector('.svg-tooltip');
+        let tooltip = container.querySelector('.svg-tooltip-fb');
         if (!tooltip) {
           tooltip = document.createElement('div');
-          tooltip.className = 'svg-tooltip';
+          tooltip.className = 'svg-tooltip-fb';
           container.appendChild(tooltip);
         }
 
-        // Position relative au conteneur
         const svg = container.querySelector('svg');
         const rect = svg.getBoundingClientRect();
-        const containerRect = container.getBoundingClientRect();
         const cx = parseFloat(point.getAttribute('cx'));
         const cy = parseFloat(point.getAttribute('cy'));
         const viewBox = svg.getAttribute('viewBox').split(' ').map(Number);
-        const vbW = viewBox[2];
-        const vbH = viewBox[3];
+        const vbW = viewBox[2], vbH = viewBox[3];
 
         const pixelX = (cx / vbW) * rect.width;
         const pixelY = (cy / vbH) * rect.height;
 
         tooltip.innerHTML =
-          '<div class="tt-jour">Jour ' + jour + '</div>' +
-          '<div class="tt-row"><span class="tt-dot" style="background:' + point.getAttribute('fill') + ';"></span>' + echapperHtml(produitNom) + ' : ' + val + '</div>';
+          '<div class="tt-jour">Jour ' + point.getAttribute('data-jour') + '</div>' +
+          '<div class="tt-row"><span class="tt-dot" style="background:' + point.getAttribute('fill') + ';"></span>' + echapperHtml(point.getAttribute('data-produit')) + ' : ' + point.getAttribute('data-val') + '</div>';
 
         tooltip.style.left = pixelX + 'px';
         tooltip.style.top = pixelY + 'px';
@@ -2510,28 +2570,22 @@
 
     document.addEventListener('mouseout', function (e) {
       if (e.target && e.target.classList && e.target.classList.contains('chart-point')) {
-        const container = e.target.closest('.chart-svg-container');
+        const container = e.target.closest('.chart-svg-container-fb');
         if (container) {
-          const tooltip = container.querySelector('.svg-tooltip');
+          const tooltip = container.querySelector('.svg-tooltip-fb');
           if (tooltip) tooltip.classList.remove('visible');
         }
       }
     });
 
-    // Ouvre/ferme une carte de mois
     function toggleMois(cle) {
       const carte = document.getElementById('mois-' + cle);
-      if (carte) {
-        carte.classList.toggle('collapsed');
-      }
+      if (carte) carte.classList.toggle('collapsed');
     }
 
-    // Ouvre/ferme la section repliable
     function toggleCollapsible(cle) {
       const bloc = document.getElementById('collapsible-' + cle);
-      if (bloc) {
-        bloc.classList.toggle('open');
-      }
+      if (bloc) bloc.classList.toggle('open');
     }
 
     /* ============================================================
