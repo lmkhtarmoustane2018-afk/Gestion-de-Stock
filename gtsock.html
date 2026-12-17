@@ -33,6 +33,10 @@
       --jaune-50: #fefce8;
       --bleu: #2563eb;
       --bleu-50: #eff6ff;
+      --violet: #7c3aed;
+      --rose: #db2777;
+      --cyan: #0891b2;
+      --ambre: #d97706;
       --ombre-sm: 0 1px 2px rgba(0,0,0,.05);
       --ombre: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px rgba(0,0,0,.06);
       --ombre-md: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -1px rgba(0,0,0,.06);
@@ -882,7 +886,7 @@
       margin-top: 8px;
     }
 
-    /* ===================== SECTION REPLIABLE (ÉVOLUTION VENTES) ===================== */
+    /* ===================== SECTION REPLIABLE ===================== */
     .collapsible-block {
       border-top: 1px solid var(--gris-200);
       margin-top: 8px;
@@ -955,137 +959,146 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ===================== GRAPHIQUE JOURNALIER ===================== */
+    /* ===================== GRAPHIQUE SVG ===================== */
     .chart-section {
       padding: 0 22px 22px;
     }
 
-    .chart-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 18px;
-    }
-
-    .chart-card {
+    .chart-wrapper {
       background: var(--blanc);
       border: 1px solid var(--gris-200);
       border-radius: var(--radius);
       padding: 16px;
       box-shadow: var(--ombre-sm);
-      transition: var(--transition);
+      overflow-x: auto;
     }
 
-    .chart-card:hover {
-      box-shadow: var(--ombre-md);
-    }
-
-    .chart-card-header {
+    .chart-title-area {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       margin-bottom: 14px;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .chart-card-title {
+    .chart-title-area .chart-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gris-900);
       display: flex;
       align-items: center;
       gap: 8px;
-      font-weight: 700;
-      color: var(--gris-900);
-      font-size: .95rem;
     }
 
-    .chart-card-title .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--vert-600);
-      flex-shrink: 0;
-    }
-
-    .chart-card-total {
+    .chart-title-area .chart-total {
       font-size: .8rem;
       color: var(--gris-500);
       font-weight: 600;
     }
 
-    .chart-card-total strong {
+    .chart-title-area .chart-total strong {
       color: var(--vert-800);
     }
 
-    .chart-bars {
-      display: flex;
-      align-items: flex-end;
-      gap: 3px;
-      height: 120px;
-      padding: 8px 0 0;
-      border-bottom: 2px solid var(--gris-200);
+    .chart-svg-container {
       position: relative;
-    }
-
-    .chart-bar-wrapper {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      height: 100%;
-      position: relative;
-      min-width: 6px;
-    }
-
-    .chart-bar {
       width: 100%;
-      max-width: 20px;
-      background: linear-gradient(180deg, var(--vert-500), var(--vert-700));
-      border-radius: 4px 4px 0 0;
-      min-height: 2px;
-      transition: height .4s ease, background .2s;
+      min-width: 600px;
+    }
+
+    .chart-svg-container svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--gris-200);
+    }
+
+    .chart-legend .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .78rem;
+      color: var(--gris-700);
+      font-weight: 500;
       cursor: pointer;
-      position: relative;
-    }
-
-    .chart-bar:hover {
-      background: linear-gradient(180deg, var(--vert-600), var(--vert-900));
-    }
-
-    .chart-bar.vide {
-      background: var(--gris-100);
-      min-height: 2px;
-    }
-
-    .chart-bar-wrapper .bar-tooltip {
-      position: absolute;
-      bottom: 100%;
-      left: 50%;
-      transform: translateX(-50%) translateY(-4px);
-      background: var(--gris-900);
-      color: var(--blanc);
       padding: 4px 8px;
       border-radius: 6px;
-      font-size: .7rem;
-      font-weight: 600;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .15s;
-      z-index: 10;
+      transition: background .15s;
     }
 
-    .chart-bar-wrapper:hover .bar-tooltip {
+    .chart-legend .legend-item:hover {
+      background: var(--gris-100);
+    }
+
+    .chart-legend .legend-color {
+      width: 14px;
+      height: 3px;
+      border-radius: 2px;
+    }
+
+    .chart-legend .legend-color.dashed {
+      height: 2px;
+      background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 8px) !important;
+    }
+
+    .chart-empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--gris-400);
+      font-size: .9rem;
+      font-style: italic;
+    }
+
+    /* Tooltip SVG */
+    .svg-tooltip {
+      position: absolute;
+      background: var(--gris-900);
+      color: var(--blanc);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: .78rem;
+      font-weight: 600;
+      pointer-events: none;
+      z-index: 100;
+      box-shadow: var(--ombre-lg);
+      opacity: 0;
+      transition: opacity .15s;
+      white-space: nowrap;
+      transform: translate(-50%, -100%);
+    }
+
+    .svg-tooltip.visible {
       opacity: 1;
     }
 
-    .chart-axis {
+    .svg-tooltip .tt-jour {
+      font-size: .7rem;
+      color: var(--vert-500);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      margin-bottom: 3px;
+    }
+
+    .svg-tooltip .tt-row {
       display: flex;
-      justify-content: space-between;
-      margin-top: 24px;
-      font-size: .68rem;
-      color: var(--gris-400);
-      font-weight: 600;
-      padding: 0 2px;
+      align-items: center;
+      gap: 6px;
+      margin-top: 3px;
+    }
+
+    .svg-tooltip .tt-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
     }
 
     /* ===================== RESPONSIVE ===================== */
@@ -1108,7 +1121,6 @@
       .month-header h3 { font-size: 1rem; }
       .month-stats { padding: 14px 16px; }
       .chart-section { padding: 0 16px 16px; }
-      .chart-grid { grid-template-columns: 1fr; }
       .collapsible-header { padding: 14px 16px; }
     }
 
@@ -1119,7 +1131,6 @@
       .toast-container { left: 12px; right: 12px; max-width: none; }
       .title-banner .banner-content { flex-direction: column; align-items: flex-start; gap: 10px; }
       .month-stats { grid-template-columns: 1fr 1fr; }
-      .chart-bars { height: 90px; }
     }
   </style>
 </head>
@@ -1485,6 +1496,13 @@
       'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'
     ];
 
+    // Palette de couleurs pour les courbes du graphique
+    const PALETTE_CHART = [
+      '#40916c', '#2563eb', '#d97706', '#dc2626', '#7c3aed',
+      '#db2777', '#0891b2', '#ca8a04', '#166534', '#9a3412',
+      '#6b21a8', '#075985', '#9d174d', '#854d0e', '#1b4332'
+    ];
+
     /* ============================================================
        INITIALISATION
        ============================================================ */
@@ -1560,11 +1578,10 @@
     }
 
     /* ============================================================
-       60 PRODUITS AGRICOLES D'EXEMPLE (avec unité)
+       60 PRODUITS AGRICOLES D'EXEMPLE
        ============================================================ */
     function genererExemplesProduits() {
       const catalogue = [
-        // Légumes (18)
         ['Tomate', 'Légumes', 8.5, 'kg'],
         ['Poivron', 'Légumes', 12.0, 'kg'],
         ['Courgette', 'Légumes', 6.0, 'kg'],
@@ -1583,8 +1600,6 @@
         ['Piment', 'Légumes', 10.0, 'kg'],
         ['Betterave', 'Légumes', 5.0, 'kg'],
         ['Navet', 'Légumes', 4.0, 'kg'],
-
-        // Fruits (16)
         ['Orange', 'Fruits', 7.0, 'kg'],
         ['Citron', 'Fruits', 9.5, 'kg'],
         ['Pomme', 'Fruits', 8.0, 'kg'],
@@ -1601,8 +1616,6 @@
         ['Grenade', 'Fruits', 12.0, 'kg'],
         ['Datte', 'Fruits', 25.0, 'kg'],
         ['Figue', 'Fruits', 14.5, 'kg'],
-
-        // Céréales (10)
         ['Blé tendre', 'Céréales', 3.2, 'tonne'],
         ['Blé dur', 'Céréales', 3.8, 'tonne'],
         ['Orge', 'Céréales', 2.8, 'tonne'],
@@ -1613,24 +1626,18 @@
         ['Sorgho', 'Céréales', 2.6, 'tonne'],
         ['Millet', 'Céréales', 3.5, 'kg'],
         ['Quinoa', 'Céréales', 22.0, 'kg'],
-
-        // Tubercules (6)
         ['Patate douce', 'Tubercules', 5.5, 'kg'],
         ['Manioc', 'Tubercules', 4.2, 'kg'],
         ['Ignames', 'Tubercules', 6.0, 'kg'],
         ['Taro', 'Tubercules', 7.0, 'kg'],
         ['Topinambour', 'Tubercules', 8.0, 'kg'],
         ['Rutabaga', 'Tubercules', 5.0, 'kg'],
-
-        // Légumineuses (6)
         ['Lentille', 'Légumineuses', 14.0, 'sac'],
         ['Pois chiche', 'Légumineuses', 11.0, 'sac'],
         ['Haricot sec', 'Légumineuses', 12.0, 'sac'],
         ['Fève', 'Légumineuses', 10.0, 'kg'],
         ['Lupin', 'Légumineuses', 8.5, 'kg'],
         ['Soja', 'Légumineuses', 9.5, 'kg'],
-
-        // Oléagineux (4)
         ['Tournesol', 'Oléagineux', 6.0, 'litre'],
         ['Colza', 'Oléagineux', 5.5, 'litre'],
         ['Sésame', 'Oléagineux', 18.0, 'kg'],
@@ -1689,7 +1696,7 @@
     }
 
     /* ============================================================
-       HISTORIQUE D'EXEMPLE (réparti sur 6 mois, plusieurs par jour)
+       HISTORIQUE D'EXEMPLE
        ============================================================ */
     function genererExemplesHistorique() {
       const exemples = [];
@@ -2152,7 +2159,7 @@
     }
 
     /* ============================================================
-       HISTORIQUE PAR MOIS AVEC GRAPHIQUE JOURNALIER REPLIABLE
+       HISTORIQUE PAR MOIS AVEC GRAPHIQUE SVG (LINE CHART)
        ============================================================ */
     function afficherHistorique() {
       const recherche = document.getElementById('recherche-historique').value.trim().toLowerCase();
@@ -2251,7 +2258,6 @@
 
         html += '<div class="month-body">';
 
-        // Stats mensuelles
         html += '<div class="month-stats">';
         html += '<div class="month-stat entree"><span class="ms-label">Entrées</span><span class="ms-value">+' + totalEntrees.toFixed(0) + '</span></div>';
         html += '<div class="month-stat sortie"><span class="ms-label">Sorties</span><span class="ms-value">-' + totalSorties.toFixed(0) + '</span></div>';
@@ -2262,7 +2268,7 @@
         }
         html += '</div>';
 
-        // ===== SECTION REPLIABLE : Évolution des ventes par article (par jour) =====
+        // ===== SECTION REPLIABLE : Graphique SVG =====
         if (produitsVendus.length > 0) {
           html += '<div class="collapsible-block" id="collapsible-' + cle + '">';
           html += '<div class="collapsible-header" onclick="toggleCollapsible(\'' + cle + '\')">';
@@ -2273,62 +2279,7 @@
 
           html += '<div class="collapsible-content">';
           html += '<div class="chart-section">';
-          html += '<div class="chart-grid">';
-
-          produitsVendus.forEach(function (nom) {
-            const d = parProduit[nom];
-            const prod = produits.find(function (p) { return p.nom === nom; });
-            const u = prod ? libelleUnite(prod.unite) : 'kg';
-
-            const [anneeStr, moisStr] = cle.split('-');
-            const anneeNum = parseInt(anneeStr, 10);
-            const moisIndex = parseInt(moisStr, 10) - 1;
-            const nbJours = new Date(anneeNum, moisIndex + 1, 0).getDate();
-
-            const quantitesParJour = [];
-            let maxJour = 0;
-            for (let j = 1; j <= nbJours; j++) {
-              const jourCle = anneeStr + '-' + moisStr + '-' + String(j).padStart(2, '0');
-              const q = d.jours[jourCle] || 0;
-              quantitesParJour.push({ jour: j, quantite: q });
-              if (q > maxJour) maxJour = q;
-            }
-
-            html += '<div class="chart-card">';
-            html += '<div class="chart-card-header">';
-            html += '<div class="chart-card-title"><span class="dot"></span>' + echapperHtml(nom) + '</div>';
-            html += '<div class="chart-card-total">Total : <strong>' + d.total.toFixed(1) + ' ' + echapperHtml(u) + '</strong></div>';
-            html += '</div>';
-
-            html += '<div class="chart-bars">';
-            quantitesParJour.forEach(function (item) {
-              const pct = maxJour > 0 ? (item.quantite / maxJour) * 100 : 0;
-              const hauteur = item.quantite > 0 ? Math.max(pct, 4) : 0;
-
-              html += '<div class="chart-bar-wrapper">';
-              if (item.quantite > 0) {
-                html += '<div class="chart-bar" style="height:' + hauteur + '%;">';
-                html += '<div class="bar-tooltip">' + item.quantite.toFixed(1) + ' ' + echapperHtml(u) + ' — Jour ' + item.jour + '</div>';
-                html += '</div>';
-              } else {
-                html += '<div class="chart-bar vide"></div>';
-              }
-              html += '</div>';
-            });
-            html += '</div>';
-
-            html += '<div class="chart-axis">';
-            html += '<span>J1</span>';
-            if (nbJours >= 7) html += '<span>J7</span>';
-            if (nbJours >= 14) html += '<span>J14</span>';
-            if (nbJours >= 21) html += '<span>J21</span>';
-            html += '<span>J' + nbJours + '</span>';
-            html += '</div>';
-
-            html += '</div>';
-          });
-
-          html += '</div>';
+          html += genererGraphiqueSVG(cle, parProduit, produitsVendus);
           html += '</div>';
           html += '</div>';
           html += '</div>';
@@ -2375,6 +2326,198 @@
       zone.innerHTML = html;
     }
 
+    /* ============================================================
+       GÉNÉRATION DU GRAPHIQUE SVG (LINE CHART)
+       ============================================================ */
+    function genererGraphiqueSVG(cle, parProduit, produitsVendus) {
+      const [anneeStr, moisStr] = cle.split('-');
+      const anneeNum = parseInt(anneeStr, 10);
+      const moisIndex = parseInt(moisStr, 10) - 1;
+      const nbJours = new Date(anneeNum, moisIndex + 1, 0).getDate();
+
+      // Limiter à 5 articles pour ne pas surcharger le graphique
+      const topProduits = produitsVendus.slice(0, 5);
+
+      // Dimensions SVG
+      const W = 800;
+      const H = 360;
+      const padL = 55;
+      const padR = 20;
+      const padT = 20;
+      const padB = 45;
+
+      const chartW = W - padL - padR;
+      const chartH = H - padT - padB;
+
+      // Calcul des max
+      let maxQuantite = 0;
+      topProduits.forEach(function (nom) {
+        for (let j = 1; j <= nbJours; j++) {
+          const jourCle = anneeStr + '-' + moisStr + '-' + String(j).padStart(2, '0');
+          const q = parProduit[nom].jours[jourCle] || 0;
+          if (q > maxQuantite) maxQuantite = q;
+        }
+      });
+      if (maxQuantite === 0) maxQuantite = 10;
+      // Arrondir vers le haut (joli)
+      const maxY = Math.ceil(maxQuantite / 10) * 10 || 10;
+
+      // Fonctions de conversion
+      function xCoord(jour) {
+        return padL + ((jour - 1) / Math.max(nbJours - 1, 1)) * chartW;
+      }
+      function yCoord(val) {
+        return padT + chartH - (val / maxY) * chartH;
+      }
+
+      let svg = '';
+      svg += '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">';
+
+      // Grille horizontale + labels Y
+      const nbLignes = 5;
+      for (let i = 0; i <= nbLignes; i++) {
+        const val = (maxY / nbLignes) * i;
+        const y = yCoord(val);
+        svg += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#e5e7eb" stroke-width="1" ' + (i === 0 ? '' : 'stroke-dasharray="3,3"') + '/>';
+        svg += '<text x="' + (padL - 10) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#6b7280" font-family="Inter, sans-serif" font-weight="600">' + val.toFixed(0) + '</text>';
+      }
+
+      // Axe Y
+      svg += '<line x1="' + padL + '" y1="' + padT + '" x2="' + padL + '" y2="' + (padT + chartH) + '" stroke="#9ca3af" stroke-width="1.5"/>';
+      // Axe X
+      svg += '<line x1="' + padL + '" y1="' + (padT + chartH) + '" x2="' + (W - padR) + '" y2="' + (padT + chartH) + '" stroke="#9ca3af" stroke-width="1.5"/>';
+
+      // Labels X (jours)
+      const stepX = Math.ceil(nbJours / 10);
+      for (let j = 1; j <= nbJours; j++) {
+        if (j === 1 || j === nbJours || j % stepX === 0) {
+          const x = xCoord(j);
+          svg += '<text x="' + x + '" y="' + (H - padB + 18) + '" text-anchor="middle" font-size="10" fill="#6b7280" font-family="Inter, sans-serif" font-weight="600">J' + j + '</text>';
+        }
+      }
+
+      // Titre axe Y
+      svg += '<text x="15" y="' + (padT + chartH / 2) + '" text-anchor="middle" font-size="11" fill="#6b7280" font-family="Inter, sans-serif" font-weight="700" transform="rotate(-90 15 ' + (padT + chartH / 2) + ')">Quantité vendue</text>';
+
+      // Courbes pour chaque produit
+      topProduits.forEach(function (nom, idx) {
+        const couleur = PALETTE_CHART[idx % PALETTE_CHART.length];
+        const points = [];
+        for (let j = 1; j <= nbJours; j++) {
+          const jourCle = anneeStr + '-' + moisStr + '-' + String(j).padStart(2, '0');
+          const q = parProduit[nom].jours[jourCle] || 0;
+          points.push({ x: xCoord(j), y: yCoord(q), val: q, jour: j });
+        }
+
+        // Chemin de la ligne
+        let path = '';
+        points.forEach(function (pt, i) {
+          path += (i === 0 ? 'M' : 'L') + pt.x.toFixed(1) + ',' + pt.y.toFixed(1) + ' ';
+        });
+
+        // Aire sous la courbe (uniquement pour le 1er article pour ne pas surcharger)
+        if (idx === 0) {
+          let areaPath = 'M' + points[0].x.toFixed(1) + ',' + (padT + chartH) + ' ';
+          points.forEach(function (pt) {
+            areaPath += 'L' + pt.x.toFixed(1) + ',' + pt.y.toFixed(1) + ' ';
+          });
+          areaPath += 'L' + points[points.length - 1].x.toFixed(1) + ',' + (padT + chartH) + ' Z';
+          svg += '<path d="' + areaPath + '" fill="' + couleur + '" fill-opacity="0.08"/>';
+        }
+
+        // Ligne
+        svg += '<path d="' + path + '" fill="none" stroke="' + couleur + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+
+        // Points (uniquement pour les valeurs > 0)
+        points.forEach(function (pt) {
+          if (pt.val > 0) {
+            svg += '<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="4" fill="' + couleur + '" stroke="#fff" stroke-width="2" class="chart-point" data-produit="' + echapperHtml(nom) + '" data-jour="' + pt.jour + '" data-val="' + pt.val.toFixed(1) + '" style="cursor:pointer;"/>';
+          }
+        });
+      });
+
+      svg += '</svg>';
+
+      // Légende
+      let legend = '<div class="chart-legend">';
+      topProduits.forEach(function (nom, idx) {
+        const couleur = PALETTE_CHART[idx % PALETTE_CHART.length];
+        const prod = produits.find(function (p) { return p.nom === nom; });
+        const u = prod ? libelleUnite(prod.unite) : 'kg';
+        legend += '<div class="legend-item"><div class="legend-color" style="background:' + couleur + ';"></div>' + echapperHtml(nom) + ' (' + parProduit[nom].total.toFixed(1) + ' ' + u + ')</div>';
+      });
+      legend += '</div>';
+
+      // Total
+      let totalHtml = '';
+      if (topProduits.length > 0) {
+        const totalTop = topProduits.reduce(function (s, n) { return s + parProduit[n].total; }, 0);
+        totalHtml = '<div class="chart-total">Top ' + topProduits.length + ' : <strong>' + totalTop.toFixed(1) + '</strong></div>';
+      }
+
+      const titleHtml = '<div class="chart-title-area"><div class="chart-title">📊 Courbe des ventes journalières</div>' + totalHtml + '</div>';
+
+      return '<div class="chart-wrapper">' +
+             titleHtml +
+             '<div class="chart-svg-container">' + svg + '<div class="svg-tooltip" id="svg-tooltip-' + cle + '"></div></div>' +
+             legend +
+             '</div>';
+    }
+
+    /* ============================================================
+       TOOLTIP SVG (survol des points)
+       ============================================================ */
+    document.addEventListener('mouseover', function (e) {
+      if (e.target && e.target.classList && e.target.classList.contains('chart-point')) {
+        const point = e.target;
+        const produitNom = point.getAttribute('data-produit');
+        const jour = point.getAttribute('data-jour');
+        const val = point.getAttribute('data-val');
+
+        // Trouver le conteneur parent
+        const container = point.closest('.chart-svg-container');
+        if (!container) return;
+
+        let tooltip = container.querySelector('.svg-tooltip');
+        if (!tooltip) {
+          tooltip = document.createElement('div');
+          tooltip.className = 'svg-tooltip';
+          container.appendChild(tooltip);
+        }
+
+        // Position relative au conteneur
+        const svg = container.querySelector('svg');
+        const rect = svg.getBoundingClientRect();
+        const containerRect = container.getBoundingClientRect();
+        const cx = parseFloat(point.getAttribute('cx'));
+        const cy = parseFloat(point.getAttribute('cy'));
+        const viewBox = svg.getAttribute('viewBox').split(' ').map(Number);
+        const vbW = viewBox[2];
+        const vbH = viewBox[3];
+
+        const pixelX = (cx / vbW) * rect.width;
+        const pixelY = (cy / vbH) * rect.height;
+
+        tooltip.innerHTML =
+          '<div class="tt-jour">Jour ' + jour + '</div>' +
+          '<div class="tt-row"><span class="tt-dot" style="background:' + point.getAttribute('fill') + ';"></span>' + echapperHtml(produitNom) + ' : ' + val + '</div>';
+
+        tooltip.style.left = pixelX + 'px';
+        tooltip.style.top = pixelY + 'px';
+        tooltip.classList.add('visible');
+      }
+    });
+
+    document.addEventListener('mouseout', function (e) {
+      if (e.target && e.target.classList && e.target.classList.contains('chart-point')) {
+        const container = e.target.closest('.chart-svg-container');
+        if (container) {
+          const tooltip = container.querySelector('.svg-tooltip');
+          if (tooltip) tooltip.classList.remove('visible');
+        }
+      }
+    });
+
     // Ouvre/ferme une carte de mois
     function toggleMois(cle) {
       const carte = document.getElementById('mois-' + cle);
@@ -2383,7 +2526,7 @@
       }
     }
 
-    // Ouvre/ferme la section repliable (évolution des ventes)
+    // Ouvre/ferme la section repliable
     function toggleCollapsible(cle) {
       const bloc = document.getElementById('collapsible-' + cle);
       if (bloc) {
