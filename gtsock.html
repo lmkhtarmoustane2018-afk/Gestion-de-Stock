@@ -1,0 +1,2155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>T.A.M.A — Gestion de Stock Agricole</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===================== RESET & VARIABLES ===================== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --vert-900: #1b4332;
+      --vert-800: #2d6a4f;
+      --vert-700: #40916c;
+      --vert-600: #52b788;
+      --vert-500: #74c69d;
+      --vert-100: #d8f3dc;
+      --vert-50: #f0faf4;
+      --blanc: #ffffff;
+      --gris-900: #1f2937;
+      --gris-700: #374151;
+      --gris-500: #6b7280;
+      --gris-400: #9ca3af;
+      --gris-200: #e5e7eb;
+      --gris-100: #f3f4f6;
+      --gris-50: #f9fafb;
+      --rouge: #dc2626;
+      --rouge-50: #fef2f2;
+      --orange: #ea580c;
+      --orange-50: #fff7ed;
+      --jaune: #ca8a04;
+      --jaune-50: #fefce8;
+      --bleu: #2563eb;
+      --bleu-50: #eff6ff;
+      --ombre-sm: 0 1px 2px rgba(0,0,0,.05);
+      --ombre: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px rgba(0,0,0,.06);
+      --ombre-md: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -1px rgba(0,0,0,.06);
+      --ombre-lg: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -2px rgba(0,0,0,.05);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --transition: all .2s ease;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      background: var(--gris-50);
+      color: var(--gris-900);
+      min-height: 100vh;
+      display: flex;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===================== SIDEBAR ===================== */
+    .sidebar {
+      width: 260px;
+      background: linear-gradient(180deg, var(--vert-900) 0%, var(--vert-800) 100%);
+      color: var(--blanc);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      height: 100vh;
+      left: 0;
+      top: 0;
+      z-index: 100;
+      transition: transform .3s ease;
+      box-shadow: 2px 0 12px rgba(0,0,0,.08);
+    }
+
+    .sidebar-logo {
+      padding: 24px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+
+    .logo-icon {
+      width: 46px;
+      height: 46px;
+      background: var(--vert-500);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      box-shadow: 0 4px 10px rgba(0,0,0,.2);
+      font-weight: 800;
+      color: var(--vert-900);
+      letter-spacing: -0.5px;
+    }
+
+    .logo-text h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--blanc);
+    }
+    .logo-text span {
+      font-size: .7rem;
+      color: var(--vert-500);
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 20px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: .92rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.8);
+      background: transparent;
+      border: none;
+      width: 100%;
+      text-align: left;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .nav-item:hover {
+      background: rgba(255,255,255,.08);
+      color: var(--blanc);
+    }
+
+    .nav-item.actif {
+      background: var(--vert-600);
+      color: var(--blanc);
+      box-shadow: 0 4px 12px rgba(0,0,0,.15);
+    }
+
+    .nav-item .icone {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .nav-item .badge-nav {
+      margin-left: auto;
+      background: rgba(255,255,255,.2);
+      color: var(--blanc);
+      font-size: .7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      min-width: 24px;
+      text-align: center;
+    }
+    .nav-item.actif .badge-nav {
+      background: rgba(0,0,0,.2);
+    }
+
+    .sidebar-footer {
+      padding: 16px 20px;
+      font-size: .72rem;
+      color: rgba(255,255,255,.5);
+      border-top: 1px solid rgba(255,255,255,.1);
+      line-height: 1.5;
+    }
+
+    /* ===================== BOUTON MENU MOBILE ===================== */
+    .menu-toggle {
+      display: none;
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 200;
+      background: var(--vert-800);
+      color: var(--blanc);
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      font-size: 22px;
+      cursor: pointer;
+      box-shadow: var(--ombre-md);
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.5);
+      z-index: 90;
+    }
+    .overlay.visible { display: block; }
+
+    /* ===================== CONTENU PRINCIPAL ===================== */
+    .main {
+      flex: 1;
+      margin-left: 260px;
+      padding: 24px 32px 40px;
+      min-width: 0;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .topbar h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gris-900);
+      letter-spacing: -.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .topbar .sous-titre {
+      font-size: .875rem;
+      color: var(--gris-500);
+      margin-top: 2px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* ===================== BANNIÈRE DE TITRE ===================== */
+    .title-banner {
+      background: linear-gradient(135deg, var(--vert-800) 0%, var(--vert-600) 100%);
+      color: var(--blanc);
+      padding: 26px 28px;
+      border-radius: var(--radius);
+      box-shadow: var(--ombre-md);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .title-banner::after {
+      content: '🌾';
+      position: absolute;
+      right: -10px;
+      bottom: -20px;
+      font-size: 120px;
+      opacity: .12;
+      pointer-events: none;
+      transform: rotate(-15deg);
+    }
+
+    .title-banner .banner-content {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      z-index: 1;
+    }
+
+    .title-banner .banner-icone {
+      width: 58px;
+      height: 58px;
+      background: rgba(255,255,255,.18);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      flex-shrink: 0;
+      backdrop-filter: blur(4px);
+    }
+
+    .title-banner h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--blanc);
+    }
+
+    .title-banner .banner-sous {
+      font-size: .88rem;
+      color: rgba(255,255,255,.85);
+      margin-top: 4px;
+    }
+
+    .title-banner .banner-date {
+      background: rgba(255,255,255,.18);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: .82rem;
+      font-weight: 500;
+      color: var(--blanc);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 1;
+      white-space: nowrap;
+    }
+
+    /* ===================== SECTIONS ===================== */
+    .section { display: none; animation: fadeIn .25s ease; }
+    .section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===================== CARTES STATS ===================== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: var(--blanc);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--ombre);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border: 1px solid var(--gris-200);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--ombre-lg);
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--vert-600);
+    }
+
+    .stat-card.alerte::before { background: var(--rouge); }
+    .stat-card.warning::before { background: var(--orange); }
+    .stat-card.info::before { background: var(--bleu); }
+
+    .stat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stat-titre {
+      font-size: .78rem;
+      color: var(--gris-500);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .stat-icone {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--vert-50);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .stat-card.alerte .stat-icone { background: var(--rouge-50); }
+    .stat-card.warning .stat-icone { background: var(--orange-50); }
+    .stat-card.info .stat-icone { background: var(--bleu-50); }
+
+    .stat-valeur {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gris-900);
+      letter-spacing: -.03em;
+      line-height: 1;
+    }
+
+    .stat-card.alerte .stat-valeur { color: var(--rouge); }
+
+    .stat-sous {
+      font-size: .78rem;
+      color: var(--gris-500);
+    }
+
+    /* ===================== BOUTONS ===================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: .88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: scale(.97); }
+
+    .btn-primaire {
+      background: var(--vert-700);
+      color: var(--blanc);
+      box-shadow: 0 2px 6px rgba(64,145,108,.3);
+    }
+    .btn-primaire:hover { background: var(--vert-800); }
+
+    .btn-secondaire {
+      background: var(--blanc);
+      color: var(--gris-700);
+      border: 1px solid var(--gris-200);
+    }
+    .btn-secondaire:hover { background: var(--gris-100); }
+
+    .btn-danger {
+      background: var(--rouge);
+      color: var(--blanc);
+    }
+    .btn-danger:hover { background: #b91c1c; }
+
+    .btn-warning {
+      background: var(--orange);
+      color: var(--blanc);
+    }
+    .btn-warning:hover { background: #c2410c; }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: .78rem;
+      gap: 5px;
+    }
+
+    .btn-icon {
+      padding: 7px 9px;
+      min-width: 32px;
+      justify-content: center;
+    }
+
+    /* ===================== FORMULAIRES ===================== */
+    .card {
+      background: var(--blanc);
+      border-radius: var(--radius);
+      box-shadow: var(--ombre);
+      border: 1px solid var(--gris-200);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--gris-200);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--gris-50);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card-header h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gris-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-body { padding: 22px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .champ { display: flex; flex-direction: column; gap: 6px; }
+
+    .champ label {
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--gris-700);
+    }
+
+    .champ label .requis { color: var(--rouge); }
+
+    input, select {
+      padding: 10px 12px;
+      border: 1px solid var(--gris-200);
+      border-radius: var(--radius-sm);
+      font-size: .9rem;
+      font-family: inherit;
+      color: var(--gris-900);
+      background: var(--blanc);
+      transition: var(--transition);
+      outline: none;
+      width: 100%;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--vert-600);
+      box-shadow: 0 0 0 3px rgba(82,183,136,.15);
+    }
+
+    input::placeholder { color: var(--gris-400); }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+
+    /* ===================== BARRE DE RECHERCHE ===================== */
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .search-box input { padding-left: 38px; }
+
+    .search-box .icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gris-400);
+      font-size: 16px;
+      pointer-events: none;
+    }
+
+    /* ===================== TABLEAUX ===================== */
+    .table-wrapper {
+      background: var(--blanc);
+      border-radius: var(--radius);
+      box-shadow: var(--ombre);
+      border: 1px solid var(--gris-200);
+      overflow: hidden;
+    }
+
+    .table-scroll { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+
+    thead {
+      background: var(--gris-50);
+      border-bottom: 2px solid var(--gris-200);
+    }
+
+    th {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: .75rem;
+      font-weight: 700;
+      color: var(--gris-500);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 13px 16px;
+      font-size: .87rem;
+      color: var(--gris-700);
+      border-bottom: 1px solid var(--gris-100);
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    tbody tr { transition: background .15s; }
+    tbody tr:hover { background: var(--vert-50); }
+
+    td strong { color: var(--gris-900); font-weight: 600; }
+
+    .cell-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    /* ===================== BADGES ===================== */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: .72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-ok { background: var(--vert-100); color: var(--vert-900); }
+    .badge-faible { background: var(--rouge-50); color: var(--rouge); }
+    .badge-entree { background: var(--bleu-50); color: var(--bleu); }
+    .badge-sortie { background: var(--jaune-50); color: var(--jaune); }
+    .badge-cat {
+      background: var(--gris-100);
+      color: var(--gris-700);
+      font-weight: 600;
+    }
+
+    .badge-famille-legumes { background: #dcfce7; color: #166534; }
+    .badge-famille-fruits { background: #ffedd5; color: #9a3412; }
+    .badge-famille-cereales { background: #fef9c3; color: #854d0e; }
+    .badge-famille-tubercules { background: #f3e8ff; color: #6b21a8; }
+    .badge-famille-legumineuses { background: #e0f2fe; color: #075985; }
+    .badge-famille-oleagineux { background: #fce7f3; color: #9d174d; }
+    .badge-famille-autres { background: var(--gris-100); color: var(--gris-700); }
+
+    .badge-unite {
+      background: var(--gris-100);
+      color: var(--gris-700);
+      font-weight: 600;
+      font-size: .7rem;
+      padding: 3px 8px;
+    }
+
+    .badge-regle { background: var(--vert-100); color: var(--vert-900); }
+    .badge-non-regle { background: var(--rouge-50); color: var(--rouge); }
+
+    .stock-valeur {
+      font-weight: 700;
+      color: var(--vert-800);
+      font-size: .92rem;
+    }
+
+    .prix-valeur {
+      font-weight: 600;
+      color: var(--gris-900);
+    }
+
+    /* ===================== MESSAGES ===================== */
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 360px;
+    }
+
+    .toast {
+      background: var(--blanc);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      box-shadow: var(--ombre-lg);
+      border-left: 4px solid var(--vert-600);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: .87rem;
+      color: var(--gris-700);
+      animation: slideIn .3s ease;
+      border: 1px solid var(--gris-200);
+    }
+
+    .toast.erreur { border-left-color: var(--rouge); }
+    .toast.avertissement { border-left-color: var(--orange); }
+
+    .toast .toast-icone { font-size: 18px; flex-shrink: 0; }
+    .toast .toast-texte { flex: 1; line-height: 1.4; }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ===================== ÉTAT VIDE ===================== */
+    .vide {
+      text-align: center;
+      padding: 50px 20px;
+      color: var(--gris-400);
+    }
+    .vide .vide-icone { font-size: 42px; margin-bottom: 10px; }
+    .vide p { font-size: .9rem; }
+
+    /* ===================== TABLEAU DÉTAIL ===================== */
+    .table-summary {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 14px 22px;
+      background: var(--vert-50);
+      border-bottom: 1px solid var(--gris-200);
+      font-size: .85rem;
+    }
+
+    .table-summary .item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--gris-700);
+    }
+
+    .table-summary .item strong {
+      color: var(--vert-800);
+      font-weight: 700;
+    }
+
+    /* ===================== HISTORIQUE PAR MOIS ===================== */
+    .month-card {
+      background: var(--blanc);
+      border-radius: var(--radius);
+      box-shadow: var(--ombre);
+      border: 1px solid var(--gris-200);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .month-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px;
+      background: linear-gradient(135deg, var(--vert-800) 0%, var(--vert-600) 100%);
+      color: var(--blanc);
+      gap: 16px;
+      flex-wrap: wrap;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .month-header .month-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .month-header .month-icone {
+      width: 44px;
+      height: 44px;
+      background: rgba(255,255,255,.2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .month-header h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--blanc);
+    }
+
+    .month-header .month-sub {
+      font-size: .8rem;
+      color: rgba(255,255,255,.85);
+      margin-top: 2px;
+    }
+
+    .month-header .month-chevron {
+      font-size: 18px;
+      transition: transform .25s;
+      background: rgba(255,255,255,.2);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .month-card.collapsed .month-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .month-body {
+      padding: 0;
+      transition: max-height .35s ease;
+      overflow: hidden;
+    }
+
+    .month-card.collapsed .month-body {
+      display: none;
+    }
+
+    .month-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      padding: 20px 22px;
+      background: var(--vert-50);
+      border-bottom: 1px solid var(--gris-200);
+    }
+
+    .month-stat {
+      background: var(--blanc);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      border: 1px solid var(--gris-200);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .month-stat .ms-label {
+      font-size: .7rem;
+      color: var(--gris-500);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .month-stat .ms-value {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--gris-900);
+      letter-spacing: -.02em;
+    }
+
+    .month-stat.entree .ms-value { color: var(--bleu); }
+    .month-stat.sortie .ms-value { color: var(--jaune); }
+    .month-stat.ventes .ms-value { color: var(--vert-800); }
+    .month-stat.ops .ms-value { color: var(--gris-700); }
+
+    .month-subtitle {
+      padding: 16px 22px 8px;
+      font-size: .85rem;
+      font-weight: 700;
+      color: var(--gris-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .month-body .table-wrapper {
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      margin-bottom: 0;
+    }
+
+    .month-body .table-wrapper + .month-subtitle {
+      border-top: 1px solid var(--gris-200);
+      margin-top: 8px;
+    }
+
+    /* Barre de progression ventes */
+    .vente-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .vente-bar .bar-bg {
+      flex: 1;
+      height: 8px;
+      background: var(--gris-100);
+      border-radius: 4px;
+      overflow: hidden;
+      min-width: 60px;
+    }
+
+    .vente-bar .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--vert-500), var(--vert-700));
+      border-radius: 4px;
+      transition: width .5s ease;
+    }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .menu-toggle { display: flex; align-items: center; justify-content: center; }
+      .main { margin-left: 0; padding: 70px 16px 30px; }
+      .topbar h2 { font-size: 1.25rem; }
+      .title-banner { padding: 20px; }
+      .title-banner h2 { font-size: 1.2rem; }
+      .title-banner .banner-icone { width: 46px; height: 46px; font-size: 24px; }
+      .title-banner .banner-date { width: 100%; justify-content: center; }
+      .stats-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+      .stat-valeur { font-size: 1.5rem; }
+      .stat-card { padding: 16px; }
+      .card-body { padding: 16px; }
+      .card-header { padding: 14px 16px; }
+      .month-header { padding: 14px 16px; }
+      .month-header h3 { font-size: 1rem; }
+      .month-stats { padding: 14px 16px; }
+    }
+
+    @media (max-width: 500px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stat-icone { width: 32px; height: 32px; font-size: 16px; }
+      .stat-valeur { font-size: 1.3rem; }
+      .toast-container { left: 12px; right: 12px; max-width: none; }
+      .title-banner .banner-content { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .month-stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== BOUTON MENU MOBILE ===================== -->
+  <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+  <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">TAMA</div>
+      <div class="logo-text">
+        <h1>T.A.M.A</h1>
+        <span>Gestion agricole</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item actif" id="nav-detail" onclick="afficherSection('detail')">
+        <span class="icone">📋</span>
+        <span>Détail articles</span>
+      </button>
+      <button class="nav-item" id="nav-produits" onclick="afficherSection('produits')">
+        <span class="icone">📦</span>
+        <span>Produits</span>
+        <span class="badge-nav" id="badge-produits">0</span>
+      </button>
+      <button class="nav-item" id="nav-mouvements" onclick="afficherSection('mouvements')">
+        <span class="icone">🔄</span>
+        <span>Entrées / Sorties</span>
+      </button>
+      <button class="nav-item" id="nav-historique" onclick="afficherSection('historique')">
+        <span class="icone">📜</span>
+        <span>Historique</span>
+        <span class="badge-nav" id="badge-historique">0</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      T.A.M.A — Gestion agricole<br>
+      Données sauvegardées localement.
+    </div>
+  </aside>
+
+  <!-- ===================== CONTENU PRINCIPAL ===================== -->
+  <main class="main">
+
+    <!-- ===================== SECTION DÉTAIL ===================== -->
+    <section id="section-detail" class="section active">
+
+      <div class="title-banner">
+        <div class="banner-content">
+          <div class="banner-icone">📋</div>
+          <div>
+            <h2>Détail des articles par famille</h2>
+            <div class="banner-sous">Chaque article avec sa famille, son unité, sa quantité et son prix</div>
+          </div>
+        </div>
+        <div class="banner-date" id="date-du-jour">📅 —</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-titre">Total articles</span>
+            <div class="stat-icone">📦</div>
+          </div>
+          <div class="stat-valeur" id="stat-total-produits">0</div>
+          <div class="stat-sous">Références enregistrées</div>
+        </div>
+
+        <div class="stat-card info">
+          <div class="stat-header">
+            <span class="stat-titre">Quantité totale</span>
+            <div class="stat-icone">⚖️</div>
+          </div>
+          <div class="stat-valeur" id="stat-quantite-totale">0</div>
+          <div class="stat-sous">Toutes unités confondues</div>
+        </div>
+
+        <div class="stat-card alerte" id="carte-alertes">
+          <div class="stat-header">
+            <span class="stat-titre">Stock faible</span>
+            <div class="stat-icone">⚠️</div>
+          </div>
+          <div class="stat-valeur" id="stat-stock-faible">0</div>
+          <div class="stat-sous">Articles sous le seuil</div>
+        </div>
+
+        <div class="stat-card warning">
+          <div class="stat-header">
+            <span class="stat-titre">Valeur du stock</span>
+            <div class="stat-icone">💰</div>
+          </div>
+          <div class="stat-valeur" id="stat-valeur-stock">0 DH</div>
+          <div class="stat-sous">Valeur totale estimée</div>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <div class="table-summary">
+          <div class="item">📦 <strong id="summary-nb-produits">0 articles</strong></div>
+          <div class="item">⚖️ <strong id="summary-quantite-totale">0</strong> en stock</div>
+          <div class="item">💰 <strong id="summary-valeur-totale">0 DH</strong> valeur totale</div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Article</th>
+                <th>Famille</th>
+                <th>Unité</th>
+                <th>Quantité restante</th>
+                <th>Prix / unité</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody id="corps-detail"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION PRODUITS ===================== -->
+    <section id="section-produits" class="section">
+      <div class="topbar">
+        <div>
+          <h2>📦 Gestion des produits</h2>
+          <div class="sous-titre">Ajoutez, modifiez ou supprimez vos produits agricoles</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 id="titre-form-produit">➕ Ajouter un produit</h3>
+        </div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="champ">
+              <label>Nom du produit <span class="requis">*</span></label>
+              <input type="text" id="prod-nom" placeholder="Ex : Tomate">
+            </div>
+            <div class="champ">
+              <label>Famille <span class="requis">*</span></label>
+              <select id="prod-categorie">
+                <option value="">-- Choisir --</option>
+                <option value="Légumes">Légumes</option>
+                <option value="Fruits">Fruits</option>
+                <option value="Céréales">Céréales</option>
+                <option value="Tubercules">Tubercules</option>
+                <option value="Légumineuses">Légumineuses</option>
+                <option value="Oléagineux">Oléagineux</option>
+                <option value="Autres">Autres</option>
+              </select>
+            </div>
+            <div class="champ">
+              <label>Unité de mesure <span class="requis">*</span></label>
+              <select id="prod-unite">
+                <option value="kg">Kilogramme (kg)</option>
+                <option value="tonne">Tonne (t)</option>
+                <option value="quintal">Quintal (q)</option>
+                <option value="litre">Litre (L)</option>
+                <option value="m2">Mètre carré (m²)</option>
+                <option value="unite">Unité</option>
+                <option value="caisse">Caisse</option>
+                <option value="sac">Sac</option>
+              </select>
+            </div>
+            <div class="champ">
+              <label>Quantité en stock <span class="requis">*</span></label>
+              <input type="number" id="prod-quantite" min="0" step="0.1" placeholder="Ex : 500">
+            </div>
+            <div class="champ">
+              <label>Seuil d'alerte</label>
+              <input type="number" id="prod-seuil" min="0" step="0.1" value="50" placeholder="Ex : 50">
+            </div>
+            <div class="champ">
+              <label>Date d'entrée</label>
+              <input type="date" id="prod-date-entree">
+            </div>
+            <div class="champ">
+              <label>Date de sortie prévue</label>
+              <input type="date" id="prod-date-sortie">
+            </div>
+            <div class="champ">
+              <label>Prix par unité (DH) <span class="requis">*</span></label>
+              <input type="number" id="prod-prix" min="0" step="0.01" placeholder="Ex : 8.5">
+            </div>
+            <div class="champ">
+              <label>Fournisseur</label>
+              <input type="text" id="prod-fournisseur" placeholder="Ex : Ferme Atlas">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primaire" id="btn-sauvegarder-produit" onclick="sauvegarderProduit()">💾 Ajouter le produit</button>
+            <button class="btn btn-secondaire" id="btn-annuler-produit" onclick="reinitialiserFormulaireProduit()" style="display:none;">✖ Annuler</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <span class="icon">🔍</span>
+          <input type="text" id="recherche-produit" placeholder="Rechercher un produit par son nom..." oninput="afficherProduits()">
+        </div>
+        <button class="btn btn-secondaire" onclick="document.getElementById('recherche-produit').value='';afficherProduits();">Réinitialiser</button>
+      </div>
+
+      <div class="table-wrapper">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Produit</th>
+                <th>Famille</th>
+                <th>Unité</th>
+                <th>Stock</th>
+                <th>Prix/unité</th>
+                <th>Fournisseur</th>
+                <th>Entrée</th>
+                <th>Sortie</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="corps-produits"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION MOUVEMENTS ===================== -->
+    <section id="section-mouvements" class="section">
+      <div class="topbar">
+        <div>
+          <h2>🔄 Entrées et sorties</h2>
+          <div class="sous-titre">Enregistrez les mouvements avec BL, client et règlement</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>🔄 Enregistrer un mouvement</h3>
+        </div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="champ">
+              <label>Produit <span class="requis">*</span></label>
+              <select id="mvt-produit"></select>
+            </div>
+            <div class="champ">
+              <label>Type de mouvement <span class="requis">*</span></label>
+              <select id="mvt-type">
+                <option value="entree">⬇️ Entrée (ajout de stock)</option>
+                <option value="sortie">⬆️ Sortie (retrait de stock)</option>
+              </select>
+            </div>
+            <div class="champ">
+              <label>Quantité <span class="requis">*</span></label>
+              <input type="number" id="mvt-quantite" min="0.1" step="0.1" placeholder="Ex : 100">
+            </div>
+            <div class="champ">
+              <label>Date de l'opération</label>
+              <input type="date" id="mvt-date">
+            </div>
+            <div class="champ">
+              <label>Numéro de BL</label>
+              <input type="text" id="mvt-bl" placeholder="Ex : BL-2025-001">
+            </div>
+            <div class="champ">
+              <label>Nom du client</label>
+              <input type="text" id="mvt-client" placeholder="Ex : Marché Central">
+            </div>
+            <div class="champ">
+              <label>Règlement <span class="requis">*</span></label>
+              <select id="mvt-regle">
+                <option value="non">❌ Non réglé</option>
+                <option value="oui">✅ Réglé</option>
+              </select>
+            </div>
+            <div class="champ">
+              <label>Note (facultatif)</label>
+              <input type="text" id="mvt-note" placeholder="Ex : Récolte matin">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primaire" onclick="enregistrerMouvement()">✅ Enregistrer le mouvement</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Produit</th>
+                <th>Famille</th>
+                <th>Unité</th>
+                <th>Stock actuel</th>
+                <th>Seuil d'alerte</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody id="corps-stocks-mouvements"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION HISTORIQUE ===================== -->
+    <section id="section-historique" class="section">
+      <div class="topbar">
+        <div>
+          <h2>📜 Historique des opérations</h2>
+          <div class="sous-titre">Résumé mensuel des ventes et des opérations</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <span class="icon">🔍</span>
+          <input type="text" id="recherche-historique" placeholder="Filtrer par produit, client ou BL..." oninput="afficherHistorique()">
+        </div>
+        <select id="filtre-type-historique" onchange="afficherHistorique()" style="max-width:180px;">
+          <option value="tous">Tous les types</option>
+          <option value="entree">Entrées uniquement</option>
+          <option value="sortie">Sorties uniquement</option>
+        </select>
+        <select id="filtre-regle-historique" onchange="afficherHistorique()" style="max-width:180px;">
+          <option value="tous">Tous règlements</option>
+          <option value="oui">Réglé</option>
+          <option value="non">Non réglé</option>
+        </select>
+      </div>
+
+      <div id="zone-historique-mois"></div>
+    </section>
+
+  </main>
+
+  <!-- ===================== TOASTS ===================== -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    /* ============================================================
+       VARIABLES GLOBALES
+       ============================================================ */
+    let produits = [];
+    let historique = [];
+    let idProduitEnEdition = null;
+
+    const CLE_PRODUITS = 'tama_produits';
+    const CLE_HISTORIQUE = 'tama_historique';
+    const CLE_VERSION = 'tama_version';
+    const VERSION = '1';
+
+    const NOMS_MOIS = [
+      'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
+      'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'
+    ];
+
+    /* ============================================================
+       INITIALISATION
+       ============================================================ */
+    window.addEventListener('DOMContentLoaded', function () {
+      chargerDonnees();
+      initialiserDatesParDefaut();
+      afficherDateDuJour();
+      afficherTout();
+    });
+
+    function chargerDonnees() {
+      const versionSauvee = localStorage.getItem(CLE_VERSION);
+      if (versionSauvee !== VERSION) {
+        localStorage.removeItem(CLE_PRODUITS);
+        localStorage.removeItem(CLE_HISTORIQUE);
+        localStorage.setItem(CLE_VERSION, VERSION);
+      }
+
+      const produitsSauvegardes = localStorage.getItem(CLE_PRODUITS);
+      const historiqueSauvegarde = localStorage.getItem(CLE_HISTORIQUE);
+
+      if (produitsSauvegardes) {
+        produits = JSON.parse(produitsSauvegardes);
+      } else {
+        produits = genererExemplesProduits();
+      }
+
+      if (historiqueSauvegarde) {
+        historique = JSON.parse(historiqueSauvegarde);
+      } else {
+        historique = genererExemplesHistorique();
+      }
+
+      sauvegarderDonnees();
+    }
+
+    function sauvegarderDonnees() {
+      localStorage.setItem(CLE_PRODUITS, JSON.stringify(produits));
+      localStorage.setItem(CLE_HISTORIQUE, JSON.stringify(historique));
+    }
+
+    function genererId() {
+      return Date.now().toString(36) + Math.random().toString(36).substr(2, 5);
+    }
+
+    function initialiserDatesParDefaut() {
+      const aujourdhui = new Date().toISOString().split('T')[0];
+      document.getElementById('prod-date-entree').value = aujourdhui;
+      document.getElementById('mvt-date').value = aujourdhui;
+    }
+
+    function afficherDateDuJour() {
+      const options = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+      const date = new Date().toLocaleDateString('fr-FR', options);
+      document.getElementById('date-du-jour').textContent = '📅 ' + date;
+    }
+
+    /* ============================================================
+       LIBELLÉS D'UNITÉS
+       ============================================================ */
+    function libelleUnite(unite) {
+      const map = {
+        'kg': 'kg',
+        'tonne': 't',
+        'quintal': 'q',
+        'litre': 'L',
+        'm2': 'm²',
+        'unite': 'unité',
+        'caisse': 'caisse',
+        'sac': 'sac'
+      };
+      return map[unite] || unite || 'kg';
+    }
+
+    /* ============================================================
+       60 PRODUITS AGRICOLES D'EXEMPLE (avec unité)
+       ============================================================ */
+    function genererExemplesProduits() {
+      const catalogue = [
+        // Légumes (18)
+        ['Tomate', 'Légumes', 8.5, 'kg'],
+        ['Poivron', 'Légumes', 12.0, 'kg'],
+        ['Courgette', 'Légumes', 6.0, 'kg'],
+        ['Aubergine', 'Légumes', 7.5, 'kg'],
+        ['Carotte', 'Légumes', 4.5, 'kg'],
+        ['Pomme de terre', 'Légumes', 3.5, 'kg'],
+        ['Oignon', 'Légumes', 4.0, 'kg'],
+        ['Ail', 'Légumes', 15.0, 'kg'],
+        ['Concombre', 'Légumes', 5.5, 'kg'],
+        ['Laitue', 'Légumes', 6.5, 'unite'],
+        ['Épinard', 'Légumes', 9.0, 'kg'],
+        ['Chou-fleur', 'Légumes', 7.0, 'unite'],
+        ['Brocoli', 'Légumes', 11.0, 'kg'],
+        ['Haricot vert', 'Légumes', 14.0, 'kg'],
+        ['Petit pois', 'Légumes', 13.0, 'kg'],
+        ['Piment', 'Légumes', 10.0, 'kg'],
+        ['Betterave', 'Légumes', 5.0, 'kg'],
+        ['Navet', 'Légumes', 4.0, 'kg'],
+
+        // Fruits (16)
+        ['Orange', 'Fruits', 7.0, 'kg'],
+        ['Citron', 'Fruits', 9.5, 'kg'],
+        ['Pomme', 'Fruits', 8.0, 'kg'],
+        ['Poire', 'Fruits', 9.0, 'kg'],
+        ['Banane', 'Fruits', 6.5, 'kg'],
+        ['Fraise', 'Fruits', 18.0, 'caisse'],
+        ['Raisin', 'Fruits', 12.5, 'kg'],
+        ['Pastèque', 'Fruits', 4.0, 'unite'],
+        ['Melon', 'Fruits', 7.5, 'unite'],
+        ['Pêche', 'Fruits', 10.5, 'kg'],
+        ['Abricot', 'Fruits', 11.0, 'kg'],
+        ['Prune', 'Fruits', 9.5, 'kg'],
+        ['Kiwi', 'Fruits', 13.0, 'kg'],
+        ['Grenade', 'Fruits', 12.0, 'kg'],
+        ['Datte', 'Fruits', 25.0, 'kg'],
+        ['Figue', 'Fruits', 14.5, 'kg'],
+
+        // Céréales (10)
+        ['Blé tendre', 'Céréales', 3.2, 'tonne'],
+        ['Blé dur', 'Céréales', 3.8, 'tonne'],
+        ['Orge', 'Céréales', 2.8, 'tonne'],
+        ['Maïs', 'Céréales', 2.5, 'tonne'],
+        ['Riz', 'Céréales', 9.0, 'kg'],
+        ['Avoine', 'Céréales', 3.0, 'tonne'],
+        ['Seigle', 'Céréales', 2.9, 'tonne'],
+        ['Sorgho', 'Céréales', 2.6, 'tonne'],
+        ['Millet', 'Céréales', 3.5, 'kg'],
+        ['Quinoa', 'Céréales', 22.0, 'kg'],
+
+        // Tubercules (6)
+        ['Patate douce', 'Tubercules', 5.5, 'kg'],
+        ['Manioc', 'Tubercules', 4.2, 'kg'],
+        ['Ignames', 'Tubercules', 6.0, 'kg'],
+        ['Taro', 'Tubercules', 7.0, 'kg'],
+        ['Topinambour', 'Tubercules', 8.0, 'kg'],
+        ['Rutabaga', 'Tubercules', 5.0, 'kg'],
+
+        // Légumineuses (6)
+        ['Lentille', 'Légumineuses', 14.0, 'sac'],
+        ['Pois chiche', 'Légumineuses', 11.0, 'sac'],
+        ['Haricot sec', 'Légumineuses', 12.0, 'sac'],
+        ['Fève', 'Légumineuses', 10.0, 'kg'],
+        ['Lupin', 'Légumineuses', 8.5, 'kg'],
+        ['Soja', 'Légumineuses', 9.5, 'kg'],
+
+        // Oléagineux (4)
+        ['Tournesol', 'Oléagineux', 6.0, 'litre'],
+        ['Colza', 'Oléagineux', 5.5, 'litre'],
+        ['Sésame', 'Oléagineux', 18.0, 'kg'],
+        ['Arachide', 'Oléagineux', 13.0, 'sac']
+      ];
+
+      const fournisseurs = [
+        'Ferme Atlas', 'Coopérative Souss', 'Vergers du Nord',
+        'AgriPlus', 'Domaine El Baraka', 'Coopérative Loukkos',
+        'Ferme Al Amal', 'Société AgroSud', 'Groupement Doukkala'
+      ];
+
+      const produitsGeneres = [];
+      const dateBase = new Date();
+
+      catalogue.forEach(function (item, index) {
+        const nom = item[0];
+        const categorie = item[1];
+        const prix = item[2];
+        const unite = item[3];
+
+        let quantite;
+        let seuil;
+        const cas = index % 7;
+        if (cas === 0) {
+          seuil = 60;
+          quantite = Math.floor(Math.random() * 40) + 10;
+        } else if (cas === 1) {
+          seuil = 80;
+          quantite = Math.floor(Math.random() * 30) + 5;
+        } else {
+          seuil = 50;
+          quantite = Math.floor(Math.random() * 800) + 100;
+        }
+
+        const dateEntree = new Date(dateBase);
+        dateEntree.setDate(dateBase.getDate() - (index % 60 + 5));
+        const dateSortie = new Date(dateBase);
+        dateSortie.setDate(dateBase.getDate() + (index % 90 + 15));
+
+        produitsGeneres.push({
+          id: genererId(),
+          nom: nom,
+          categorie: categorie,
+          unite: unite,
+          quantite: quantite,
+          seuil: seuil,
+          dateEntree: dateEntree.toISOString().split('T')[0],
+          dateSortie: dateSortie.toISOString().split('T')[0],
+          prix: prix,
+          fournisseur: fournisseurs[index % fournisseurs.length]
+        });
+      });
+
+      return produitsGeneres;
+    }
+
+    /* ============================================================
+       HISTORIQUE D'EXEMPLE (réparti sur 6 mois)
+       ============================================================ */
+    function genererExemplesHistorique() {
+      const exemples = [];
+      const dateBase = new Date();
+
+      const clients = [
+        'Marché Central', 'Grossiste Atlas', 'Supermarché Carrefour',
+        'Restaurant Le Jardin', 'Hôtel Palmier', 'Client Particulier',
+        'Export Europe', 'Coopérative Locale', 'Épicerie du Coin'
+      ];
+
+      for (let i = 0; i < 90; i++) {
+        const produit = produits[i % produits.length];
+        if (!produit) continue;
+
+        const type = i % 3 === 0 ? 'sortie' : 'entree';
+        const quantite = Math.floor(Math.random() * 200) + 20;
+
+        const date = new Date(dateBase);
+        const moisAleatoire = Math.floor(Math.random() * 6);
+        date.setMonth(dateBase.getMonth() - moisAleatoire);
+        date.setDate(Math.floor(Math.random() * 28) + 1);
+
+        const notes = {
+          entree: ['Récolte matin', 'Livraison ferme', 'Réapprovisionnement', 'Récolte du jour', 'Stock initial'],
+          sortie: ['Commande marché', 'Vente grossiste', 'Livraison client', 'Vente détail', 'Export']
+        };
+        const noteList = notes[type];
+        const note = noteList[i % noteList.length];
+
+        const numBL = 'BL-' + date.getFullYear() + '-' + String(i + 1).padStart(4, '0');
+
+        exemples.push({
+          id: genererId(),
+          produitNom: produit.nom,
+          type: type,
+          quantite: quantite,
+          unite: produit.unite,
+          date: date.toISOString().split('T')[0],
+          numBL: numBL,
+          client: clients[i % clients.length],
+          regle: i % 4 === 0 ? 'non' : 'oui',
+          note: note
+        });
+      }
+
+      exemples.sort(function (a, b) {
+        return new Date(b.date) - new Date(a.date);
+      });
+
+      return exemples;
+    }
+
+    /* ============================================================
+       NAVIGATION
+       ============================================================ */
+    function afficherSection(nom) {
+      document.querySelectorAll('.section').forEach(function (sec) {
+        sec.classList.remove('active');
+      });
+      document.getElementById('section-' + nom).classList.add('active');
+
+      document.querySelectorAll('.nav-item').forEach(function (btn) {
+        btn.classList.remove('actif');
+      });
+      document.getElementById('nav-' + nom).classList.add('actif');
+
+      if (window.innerWidth <= 900) {
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('overlay').classList.remove('visible');
+      }
+
+      afficherTout();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('visible');
+    }
+
+    /* ============================================================
+       TOASTS
+       ============================================================ */
+    function afficherMessage(texte, type) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'toast ' + (type || 'succes');
+
+      let icone = '✅';
+      if (type === 'erreur') icone = '❌';
+      else if (type === 'avertissement') icone = '⚠️';
+
+      toast.innerHTML = '<span class="toast-icone">' + icone + '</span><span class="toast-texte">' + echapperHtml(texte) + '</span>';
+      container.appendChild(toast);
+
+      setTimeout(function () {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(30px)';
+        toast.style.transition = 'all .3s';
+        setTimeout(function () {
+          if (toast.parentNode) toast.parentNode.removeChild(toast);
+        }, 300);
+      }, 4000);
+    }
+
+    /* ============================================================
+       AFFICHAGE GLOBAL
+       ============================================================ */
+    function afficherTout() {
+      afficherDetail();
+      afficherProduits();
+      afficherSelecteurProduits();
+      afficherStocksMouvements();
+      afficherHistorique();
+      mettreAJourBadges();
+    }
+
+    function mettreAJourBadges() {
+      document.getElementById('badge-produits').textContent = produits.length;
+      document.getElementById('badge-historique').textContent = historique.length;
+    }
+
+    /* ============================================================
+       SECTION DÉTAIL
+       ============================================================ */
+    function afficherDetail() {
+      const totalProduits = produits.length;
+      const quantiteTotale = produits.reduce(function (s, p) { return s + Number(p.quantite); }, 0);
+      const produitsFaibles = produits.filter(function (p) { return Number(p.quantite) <= Number(p.seuil); });
+      const valeurTotale = produits.reduce(function (s, p) { return s + (Number(p.quantite) * Number(p.prix)); }, 0);
+
+      document.getElementById('stat-total-produits').textContent = totalProduits;
+      document.getElementById('stat-quantite-totale').textContent = quantiteTotale.toFixed(0);
+      document.getElementById('stat-stock-faible').textContent = produitsFaibles.length;
+      document.getElementById('stat-valeur-stock').textContent = valeurTotale.toFixed(0) + ' DH';
+
+      const carteAlertes = document.getElementById('carte-alertes');
+      carteAlertes.classList.toggle('alerte', produitsFaibles.length > 0);
+
+      document.getElementById('summary-nb-produits').textContent = produits.length + ' articles';
+      document.getElementById('summary-quantite-totale').textContent = quantiteTotale.toFixed(0);
+      document.getElementById('summary-valeur-totale').textContent = valeurTotale.toFixed(0) + ' DH';
+
+      const corps = document.getElementById('corps-detail');
+
+      if (produits.length === 0) {
+        corps.innerHTML = '<tr><td colspan="6"><div class="vide"><div class="vide-icone">📦</div><p>Aucun article enregistré.</p></div></td></tr>';
+        return;
+      }
+
+      const listeTriee = produits.slice().sort(function (a, b) {
+        if (a.categorie !== b.categorie) return a.categorie.localeCompare(b.categorie);
+        return a.nom.localeCompare(b.nom);
+      });
+
+      let html = '';
+      listeTriee.forEach(function (p) {
+        const enAlerte = Number(p.quantite) <= Number(p.seuil);
+        const statut = enAlerte
+          ? '<span class="badge badge-faible">⚠️ Faible</span>'
+          : '<span class="badge badge-ok">✅ Disponible</span>';
+        const classeFamille = getClasseFamille(p.categorie);
+        const u = libelleUnite(p.unite);
+
+        html += '<tr>';
+        html += '<td><strong>' + echapperHtml(p.nom) + '</strong></td>';
+        html += '<td><span class="badge ' + classeFamille + '">' + echapperHtml(p.categorie) + '</span></td>';
+        html += '<td><span class="badge badge-unite">' + echapperHtml(u) + '</span></td>';
+        html += '<td><span class="stock-valeur">' + Number(p.quantite).toFixed(1) + ' ' + echapperHtml(u) + '</span></td>';
+        html += '<td><span class="prix-valeur">' + Number(p.prix).toFixed(2) + ' DH</span></td>';
+        html += '<td>' + statut + '</td>';
+        html += '</tr>';
+      });
+
+      corps.innerHTML = html;
+    }
+
+    function getClasseFamille(categorie) {
+      const map = {
+        'Légumes': 'badge-famille-legumes',
+        'Fruits': 'badge-famille-fruits',
+        'Céréales': 'badge-famille-cereales',
+        'Tubercules': 'badge-famille-tubercules',
+        'Légumineuses': 'badge-famille-legumineuses',
+        'Oléagineux': 'badge-famille-oleagineux'
+      };
+      return map[categorie] || 'badge-famille-autres';
+    }
+
+    /* ============================================================
+       PRODUITS
+       ============================================================ */
+    function afficherProduits() {
+      const recherche = document.getElementById('recherche-produit').value.trim().toLowerCase();
+      const corps = document.getElementById('corps-produits');
+
+      let liste = produits;
+      if (recherche !== '') {
+        liste = produits.filter(function (p) { return p.nom.toLowerCase().includes(recherche); });
+      }
+
+      if (liste.length === 0) {
+        corps.innerHTML = '<tr><td colspan="10"><div class="vide"><div class="vide-icone">🔍</div><p>Aucun produit trouvé.</p></div></td></tr>';
+        return;
+      }
+
+      let html = '';
+      liste.forEach(function (p) {
+        const enAlerte = Number(p.quantite) <= Number(p.seuil);
+        const statut = enAlerte
+          ? '<span class="badge badge-faible">⚠️ Faible</span>'
+          : '<span class="badge badge-ok">✅ Disponible</span>';
+        const classeFamille = getClasseFamille(p.categorie);
+        const u = libelleUnite(p.unite);
+
+        html += '<tr>';
+        html += '<td><strong>' + echapperHtml(p.nom) + '</strong></td>';
+        html += '<td><span class="badge ' + classeFamille + '">' + echapperHtml(p.categorie) + '</span></td>';
+        html += '<td><span class="badge badge-unite">' + echapperHtml(u) + '</span></td>';
+        html += '<td><span class="stock-valeur">' + Number(p.quantite).toFixed(1) + '</span></td>';
+        html += '<td>' + Number(p.prix).toFixed(2) + ' DH</td>';
+        html += '<td>' + echapperHtml(p.fournisseur || '-') + '</td>';
+        html += '<td>' + (p.dateEntree || '-') + '</td>';
+        html += '<td>' + (p.dateSortie || '-') + '</td>';
+        html += '<td>' + statut + '</td>';
+        html += '<td><div class="cell-actions">';
+        html += '<button class="btn btn-warning btn-sm btn-icon" title="Modifier" onclick="modifierProduit(\'' + p.id + '\')">✏️</button>';
+        html += '<button class="btn btn-danger btn-sm btn-icon" title="Supprimer" onclick="supprimerProduit(\'' + p.id + '\')">🗑️</button>';
+        html += '</div></td>';
+        html += '</tr>';
+      });
+
+      corps.innerHTML = html;
+    }
+
+    function sauvegarderProduit() {
+      const nom = document.getElementById('prod-nom').value.trim();
+      const categorie = document.getElementById('prod-categorie').value;
+      const unite = document.getElementById('prod-unite').value;
+      const quantite = parseFloat(document.getElementById('prod-quantite').value);
+      const seuil = parseFloat(document.getElementById('prod-seuil').value) || 0;
+      const dateEntree = document.getElementById('prod-date-entree').value;
+      const dateSortie = document.getElementById('prod-date-sortie').value;
+      const prix = parseFloat(document.getElementById('prod-prix').value);
+      const fournisseur = document.getElementById('prod-fournisseur').value.trim();
+
+      if (nom === '' || categorie === '' || isNaN(quantite) || quantite < 0 || isNaN(prix) || prix < 0) {
+        afficherMessage('Veuillez remplir correctement tous les champs obligatoires (*).', 'erreur');
+        return;
+      }
+
+      if (idProduitEnEdition === null) {
+        produits.push({
+          id: genererId(),
+          nom: nom, categorie: categorie, unite: unite,
+          quantite: quantite, seuil: seuil,
+          dateEntree: dateEntree, dateSortie: dateSortie,
+          prix: prix, fournisseur: fournisseur
+        });
+        afficherMessage('Produit « ' + nom + ' » ajouté avec succès.', 'succes');
+      } else {
+        const produit = produits.find(function (p) { return p.id === idProduitEnEdition; });
+        if (produit) {
+          produit.nom = nom;
+          produit.categorie = categorie;
+          produit.unite = unite;
+          produit.quantite = quantite;
+          produit.seuil = seuil;
+          produit.dateEntree = dateEntree;
+          produit.dateSortie = dateSortie;
+          produit.prix = prix;
+          produit.fournisseur = fournisseur;
+          afficherMessage('Produit « ' + nom + ' » modifié avec succès.', 'succes');
+        }
+      }
+
+      sauvegarderDonnees();
+      reinitialiserFormulaireProduit();
+      afficherTout();
+    }
+
+    function modifierProduit(id) {
+      const produit = produits.find(function (p) { return p.id === id; });
+      if (!produit) return;
+
+      idProduitEnEdition = id;
+
+      document.getElementById('prod-nom').value = produit.nom;
+      document.getElementById('prod-categorie').value = produit.categorie;
+      document.getElementById('prod-unite').value = produit.unite || 'kg';
+      document.getElementById('prod-quantite').value = produit.quantite;
+      document.getElementById('prod-seuil').value = produit.seuil;
+      document.getElementById('prod-date-entree').value = produit.dateEntree || '';
+      document.getElementById('prod-date-sortie').value = produit.dateSortie || '';
+      document.getElementById('prod-prix').value = produit.prix;
+      document.getElementById('prod-fournisseur').value = produit.fournisseur || '';
+
+      document.getElementById('titre-form-produit').textContent = '✏️ Modifier le produit';
+      document.getElementById('btn-sauvegarder-produit').textContent = '💾 Enregistrer les modifications';
+      document.getElementById('btn-annuler-produit').style.display = 'inline-flex';
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function reinitialiserFormulaireProduit() {
+      idProduitEnEdition = null;
+
+      document.getElementById('prod-nom').value = '';
+      document.getElementById('prod-categorie').value = '';
+      document.getElementById('prod-unite').value = 'kg';
+      document.getElementById('prod-quantite').value = '';
+      document.getElementById('prod-seuil').value = 50;
+      document.getElementById('prod-date-entree').value = new Date().toISOString().split('T')[0];
+      document.getElementById('prod-date-sortie').value = '';
+      document.getElementById('prod-prix').value = '';
+      document.getElementById('prod-fournisseur').value = '';
+
+      document.getElementById('titre-form-produit').textContent = '➕ Ajouter un produit';
+      document.getElementById('btn-sauvegarder-produit').textContent = '💾 Ajouter le produit';
+      document.getElementById('btn-annuler-produit').style.display = 'none';
+    }
+
+    function supprimerProduit(id) {
+      const produit = produits.find(function (p) { return p.id === id; });
+      if (!produit) return;
+
+      if (!confirm('Voulez-vous vraiment supprimer le produit « ' + produit.nom + ' » ?')) return;
+
+      produits = produits.filter(function (p) { return p.id !== id; });
+      sauvegarderDonnees();
+      afficherTout();
+      afficherMessage('Produit supprimé.', 'succes');
+    }
+
+    /* ============================================================
+       MOUVEMENTS
+       ============================================================ */
+    function afficherSelecteurProduits() {
+      const select = document.getElementById('mvt-produit');
+      const valeurActuelle = select.value;
+
+      const produitsTries = produits.slice().sort(function (a, b) {
+        return a.nom.localeCompare(b.nom);
+      });
+
+      let html = '<option value="">-- Choisir un produit --</option>';
+      produitsTries.forEach(function (p) {
+        const u = libelleUnite(p.unite);
+        html += '<option value="' + p.id + '">' + echapperHtml(p.nom) + ' — ' + Number(p.quantite).toFixed(1) + ' ' + echapperHtml(u) + '</option>';
+      });
+      select.innerHTML = html;
+
+      if (valeurActuelle && produits.find(function (p) { return p.id === valeurActuelle; })) {
+        select.value = valeurActuelle;
+      }
+    }
+
+    function afficherStocksMouvements() {
+      const corps = document.getElementById('corps-stocks-mouvements');
+
+      if (produits.length === 0) {
+        corps.innerHTML = '<tr><td colspan="6"><div class="vide"><div class="vide-icone">📦</div><p>Aucun produit enregistré.</p></div></td></tr>';
+        return;
+      }
+
+      const produitsTries = produits.slice().sort(function (a, b) {
+        return a.nom.localeCompare(b.nom);
+      });
+
+      let html = '';
+      produitsTries.forEach(function (p) {
+        const enAlerte = Number(p.quantite) <= Number(p.seuil);
+        const statut = enAlerte
+          ? '<span class="badge badge-faible">⚠️ Stock faible</span>'
+          : '<span class="badge badge-ok">✅ Stock suffisant</span>';
+        const classeFamille = getClasseFamille(p.categorie);
+        const u = libelleUnite(p.unite);
+
+        html += '<tr>';
+        html += '<td><strong>' + echapperHtml(p.nom) + '</strong></td>';
+        html += '<td><span class="badge ' + classeFamille + '">' + echapperHtml(p.categorie) + '</span></td>';
+        html += '<td><span class="badge badge-unite">' + echapperHtml(u) + '</span></td>';
+        html += '<td><span class="stock-valeur">' + Number(p.quantite).toFixed(1) + ' ' + echapperHtml(u) + '</span></td>';
+        html += '<td>' + Number(p.seuil).toFixed(1) + ' ' + echapperHtml(u) + '</td>';
+        html += '<td>' + statut + '</td>';
+        html += '</tr>';
+      });
+
+      corps.innerHTML = html;
+    }
+
+    function enregistrerMouvement() {
+      const idProduit = document.getElementById('mvt-produit').value;
+      const type = document.getElementById('mvt-type').value;
+      const quantite = parseFloat(document.getElementById('mvt-quantite').value);
+      const date = document.getElementById('mvt-date').value;
+      const numBL = document.getElementById('mvt-bl').value.trim();
+      const client = document.getElementById('mvt-client').value.trim();
+      const regle = document.getElementById('mvt-regle').value;
+      const note = document.getElementById('mvt-note').value.trim();
+
+      if (idProduit === '') {
+        afficherMessage('Veuillez choisir un produit.', 'erreur');
+        return;
+      }
+      if (isNaN(quantite) || quantite <= 0) {
+        afficherMessage('Veuillez saisir une quantité valide supérieure à 0.', 'erreur');
+        return;
+      }
+
+      const produit = produits.find(function (p) { return p.id === idProduit; });
+      if (!produit) {
+        afficherMessage('Produit introuvable.', 'erreur');
+        return;
+      }
+
+      const u = libelleUnite(produit.unite);
+
+      if (type === 'sortie') {
+        if (quantite > Number(produit.quantite)) {
+          afficherMessage(
+            'Sortie impossible : ' + quantite + ' ' + u + ' demandés, seulement ' + Number(produit.quantite).toFixed(1) + ' ' + u + ' disponibles.',
+            'erreur'
+          );
+          return;
+        }
+        produit.quantite = Number(produit.quantite) - quantite;
+      } else {
+        produit.quantite = Number(produit.quantite) + quantite;
+      }
+
+      historique.unshift({
+        id: genererId(),
+        produitNom: produit.nom,
+        type: type,
+        quantite: quantite,
+        unite: produit.unite,
+        date: date || new Date().toISOString().split('T')[0],
+        numBL: numBL,
+        client: client,
+        regle: regle,
+        note: note
+      });
+
+      sauvegarderDonnees();
+      afficherTout();
+
+      document.getElementById('mvt-quantite').value = '';
+      document.getElementById('mvt-bl').value = '';
+      document.getElementById('mvt-client').value = '';
+      document.getElementById('mvt-note').value = '';
+
+      const libelle = type === 'entree' ? 'Entrée' : 'Sortie';
+      afficherMessage(libelle + ' de ' + quantite + ' ' + u + ' enregistrée pour « ' + produit.nom + ' ».', 'succes');
+
+      if (type === 'sortie' && Number(produit.quantite) <= Number(produit.seuil)) {
+        afficherMessage('⚠️ Stock faible : « ' + produit.nom + ' » n\'a plus que ' + Number(produit.quantite).toFixed(1) + ' ' + u + '.', 'avertissement');
+      }
+    }
+
+    /* ============================================================
+       HISTORIQUE PAR MOIS
+       ============================================================ */
+    function afficherHistorique() {
+      const recherche = document.getElementById('recherche-historique').value.trim().toLowerCase();
+      const filtreType = document.getElementById('filtre-type-historique').value;
+      const filtreRegle = document.getElementById('filtre-regle-historique').value;
+      const zone = document.getElementById('zone-historique-mois');
+
+      let liste = historique.slice();
+      if (recherche !== '') {
+        liste = liste.filter(function (h) {
+          return (h.produitNom && h.produitNom.toLowerCase().includes(recherche)) ||
+                 (h.client && h.client.toLowerCase().includes(recherche)) ||
+                 (h.numBL && h.numBL.toLowerCase().includes(recherche));
+        });
+      }
+      if (filtreType !== 'tous') {
+        liste = liste.filter(function (h) { return h.type === filtreType; });
+      }
+      if (filtreRegle !== 'tous') {
+        liste = liste.filter(function (h) { return h.regle === filtreRegle; });
+      }
+
+      if (liste.length === 0) {
+        zone.innerHTML = '<div class="table-wrapper"><div class="vide"><div class="vide-icone">📜</div><p>Aucune opération trouvée.</p></div></div>';
+        return;
+      }
+
+      const groupes = {};
+      liste.forEach(function (h) {
+        if (!h.date) return;
+        const cle = h.date.substring(0, 7);
+        if (!groupes[cle]) groupes[cle] = [];
+        groupes[cle].push(h);
+      });
+
+      const moisTries = Object.keys(groupes).sort().reverse();
+
+      let html = '';
+      moisTries.forEach(function (cle) {
+        const ops = groupes[cle];
+        const annee = cle.substring(0, 4);
+        const moisNum = parseInt(cle.substring(5, 7), 10) - 1;
+        const nomMois = NOMS_MOIS[moisNum] + ' ' + annee;
+
+        let totalEntrees = 0, totalSorties = 0, nbEntrees = 0, nbSorties = 0;
+        let ventes = 0;
+        let nbNonRegle = 0;
+
+        const parProduit = {};
+
+        ops.forEach(function (h) {
+          const q = Number(h.quantite) || 0;
+          if (h.type === 'entree') {
+            totalEntrees += q;
+            nbEntrees++;
+          } else {
+            totalSorties += q;
+            nbSorties++;
+            const prod = produits.find(function (p) { return p.nom === h.produitNom; });
+            const prix = prod ? Number(prod.prix) : 0;
+            ventes += q * prix;
+          }
+
+          if (h.regle === 'non') nbNonRegle++;
+
+          if (h.type === 'sortie') {
+            if (!parProduit[h.produitNom]) {
+              parProduit[h.produitNom] = { quantite: 0, nb: 0 };
+            }
+            parProduit[h.produitNom].quantite += q;
+            parProduit[h.produitNom].nb++;
+          }
+        });
+
+        const produitsVendus = Object.keys(parProduit).sort(function (a, b) {
+          return parProduit[b].quantite - parProduit[a].quantite;
+        });
+
+        const totalOps = ops.length;
+        const maxVente = produitsVendus.length > 0 ? parProduit[produitsVendus[0]].quantite : 0;
+
+        html += '<div class="month-card" id="mois-' + cle + '">';
+        html += '<div class="month-header" onclick="toggleMois(\'' + cle + '\')">';
+        html += '<div class="month-title">';
+        html += '<div class="month-icone">📅</div>';
+        html += '<div>';
+        html += '<h3>' + nomMois + '</h3>';
+        html += '<div class="month-sub">' + totalOps + ' opération' + (totalOps > 1 ? 's' : '') + ' ce mois</div>';
+        html += '</div>';
+        html += '</div>';
+        html += '<div class="month-chevron">▼</div>';
+        html += '</div>';
+
+        html += '<div class="month-body">';
+
+        html += '<div class="month-stats">';
+        html += '<div class="month-stat entree"><span class="ms-label">Entrées</span><span class="ms-value">+' + totalEntrees.toFixed(0) + '</span></div>';
+        html += '<div class="month-stat sortie"><span class="ms-label">Sorties</span><span class="ms-value">-' + totalSorties.toFixed(0) + '</span></div>';
+        html += '<div class="month-stat ventes"><span class="ms-label">Ventes (DH)</span><span class="ms-value">' + ventes.toFixed(0) + '</span></div>';
+        html += '<div class="month-stat ops"><span class="ms-label">Opérations</span><span class="ms-value">' + totalOps + '</span></div>';
+        if (nbNonRegle > 0) {
+          html += '<div class="month-stat sortie"><span class="ms-label">Non réglés</span><span class="ms-value">' + nbNonRegle + '</span></div>';
+        }
+        html += '</div>';
+
+        if (produitsVendus.length > 0) {
+          html += '<div class="month-subtitle">📈 Évolution des ventes par article ce mois</div>';
+          html += '<div class="table-wrapper"><div class="table-scroll"><table>';
+          html += '<thead><tr><th>Article</th><th>Quantité vendue</th><th>Nombre de ventes</th><th>Progression</th></tr></thead><tbody>';
+          produitsVendus.forEach(function (nom) {
+            const d = parProduit[nom];
+            const prod = produits.find(function (p) { return p.nom === nom; });
+            const u = prod ? libelleUnite(prod.unite) : 'kg';
+            const pct = maxVente > 0 ? (d.quantite / maxVente) * 100 : 0;
+
+            html += '<tr>';
+            html += '<td><strong>' + echapperHtml(nom) + '</strong></td>';
+            html += '<td><span class="stock-valeur">' + d.quantite.toFixed(1) + ' ' + echapperHtml(u) + '</span></td>';
+            html += '<td>' + d.nb + '</td>';
+            html += '<td><div class="vente-bar"><div class="bar-bg"><div class="bar-fill" style="width:' + pct.toFixed(0) + '%"></div></div><span style="font-size:.78rem;color:var(--gris-500);">' + pct.toFixed(0) + '%</span></div></td>';
+            html += '</tr>';
+          });
+          html += '</tbody></table></div></div>';
+        } else {
+          html += '<div class="month-subtitle">📈 Aucune vente ce mois</div>';
+        }
+
+        html += '<div class="month-subtitle">📋 Détail des opérations</div>';
+        html += '<div class="table-wrapper"><div class="table-scroll"><table>';
+        html += '<thead><tr><th>Date</th><th>Produit</th><th>Type</th><th>Quantité</th><th>N° BL</th><th>Client</th><th>Règlement</th><th>Note</th></tr></thead><tbody>';
+
+        ops.forEach(function (h) {
+          const badgeType = h.type === 'entree'
+            ? '<span class="badge badge-entree">⬇️ Entrée</span>'
+            : '<span class="badge badge-sortie">⬆️ Sortie</span>';
+          const badgeRegle = h.regle === 'oui'
+            ? '<span class="badge badge-regle">✅ Réglé</span>'
+            : '<span class="badge badge-non-regle">❌ Non réglé</span>';
+
+          let unite = h.unite;
+          if (!unite) {
+            const prod = produits.find(function (p) { return p.nom === h.produitNom; });
+            unite = prod ? prod.unite : 'kg';
+          }
+          const u = libelleUnite(unite);
+
+          html += '<tr>';
+          html += '<td>' + (h.date || '-') + '</td>';
+          html += '<td><strong>' + echapperHtml(h.produitNom) + '</strong></td>';
+          html += '<td>' + badgeType + '</td>';
+          html += '<td><span class="stock-valeur">' + Number(h.quantite).toFixed(1) + ' ' + echapperHtml(u) + '</span></td>';
+          html += '<td>' + echapperHtml(h.numBL || '-') + '</td>';
+          html += '<td>' + echapperHtml(h.client || '-') + '</td>';
+          html += '<td>' + badgeRegle + '</td>';
+          html += '<td>' + echapperHtml(h.note || '-') + '</td>';
+          html += '</tr>';
+        });
+
+        html += '</tbody></table></div></div>';
+        html += '</div></div>';
+      });
+
+      zone.innerHTML = html;
+    }
+
+    function toggleMois(cle) {
+      const carte = document.getElementById('mois-' + cle);
+      if (carte) {
+        carte.classList.toggle('collapsed');
+      }
+    }
+
+    /* ============================================================
+       ÉCHAPPEMENT HTML
+       ============================================================ */
+    function echapperHtml(texte) {
+      if (texte === null || texte === undefined) return '';
+      return String(texte)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>
