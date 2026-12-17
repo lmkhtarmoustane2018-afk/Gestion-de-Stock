@@ -52,7 +52,7 @@
       line-height: 1.5;
     }
 
-    /* ===================== BARRE DE NAVIGATION (SIMPLE) ===================== */
+    /* ===================== NAVBAR ===================== */
     .navbar {
       background: var(--blanc);
       border-bottom: 1px solid var(--gris-200);
@@ -74,7 +74,6 @@
       font-weight: 800;
       font-size: 1.2rem;
       color: var(--vert-800);
-      letter-spacing: .02em;
     }
 
     .navbar-brand .brand-icon {
@@ -113,14 +112,8 @@
       white-space: nowrap;
     }
 
-    .navbar-nav button:hover {
-      background: var(--gris-100);
-    }
-
-    .navbar-nav button.actif {
-      background: var(--vert-700);
-      color: var(--blanc);
-    }
+    .navbar-nav button:hover { background: var(--gris-100); }
+    .navbar-nav button.actif { background: var(--vert-700); color: var(--blanc); }
 
     .navbar-nav button .badge {
       background: rgba(0,0,0,.15);
@@ -130,12 +123,9 @@
       font-size: 11px;
       font-weight: 700;
     }
+    .navbar-nav button.actif .badge { background: rgba(255,255,255,.25); }
 
-    .navbar-nav button.actif .badge {
-      background: rgba(255,255,255,.25);
-    }
-
-    /* ===================== CONTENU PRINCIPAL ===================== */
+    /* ===================== CONTAINER ===================== */
     .container {
       max-width: 1280px;
       margin: 0 auto;
@@ -183,7 +173,7 @@
       white-space: nowrap;
     }
 
-    /* ===================== STATS SIMPLES ===================== */
+    /* ===================== STATS ===================== */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -214,7 +204,6 @@
       font-size: 1.7rem;
       font-weight: 700;
       color: var(--vert-800);
-      letter-spacing: -.02em;
       line-height: 1.1;
     }
 
@@ -411,6 +400,15 @@
     tbody tr:hover { background: var(--vert-50); }
     td strong { color: var(--gris-900); font-weight: 600; }
 
+    /* Ligne cliquable */
+    tbody tr.cliquable { cursor: pointer; transition: background .15s; }
+    tbody tr.cliquable:hover { background: var(--vert-50); }
+    tbody tr.cliquable td strong::after {
+      content: ' 👁️';
+      font-size: 11px;
+      opacity: .5;
+    }
+
     .cell-actions { display: flex; gap: 5px; }
 
     /* ===================== BADGES ===================== */
@@ -563,7 +561,6 @@
     .month-header .month-sub {
       font-size: 12px;
       color: rgba(255,255,255,.85);
-      margin-top: 1px;
     }
 
     .month-header .month-chevron {
@@ -693,7 +690,6 @@
     }
 
     .collapsible-block.open .ch-chevron { transform: rotate(90deg); }
-
     .collapsible-content { display: none; }
     .collapsible-block.open .collapsible-content { display: block; }
 
@@ -809,6 +805,208 @@
       border-radius: 50%;
     }
 
+    /* ===================== MODALE ===================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .5);
+      z-index: 900;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 40px 16px;
+      overflow-y: auto;
+      animation: fadeOverlay .2s ease;
+    }
+
+    .modal-overlay.visible { display: flex; }
+
+    @keyframes fadeOverlay {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal {
+      background: var(--blanc);
+      border-radius: var(--radius);
+      box-shadow: var(--ombre-lg);
+      max-width: 900px;
+      width: 100%;
+      max-height: calc(100vh - 80px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slideUp .25s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header {
+      padding: 18px 22px;
+      background: var(--vert-800);
+      color: var(--blanc);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .modal-header .modal-title-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .modal-header .modal-icone {
+      width: 44px;
+      height: 44px;
+      background: rgba(255,255,255,.2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .modal-header h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--blanc);
+      margin: 0;
+    }
+
+    .modal-header .modal-sub {
+      font-size: 12px;
+      color: rgba(255,255,255,.85);
+      margin-top: 2px;
+    }
+
+    .modal-close {
+      background: rgba(255,255,255,.2);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      color: var(--blanc);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .15s;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover { background: rgba(255,255,255,.35); }
+
+    .modal-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    /* Stats du produit dans la modale */
+    .modal-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .modal-stat {
+      background: var(--gris-50);
+      border: 1px solid var(--gris-200);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .modal-stat .ms-label {
+      font-size: 11px;
+      color: var(--gris-500);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+    }
+
+    .modal-stat .ms-value {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--gris-900);
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    .modal-stat.entree .ms-value { color: var(--bleu); }
+    .modal-stat.sortie .ms-value { color: var(--jaune); }
+    .modal-stat.stock .ms-value { color: var(--vert-800); }
+    .modal-stat.alerte .ms-value { color: var(--rouge); }
+
+    .modal-section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gris-900);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .modal-filters {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .modal-filters select {
+      padding: 7px 10px;
+      border: 1px solid var(--gris-200);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      background: var(--blanc);
+      color: var(--gris-700);
+      font-family: inherit;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .modal-filters select:focus {
+      border-color: var(--vert-600);
+    }
+
+    .modal-table-wrapper {
+      background: var(--blanc);
+      border: 1px solid var(--gris-200);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .modal-table-scroll { overflow-x: auto; }
+
+    .modal-table-wrapper table {
+      min-width: 640px;
+    }
+
+    .modal-empty {
+      text-align: center;
+      padding: 30px 16px;
+      color: var(--gris-400);
+      font-size: 14px;
+    }
+
+    .modal-empty .modal-empty-icone {
+      font-size: 36px;
+      margin-bottom: 8px;
+    }
+
     /* ===================== RESPONSIVE ===================== */
     @media (max-width: 768px) {
       .navbar { padding: 10px 14px; }
@@ -827,6 +1025,13 @@
       .chart-section { padding: 0 14px 14px; }
       .collapsible-header { padding: 10px 14px; }
       .toast-container { left: 12px; right: 12px; max-width: none; top: 70px; }
+
+      .modal-overlay { padding: 0; align-items: stretch; }
+      .modal { max-height: 100vh; border-radius: 0; }
+      .modal-header { padding: 14px 16px; }
+      .modal-header h3 { font-size: 1.05rem; }
+      .modal-body { padding: 16px; }
+      .modal-stats { grid-template-columns: 1fr 1fr; }
     }
 
     @media (max-width: 480px) {
@@ -838,7 +1043,7 @@
 </head>
 <body>
 
-  <!-- ===================== BARRE DE NAVIGATION ===================== -->
+  <!-- ===================== NAVBAR ===================== -->
   <nav class="navbar">
     <div class="navbar-brand">
       <div class="brand-icon">TAMA</div>
@@ -869,7 +1074,7 @@
       <div class="page-header">
         <div>
           <h2>📋 Détail des articles par famille</h2>
-          <div class="sous-titre">Chaque article avec sa famille, son unité, sa quantité et son prix</div>
+          <div class="sous-titre">Cliquez sur un article pour voir ses mouvements</div>
         </div>
         <div class="date-badge" id="date-du-jour">📅 —</div>
       </div>
@@ -926,7 +1131,7 @@
       <div class="page-header">
         <div>
           <h2>📦 Gestion des produits</h2>
-          <div class="sous-titre">Ajoutez, modifiez ou supprimez vos produits</div>
+          <div class="sous-titre">Cliquez sur un produit pour voir ses mouvements</div>
         </div>
       </div>
 
@@ -1138,6 +1343,64 @@
 
   </main>
 
+  <!-- ===================== MODALE : MOUVEMENTS D'UN PRODUIT ===================== -->
+  <div class="modal-overlay" id="modal-produit" onclick="fermerModaleProduit(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div class="modal-title-area">
+          <div class="modal-icone">📦</div>
+          <div>
+            <h3 id="modal-produit-nom">—</h3>
+            <div class="modal-sub" id="modal-produit-sub">—</div>
+          </div>
+        </div>
+        <button class="modal-close" onclick="fermerModaleProduit()">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Statistiques du produit -->
+        <div class="modal-stats" id="modal-stats">
+          <!-- Rempli par JavaScript -->
+        </div>
+
+        <!-- Filtres -->
+        <div class="modal-filters">
+          <select id="modal-filtre-type" onchange="afficherMouvementsProduit()">
+            <option value="tous">Tous les mouvements</option>
+            <option value="entree">Entrées uniquement</option>
+            <option value="sortie">Sorties uniquement</option>
+          </select>
+          <select id="modal-filtre-regle" onchange="afficherMouvementsProduit()">
+            <option value="tous">Tous règlements</option>
+            <option value="oui">Réglé</option>
+            <option value="non">Non réglé</option>
+          </select>
+        </div>
+
+        <!-- Tableau des mouvements -->
+        <div class="modal-section-title">📜 Historique des mouvements</div>
+        <div class="modal-table-wrapper">
+          <div class="modal-table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Type</th>
+                  <th>Quantité</th>
+                  <th>N° BL</th>
+                  <th>Client</th>
+                  <th>Règlement</th>
+                  <th>Note</th>
+                </tr>
+              </thead>
+              <tbody id="modal-corps-mouvements"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ===================== TOASTS ===================== -->
   <div class="toast-container" id="toast-container"></div>
 
@@ -1149,6 +1412,7 @@
     let produits = [];
     let historique = [];
     let idProduitEnEdition = null;
+    let produitModalCourant = null; // Produit actuellement affiché dans la modale
 
     const CLE_PRODUITS = 'tama_produits';
     const CLE_HISTORIQUE = 'tama_historique';
@@ -1173,6 +1437,16 @@
       initialiserDatesParDefaut();
       afficherDateDuJour();
       afficherTout();
+    });
+
+    // Fermer la modale avec Échap
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('modal-produit');
+        if (modal && modal.classList.contains('visible')) {
+          fermerModaleProduit();
+        }
+      }
     });
 
     function chargerDonnees() {
@@ -1442,7 +1716,7 @@
         const classeFamille = getClasseFamille(p.categorie);
         const u = libelleUnite(p.unite);
 
-        html += '<tr>';
+        html += '<tr class="cliquable" onclick="ouvrirModaleProduit(\'' + p.id + '\')">';
         html += '<td><strong>' + echapperHtml(p.nom) + '</strong></td>';
         html += '<td><span class="badge ' + classeFamille + '">' + echapperHtml(p.categorie) + '</span></td>';
         html += '<td><span class="badge badge-unite">' + echapperHtml(u) + '</span></td>';
@@ -1493,7 +1767,7 @@
         const classeFamille = getClasseFamille(p.categorie);
         const u = libelleUnite(p.unite);
 
-        html += '<tr>';
+        html += '<tr class="cliquable" onclick="ouvrirModaleProduit(\'' + p.id + '\')">';
         html += '<td><strong>' + echapperHtml(p.nom) + '</strong></td>';
         html += '<td><span class="badge ' + classeFamille + '">' + echapperHtml(p.categorie) + '</span></td>';
         html += '<td><span class="badge badge-unite">' + echapperHtml(u) + '</span></td>';
@@ -1503,7 +1777,7 @@
         html += '<td>' + (p.dateEntree || '-') + '</td>';
         html += '<td>' + (p.dateSortie || '-') + '</td>';
         html += '<td>' + statut + '</td>';
-        html += '<td><div class="cell-actions">';
+        html += '<td><div class="cell-actions" onclick="event.stopPropagation()">';
         html += '<button class="btn btn-warning btn-sm btn-icon" title="Modifier" onclick="modifierProduit(\'' + p.id + '\')">✏️</button>';
         html += '<button class="btn btn-danger btn-sm btn-icon" title="Supprimer" onclick="supprimerProduit(\'' + p.id + '\')">🗑️</button>';
         html += '</div></td>';
@@ -1611,6 +1885,128 @@
     }
 
     /* ============================================================
+       MODALE : MOUVEMENTS D'UN PRODUIT
+       ============================================================ */
+    function ouvrirModaleProduit(id) {
+      const produit = produits.find(function (p) { return p.id === id; });
+      if (!produit) return;
+
+      produitModalCourant = produit;
+
+      // Réinitialise les filtres
+      document.getElementById('modal-filtre-type').value = 'tous';
+      document.getElementById('modal-filtre-regle').value = 'tous';
+
+      // En-tête
+      const u = libelleUnite(produit.unite);
+      document.getElementById('modal-produit-nom').textContent = produit.nom;
+      document.getElementById('modal-produit-sub').textContent =
+        produit.categorie + ' • ' + u + ' • Prix : ' + Number(produit.prix).toFixed(2) + ' DH/' + u;
+
+      // Affiche les stats et les mouvements
+      afficherMouvementsProduit();
+
+      // Ouvre la modale
+      const modal = document.getElementById('modal-produit');
+      modal.classList.add('visible');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function fermerModaleProduit(event) {
+      if (event && event.target && event.target.id !== 'modal-produit') return;
+
+      const modal = document.getElementById('modal-produit');
+      modal.classList.remove('visible');
+      document.body.style.overflow = '';
+      produitModalCourant = null;
+    }
+
+    function afficherMouvementsProduit() {
+      if (!produitModalCourant) return;
+
+      const produit = produitModalCourant;
+      const u = libelleUnite(produit.unite);
+
+      // Récupérer les mouvements de ce produit
+      let mouvements = historique.filter(function (h) {
+        return h.produitNom === produit.nom;
+      });
+
+      // Appliquer les filtres
+      const filtreType = document.getElementById('modal-filtre-type').value;
+      const filtreRegle = document.getElementById('modal-filtre-regle').value;
+
+      if (filtreType !== 'tous') {
+        mouvements = mouvements.filter(function (h) { return h.type === filtreType; });
+      }
+      if (filtreRegle !== 'tous') {
+        mouvements = mouvements.filter(function (h) { return h.regle === filtreRegle; });
+      }
+
+      // Calculer les stats sur TOUS les mouvements (sans filtre)
+      const tousMouvements = historique.filter(function (h) { return h.produitNom === produit.nom; });
+      const totalEntrees = tousMouvements.filter(function (h) { return h.type === 'entree'; })
+        .reduce(function (s, h) { return s + Number(h.quantite); }, 0);
+      const totalSorties = tousMouvements.filter(function (h) { return h.type === 'sortie'; })
+        .reduce(function (s, h) { return s + Number(h.quantite); }, 0);
+      const nbOperations = tousMouvements.length;
+
+      // Stats
+      const statsHtml =
+        '<div class="modal-stat stock">' +
+          '<div class="ms-label">Stock actuel</div>' +
+          '<div class="ms-value">' + Number(produit.quantite).toFixed(1) + ' ' + echapperHtml(u) + '</div>' +
+        '</div>' +
+        '<div class="modal-stat entree">' +
+          '<div class="ms-label">Total entrées</div>' +
+          '<div class="ms-value">+' + totalEntrees.toFixed(1) + ' ' + echapperHtml(u) + '</div>' +
+        '</div>' +
+        '<div class="modal-stat sortie">' +
+          '<div class="ms-label">Total sorties</div>' +
+          '<div class="ms-value">-' + totalSorties.toFixed(1) + ' ' + echapperHtml(u) + '</div>' +
+        '</div>' +
+        '<div class="modal-stat">' +
+          '<div class="ms-label">Opérations</div>' +
+          '<div class="ms-value">' + nbOperations + '</div>' +
+        '</div>';
+
+      document.getElementById('modal-stats').innerHTML = statsHtml;
+
+      // Tableau des mouvements
+      const corps = document.getElementById('modal-corps-mouvements');
+
+      if (mouvements.length === 0) {
+        corps.innerHTML = '<tr><td colspan="7"><div class="modal-empty"><div class="modal-empty-icone">📭</div><p>Aucun mouvement pour ce produit.</p></div></td></tr>';
+        return;
+      }
+
+      // Trier par date décroissante
+      mouvements.sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
+
+      let html = '';
+      mouvements.forEach(function (h) {
+        const badgeType = h.type === 'entree'
+          ? '<span class="badge badge-entree">⬇️ Entrée</span>'
+          : '<span class="badge badge-sortie">⬆️ Sortie</span>';
+        const badgeRegle = h.regle === 'oui'
+          ? '<span class="badge badge-regle">✅ Réglé</span>'
+          : '<span class="badge badge-non-regle">❌ Non réglé</span>';
+
+        html += '<tr>';
+        html += '<td>' + (h.date || '-') + '</td>';
+        html += '<td>' + badgeType + '</td>';
+        html += '<td><span class="stock-valeur">' + Number(h.quantite).toFixed(1) + ' ' + echapperHtml(u) + '</span></td>';
+        html += '<td>' + echapperHtml(h.numBL || '-') + '</td>';
+        html += '<td>' + echapperHtml(h.client || '-') + '</td>';
+        html += '<td>' + badgeRegle + '</td>';
+        html += '<td>' + echapperHtml(h.note || '-') + '</td>';
+        html += '</tr>';
+      });
+
+      corps.innerHTML = html;
+    }
+
+    /* ============================================================
        MOUVEMENTS
        ============================================================ */
     function afficherSelecteurProduits() {
@@ -1654,7 +2050,7 @@
         const classeFamille = getClasseFamille(p.categorie);
         const u = libelleUnite(p.unite);
 
-        html += '<tr>';
+        html += '<tr class="cliquable" onclick="ouvrirModaleProduit(\'' + p.id + '\')">';
         html += '<td><strong>' + echapperHtml(p.nom) + '</strong></td>';
         html += '<td><span class="badge ' + classeFamille + '">' + echapperHtml(p.categorie) + '</span></td>';
         html += '<td><span class="badge badge-unite">' + echapperHtml(u) + '</span></td>';
@@ -1814,7 +2210,6 @@
         }
         html += '</div>';
 
-        // Section repliable avec graphique
         if (produitsVendus.length > 0) {
           html += '<div class="collapsible-block" id="collapsible-' + cle + '">';
           html += '<div class="collapsible-header" onclick="toggleCollapsible(\'' + cle + '\')">';
